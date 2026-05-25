@@ -23,22 +23,24 @@
 }
 
 @layer components {
-  /* Container: single max-width, centered, generous lateral margins */
   .section-container {
-    @apply w-full max-w-5xl mx-auto px-8 sm:px-12 lg:px-20;
+    @apply w-full max-w-5xl mx-auto px-5 sm:px-10 lg:px-16;
   }
-  /* Section vertical rhythm */
+  .section-container-wide {
+    @apply max-w-6xl;
+  }
+  .subsection-title {
+    @apply text-sm font-medium text-neon-blue/90 uppercase tracking-wider;
+  }
   .section-padding {
     @apply py-16 sm:py-20 lg:py-24;
   }
-  /* Section title: left-aligned, consistent size and margin below */
   .section-title {
     @apply text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-10 sm:mb-12 text-left;
   }
   .section-title-accent {
     @apply border-l-4 border-neon-blue pl-4 sm:pl-5;
   }
-  /* Cards: same padding, radius, border, background */
   .card-base {
     @apply rounded-xl border border-gray-800 bg-dark-200/40 transition-all duration-300;
   }
@@ -48,7 +50,6 @@
   .card-padding {
     @apply p-6 sm:p-8;
   }
-  /* Buttons: single size and style */
   .btn-base {
     @apply inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-xl transition-all duration-300;
   }
@@ -58,15 +59,203 @@
   .btn-secondary {
     @apply btn-base text-gray-300 border border-gray-600 hover:border-gray-500 hover:text-white;
   }
-  /* Form focus */
   .focus-neon {
     @apply focus:outline-none focus:ring-2 focus:ring-neon-blue/50 focus:border-neon-blue/50;
   }
-  /* Body text */
   .text-body {
     @apply text-base text-gray-400 leading-relaxed;
   }
   .text-body-sm {
     @apply text-sm text-gray-500 leading-relaxed;
+  }
+
+  /* Hero — centered */
+  .hero-content {
+    @apply flex flex-col items-center text-center w-full max-w-3xl mx-auto;
+  }
+  .hero-eyebrow {
+    @apply text-xs sm:text-sm uppercase tracking-[0.2em] text-gray-500 mb-4;
+  }
+  .hero-title {
+    @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-white tracking-tight mb-4;
+  }
+  .hero-headline {
+    @apply text-lg sm:text-xl lg:text-2xl text-neon-blue/90 font-medium mb-5 max-w-2xl;
+  }
+  .hero-description {
+    @apply text-body text-base sm:text-lg max-w-2xl mb-8;
+  }
+  .hero-social {
+    @apply flex items-center justify-center gap-2 mb-8 p-1.5 rounded-2xl border border-gray-800/80 bg-dark-200/30;
+  }
+  .hero-social-link {
+    @apply flex items-center justify-center w-11 h-11 rounded-xl text-gray-500
+      hover:text-neon-blue hover:bg-dark-300/60 transition-all duration-300;
+  }
+  .hero-actions {
+    @apply flex flex-wrap items-center justify-center gap-3 sm:gap-4;
+  }
+  .hero-scroll {
+    @apply mt-12 sm:mt-16 text-gray-600 hover:text-neon-blue transition-colors duration-300;
+  }
+
+  /* About — 2×2 aligned panels */
+  .about-secondary-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch;
+  }
+  .about-panel {
+    @apply min-h-[280px] sm:min-h-[300px];
+  }
+  .about-info-block {
+    @apply border-l-2 border-neon-blue/30 pl-4;
+  }
+
+  /* Logo 3×3 */
+  .logo-grid {
+    @apply grid grid-cols-3 gap-3 sm:gap-4 flex-1 content-start mt-5;
+  }
+  .logo-grid-cell {
+    @apply relative aspect-square rounded-xl border border-gray-800/90 bg-dark-300/30
+      flex items-center justify-center p-4 sm:p-5 transition-all duration-300
+      hover:border-gray-600 hover:bg-dark-300/50 hover:shadow-neon-sm;
+  }
+  .logo-grid-cell--empty {
+    @apply border-dashed border-gray-700/70 bg-dark-200/20 hover:border-neon-blue/30 hover:bg-dark-200/40;
+  }
+  .logo-grid-avatar {
+    @apply relative flex items-center justify-center w-[4.5rem] h-[4.5rem] sm:w-[5rem] sm:h-[5rem]
+      rounded-full overflow-hidden bg-dark-300/60 ring-2 ring-gray-700/80 shrink-0;
+  }
+  .logo-grid-cell--empty .logo-grid-avatar {
+    @apply border-2 border-dashed border-gray-600/80 ring-0 bg-dark-200/30;
+  }
+  .logo-grid-image {
+    @apply w-full h-full object-contain p-2;
+  }
+  .logo-grid-placeholder {
+    @apply flex flex-col items-center justify-center gap-1.5 text-center px-2;
+  }
+  .logo-grid-placeholder-icon {
+    @apply text-2xl font-light text-gray-600 leading-none;
+  }
+  .logo-grid-placeholder-name {
+    @apply text-[0.65rem] sm:text-xs text-gray-500 leading-tight line-clamp-2;
+  }
+
+  /* Skills matrix */
+  .skill-matrix {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch;
+  }
+  .skill-matrix-card {
+    @apply flex flex-col items-center text-center rounded-xl border border-gray-800 bg-dark-200/40
+      p-4 sm:p-5 min-h-[11.5rem] sm:min-h-[12.5rem] h-full transition-all duration-300
+      hover:border-neon-blue/40 hover:shadow-neon-sm;
+  }
+  .skill-matrix-icon-wrap {
+    @apply flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl shrink-0
+      bg-neon-blue/10 border border-neon-blue/20 mb-3;
+  }
+  .skill-matrix-icon {
+    @apply w-5 h-5 sm:w-6 sm:h-6 text-neon-blue;
+  }
+  .skill-matrix-title {
+    @apply text-sm font-semibold text-white leading-tight mb-3 shrink-0;
+  }
+  .skill-matrix-tags {
+    @apply flex flex-wrap justify-center gap-1.5 w-full flex-1 content-start;
+  }
+  .skill-matrix-tag {
+    @apply text-[0.65rem] sm:text-xs leading-tight text-gray-400 bg-dark-300/80
+      border border-gray-700/50 px-2 py-1 rounded-md;
+  }
+  .skill-matrix-note {
+    @apply text-[0.65rem] sm:text-xs text-gray-500 mt-3 pt-3 border-t border-gray-700/60 w-full shrink-0;
+  }
+
+  /* Certificates */
+  .certificates-grid {
+    @apply grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch;
+  }
+  .certificate-card {
+    @apply flex flex-col p-6 sm:p-7 h-full;
+  }
+  .certificate-card-header {
+    @apply flex flex-col items-center text-center pb-5 mb-5 border-b border-gray-800/80 shrink-0;
+  }
+  .certificate-card-icon-wrap {
+    @apply flex items-center justify-center w-12 h-12 rounded-xl bg-neon-blue/10 border border-neon-blue/20 mb-3;
+  }
+  .certificate-card-icon {
+    @apply w-6 h-6 text-neon-blue;
+  }
+  .certificate-card-title {
+    @apply text-sm font-semibold text-white uppercase tracking-wider;
+  }
+  .certificate-card-count {
+    @apply text-xs text-gray-500 mt-1;
+  }
+  .certificate-list {
+    @apply flex flex-col flex-1 divide-y divide-gray-800/60;
+  }
+  .certificate-list-item {
+    @apply flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0 text-left;
+  }
+  .certificate-list-item--bordered {
+    /* handled by divide-y */
+  }
+  .certificate-list-name {
+    @apply text-sm text-gray-300 leading-snug flex-1 min-w-0;
+  }
+  .certificate-list-year {
+    @apply text-xs text-neon-blue/80 font-medium shrink-0 tabular-nums pt-0.5;
+  }
+  .certificate-list-year--muted {
+    @apply text-gray-600;
+  }
+
+  /* Contact */
+  .contact-layout {
+    @apply grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 max-w-5xl;
+  }
+  .contact-info {
+    @apply lg:col-span-2 flex flex-col;
+  }
+  .contact-form {
+    @apply lg:col-span-3 flex flex-col;
+  }
+  .contact-info-link {
+    @apply flex items-start gap-3;
+  }
+  .contact-info-icon-wrap {
+    @apply flex items-center justify-center w-10 h-10 shrink-0 rounded-lg
+      bg-dark-300/50 border border-gray-800;
+  }
+  .contact-form-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5;
+  }
+  .form-field {
+    @apply flex flex-col;
+  }
+  .form-field--full {
+    @apply sm:col-span-2;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-gray-400 mb-2;
+  }
+  .form-input {
+    @apply w-full px-4 py-3 bg-dark-200/50 border border-gray-700 rounded-xl text-base text-white
+      placeholder-gray-500 transition-all duration-300 focus-neon hover:border-gray-600;
+  }
+  .form-input--textarea {
+    @apply resize-y min-h-[8rem];
+  }
+  .form-feedback {
+    @apply text-sm mt-4 text-left;
+  }
+  .form-feedback--success {
+    @apply text-green-400;
+  }
+  .form-feedback--error {
+    @apply text-red-400/90;
   }
 }
