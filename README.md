@@ -4,19 +4,23 @@ Personal site for **Thiago Pivatto**, Senior QA Engineer. Next.js 15 App Router,
 
 ## Quick start
 
-```bash
-# Prefer a mapped drive (P:) — Windows CMD does not support UNC paths for npm/next.
-net use P: "\\Pivatto_NAS\homes\thiagopivatto\Documentos\Projetos\Thiago Website\portfolio-master\portfolio"
-cd /d P:\
-
+```powershell
+# From PowerShell (not CMD). Scripts auto-fix UNC via pushd — you can also:
+#   Set-Location P:\
 npm install
-copy .env.example .env.local   # fill locally only — never commit
-npm run dev                    # development
-# or
-npm run build && npm start     # production locally
-# or
-npm run preview                # build + start
+Copy-Item .env.example .env.local   # fill locally only — never commit
+npm run dev                         # development
+npm run preview                     # production: build + start
 ```
+
+If you see `mkdir 'C:\Windows\.next'`, the shell is still on a UNC path without the wrapper — pull latest and use `npm run preview` (it calls `scripts/win-cwd.mjs`), or run:
+
+```powershell
+Set-Location P:\
+npm run preview
+```
+
+(`cd /d P:\` is CMD-only and fails in PowerShell.)
 
 `.env`, `.env.local` and `.env.*` are gitignored (only `.env.example` is committed). Secrets live in Vercel / your machine — never in git.
 
