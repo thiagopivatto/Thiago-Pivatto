@@ -220,7 +220,7 @@
       "clientId": "ascensus",
       "type": "contract",
       "start": "2025-04",
-      "end": null,
+      "end": "2026-12",
       "location": "Remote, US client",
       "remote": true,
       "domains": ["Financial Services", "Retirement & IRA", "Enterprise Systems"],
