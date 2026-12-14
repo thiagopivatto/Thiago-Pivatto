@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -12,6 +10,10 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/blob-report
+/.lighthouseci
 
 # next.js
 /.next/
@@ -23,6 +25,7 @@
 # misc
 .DS_Store
 *.pem
+Thumbs.db
 
 # debug
 npm-debug.log*
@@ -30,7 +33,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files — never commit secrets
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -38,3 +44,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# LinkedIn export drops (semi-automatic sync)
+/linkedin-export/
+*.zip
+
+# Pages Router archive pending deletion confirmation
+/src/_legacy_pages/
+
+# local tooling
+.turbo
+*.tsbuildinfo

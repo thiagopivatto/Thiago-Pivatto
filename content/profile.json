@@ -1,0 +1,977 @@
+{
+  "meta": {
+    "syncedAt": "2026-12-14T12:00:00.000Z",
+    "source": "manual",
+    "schemaVersion": 2
+  },
+  "basics": {
+    "name": "Thiago Pivatto",
+    "headline": {
+      "en": "Senior QA Engineer | Financial, Regulated & Enterprise Systems | AI-Assisted Quality Engineering",
+      "pt-br": "Senior QA Engineer | Financial, Regulated & Enterprise Systems | AI-Assisted Quality Engineering",
+      "es": "Senior QA Engineer | Financial, Regulated & Enterprise Systems | AI-Assisted Quality Engineering"
+    },
+    "roleLine": {
+      "en": "Senior QA Engineer",
+      "pt-br": "Senior QA Engineer",
+      "es": "Senior QA Engineer"
+    },
+    "descriptorLine": {
+      "en": "Financial, regulated & enterprise systems · AI-assisted quality engineering",
+      "pt-br": "Sistemas financeiros, regulados e empresariais · engenharia de qualidade assistida por IA",
+      "es": "Sistemas financieros, regulados y empresariales · ingeniería de calidad asistida por IA"
+    },
+    "hook": {
+      "en": "I help financial and regulated systems ship correct — and I can prove it in SQL, in the API layer, and before the release candidate goes out.",
+      "pt-br": "Ajudo sistemas financeiros e regulados a sair corretos — e posso provar isso em SQL, na camada de API e antes do release candidate.",
+      "es": "Ayudo a que los sistemas financieros y regulados salgan correctos — y puedo demostrarlo en SQL, en la capa de API y antes del release candidate."
+    },
+    "summary": [
+      {
+        "en": "Senior QA Engineer with 9+ years helping financial, healthcare, CPG, mobile, and global eCommerce systems ship reliably.",
+        "pt-br": "Senior QA Engineer com 9+ anos ajudando sistemas financeiros, de saúde, CPG, mobile e eCommerce global a sair com confiabilidade.",
+        "es": "Senior QA Engineer con 9+ años ayudando a que sistemas financieros, de salud, CPG, mobile y eCommerce global salgan con fiabilidad."
+      },
+      {
+        "en": "Since 2022, a remote B2B consultant for US and EU enterprises on fixed-scope and concurrent engagements, working directly in English with product and engineering partners.",
+        "pt-br": "Desde 2022, consultor B2B remoto para empresas dos EUA e da UE em engajamentos de escopo fixo e concurrentes, trabalhando em inglês com product e engineering.",
+        "es": "Desde 2022, consultor B2B remoto para empresas de EE. UU. y la UE en compromisos de alcance fijo y concurrentes, trabajando en inglés con product y engineering."
+      },
+      {
+        "en": "Pairs deep SQL and API debugging with AI-assisted workflows under human review.",
+        "pt-br": "Une depuração profunda de SQL e API a fluxos assistidos por IA sob revisão humana.",
+        "es": "Combina depuración profunda de SQL y API con flujos asistidos por IA bajo revisión humana."
+      }
+    ],
+    "location": "São Paulo, Brazil",
+    "timezone": "America/Sao_Paulo",
+    "yearsOfExperience": "9+",
+    "contractModel": {
+      "en": "Remote B2B contractor",
+      "pt-br": "Contratante B2B remoto",
+      "es": "Contratista B2B remoto"
+    },
+    "relocation": {
+      "en": "Open to relocation with visa sponsorship",
+      "pt-br": "Aberto a relocação com sponsorship de visto",
+      "es": "Abierto a reubicación con sponsorship de visa"
+    },
+    "contextLine": {
+      "en": "Remote B2B contractor · São Paulo, Brazil (UTC-3) · overlap with US ET/PT · open to relocation with visa sponsorship.",
+      "pt-br": "Contratante B2B remoto · São Paulo, Brasil (UTC-3) · overlap com US ET/PT · aberto a relocação com sponsorship de visto.",
+      "es": "Contratista B2B remoto · São Paulo, Brasil (UTC-3) · overlap con US ET/PT · abierto a reubicación con sponsorship de visa."
+    },
+    "eyebrow": {
+      "en": "Senior QA Engineer · Remote B2B · UTC-3",
+      "pt-br": "Senior QA Engineer · B2B remoto · UTC-3",
+      "es": "Senior QA Engineer · B2B remoto · UTC-3"
+    },
+    "openToRoles": [
+      "Senior QA Engineer",
+      "Software Quality Engineer",
+      "Test Automation Engineer",
+      "SDET",
+      "Test Engineer"
+    ],
+    "photo": "/images/profile.jpg",
+    "cvPdf": "/cv/Thiago_Pivatto_Senior_QA_Engineer.pdf"
+  },
+  "contact": {
+    "email": "contact@thiagopivatto.com",
+    "linkedin": "https://linkedin.com/in/thiagopivatto",
+    "github": "https://github.com/thiagopivatto"
+  },
+  "orgs": [
+    { "id": "persistent", "name": "Persistent Systems", "domain": "persistent.com", "logo": "/logos/persistent.png", "logoMono": true },
+    { "id": "ascensus", "name": "Ascensus", "domain": "ascensus.com", "logo": "/logos/ascensus.png", "logoMono": true },
+    { "id": "praxent", "name": "Praxent", "domain": "praxent.com", "logo": "/logos/praxent.png", "logoMono": true },
+    { "id": "step-up-for-students", "name": "Step Up for Students", "domain": "stepupforstudents.org", "logo": "/logos/step-up-for-students.png", "logoMono": true },
+    { "id": "andela", "name": "Andela", "domain": "andela.com", "logo": "/logos/andela.png", "logoMono": true },
+    { "id": "the-weather-channel", "name": "The Weather Channel", "domain": "weather.com", "logo": "/logos/the-weather-channel.png", "logoMono": true },
+    { "id": "appnovation", "name": "Appnovation", "domain": "appnovation.com", "logo": "/logos/appnovation.png", "logoMono": true },
+    { "id": "pfizer", "name": "Pfizer", "domain": "pfizer.com", "logo": "/logos/pfizer.png", "logoMono": true },
+    { "id": "dreamdev", "name": "DreamDev Technologies", "logo": "/logos/dreamdev.png", "logoMono": true },
+    { "id": "eshopworld", "name": "eShopWorld", "domain": "eshopworld.com", "logo": "/logos/eshopworld.png", "logoMono": true },
+    { "id": "tech-mahindra", "name": "Tech Mahindra", "domain": "techmahindra.com", "logo": "/logos/tech-mahindra.png", "logoMono": true },
+    { "id": "kimberly-clark", "name": "Kimberly-Clark", "domain": "kimberly-clark.com", "logo": "/logos/kimberly-clark.png", "logoMono": true },
+    { "id": "k2", "name": "K2 Partnering Solutions", "domain": "k2partnering.com", "logo": "/logos/k2.png", "logoMono": true },
+    { "id": "capgemini", "name": "Capgemini", "domain": "capgemini.com", "logo": "/logos/capgemini.png", "logoMono": true },
+    { "id": "agora", "name": "Ágora Investimentos", "domain": "agorainvest.com.br", "logo": "/logos/agora.png", "logoMono": true },
+    { "id": "sopra", "name": "Sopra Banking Software", "domain": "sbs-software.com", "logo": "/logos/sopra.png", "logoMono": true },
+    { "id": "bnp-paribas", "name": "BNP Paribas", "domain": "bnpparibas.com", "logo": "/logos/bnp-paribas.png", "logoMono": true },
+    { "id": "paccar-bank", "name": "PACCAR Bank", "logo": "/logos/paccar-bank.png", "logoMono": true },
+    { "id": "banrisul", "name": "Banrisul", "domain": "banrisul.com.br", "logo": "/logos/banrisul.png", "logoMono": true }
+  ],
+  "metrics": [
+    {
+      "id": "ascensus-test-cases",
+      "value": "300+",
+      "label": {
+        "en": "test cases covering IRA and retirement plan types",
+        "pt-br": "casos de teste cobrindo tipos de IRA e aposentadoria",
+        "es": "casos de prueba cubriendo tipos de IRA y jubilación"
+      },
+      "sourceOrgId": "ascensus"
+    },
+    {
+      "id": "sufs-sql-scripts",
+      "value": "10+",
+      "label": {
+        "en": "reusable Oracle SQL scripts adopted by the QA team",
+        "pt-br": "scripts Oracle SQL reutilizáveis adotados pelo time de QA",
+        "es": "scripts Oracle SQL reutilizables adoptados por el equipo de QA"
+      },
+      "sourceOrgId": "step-up-for-students"
+    },
+    {
+      "id": "twc-users",
+      "value": "~100M",
+      "label": {
+        "en": "users on the mobile app with go/no-go input",
+        "pt-br": "usuários no app mobile com input de go/no-go",
+        "es": "usuarios en la app móvil con input de go/no-go"
+      },
+      "sourceOrgId": "the-weather-channel"
+    },
+    {
+      "id": "eshopworld-countries",
+      "value": "30+",
+      "label": {
+        "en": "countries covered in cross-border commerce",
+        "pt-br": "países cobertos no comércio cross-border",
+        "es": "países cubiertos en comercio cross-border"
+      },
+      "sourceOrgId": "eshopworld"
+    },
+    {
+      "id": "kc-countries",
+      "value": "30+",
+      "label": {
+        "en": "countries across global CPG brands",
+        "pt-br": "países em marcas CPG globais",
+        "es": "países en marcas CPG globales"
+      },
+      "sourceOrgId": "kimberly-clark"
+    },
+    {
+      "id": "agora-regression",
+      "value": "~2h → ~30 min",
+      "label": {
+        "en": "regression run time after automation",
+        "pt-br": "tempo de regressão após automação",
+        "es": "tiempo de regresión tras la automatización"
+      },
+      "sourceOrgId": "agora"
+    },
+    {
+      "id": "sopra-test-cases",
+      "value": "200+",
+      "label": {
+        "en": "test cases on the Selenium + Java + Oracle framework",
+        "pt-br": "casos de teste no framework Selenium + Java + Oracle",
+        "es": "casos de prueba en el framework Selenium + Java + Oracle"
+      },
+      "sourceOrgId": "sopra"
+    }
+  ],
+  "highlights": [
+    {
+      "id": "years",
+      "value": "9+",
+      "label": {
+        "en": "years in QA across banking, retirement/IRA, fintech, healthcare, eCommerce and mobile",
+        "pt-br": "anos em QA em banking, retirement/IRA, fintech, healthcare, eCommerce e mobile",
+        "es": "años en QA en banking, retirement/IRA, fintech, healthcare, eCommerce y mobile"
+      }
+    },
+    {
+      "id": "users",
+      "value": "~100M",
+      "label": {
+        "en": "users — mobile releases at The Weather Channel",
+        "pt-br": "usuários — releases mobile na The Weather Channel",
+        "es": "usuarios — releases móviles en The Weather Channel"
+      }
+    },
+    {
+      "id": "ira-cases",
+      "value": "300+",
+      "label": {
+        "en": "test cases — IRA & retirement coverage at Ascensus",
+        "pt-br": "casos de teste — cobertura IRA e retirement na Ascensus",
+        "es": "casos de prueba — cobertura IRA y retirement en Ascensus"
+      }
+    },
+    {
+      "id": "regression",
+      "value": "~2h → ~30 min",
+      "label": {
+        "en": "regression time at Ágora Investimentos",
+        "pt-br": "tempo de regressão na Ágora Investimentos",
+        "es": "tiempo de regresión en Ágora Investimentos"
+      }
+    }
+  ],
+  "positions": [
+    {
+      "id": "ascensus-2025",
+      "title": "Senior QA Engineer",
+      "employerId": "persistent",
+      "clientId": "ascensus",
+      "type": "contract",
+      "start": "2025-04",
+      "end": null,
+      "location": "Remote, US client",
+      "remote": true,
+      "domains": ["Financial Services", "Retirement & IRA", "Enterprise Systems"],
+      "bullets": [
+        {
+          "en": "Covered all IRA and retirement plan types across bi-weekly release cycles, designing and executing 300+ test cases for functional, regression and release validation.",
+          "pt-br": "Cobri todos os tipos de IRA e planos de aposentadoria em ciclos bi-semanais, projetando e executando 300+ casos de teste para validação funcional, regressão e release.",
+          "es": "Cubrí todos los tipos de IRA y planes de jubilación en ciclos quincenales, diseñando y ejecutando 300+ casos de prueba para validación funcional, regresión y release."
+        },
+        {
+          "en": "Validate financial calculations, business rules and transactional data in Oracle and SQL Server with complex multi-table SQL before every release candidate.",
+          "pt-br": "Valido cálculos financeiros, regras de negócio e dados transacionais em Oracle e SQL Server com SQL complexo multi-tabela antes de cada release candidate.",
+          "es": "Valido cálculos financieros, reglas de negocio y datos transaccionales en Oracle y SQL Server con SQL complejo multi-tabla antes de cada release candidate."
+        },
+        {
+          "en": "Use Cursor to accelerate test case generation from user stories, refining edge cases under human review before execution.",
+          "pt-br": "Uso Cursor para acelerar a geração de casos de teste a partir de user stories, refinando edge cases sob revisão humana antes da execução.",
+          "es": "Uso Cursor para acelerar la generación de casos de prueba a partir de user stories, refinando edge cases bajo revisión humana antes de la ejecución."
+        },
+        {
+          "en": "Peer-review test cases and scripts written by other QA engineers and partner with Product Owners and developers on story reviews, defect triage and root cause analysis in English.",
+          "pt-br": "Faço peer review de casos de teste e scripts de outros QAs e colaboro com Product Owners e developers em story reviews, triage de defeitos e análise de causa raiz em inglês.",
+          "es": "Hago peer review de casos de prueba y scripts de otros QAs y colaboro con Product Owners y developers en story reviews, triage de defectos y análisis de causa raíz en inglés."
+        }
+      ],
+      "stack": ["Azure DevOps", "Jira", "Oracle", "SQL Server", "Cursor"],
+      "concurrent": false,
+      "metricIds": ["ascensus-test-cases"],
+      "source": "manual"
+    },
+    {
+      "id": "sufs-2025",
+      "title": "Senior QA Engineer",
+      "employerId": "praxent",
+      "clientId": "step-up-for-students",
+      "type": "contract",
+      "start": "2025-03",
+      "end": "2026-03",
+      "location": "Remote, US client",
+      "remote": true,
+      "domains": ["FinTech", "Scholarship & Payment Disbursement"],
+      "bullets": [
+        {
+          "en": "Validated end-to-end scholarship and payment disbursement workflows (functional, API, integration, regression) on a platform administering hundreds of millions of dollars annually.",
+          "pt-br": "Validei fluxos end-to-end de bolsas e disbursement de pagamentos (funcional, API, integração, regressão) em uma plataforma que administra centenas de milhões de dólares por ano.",
+          "es": "Validé flujos end-to-end de becas y disbursement de pagos (funcional, API, integración, regresión) en una plataforma que administra cientos de millones de dólares al año."
+        },
+        {
+          "en": "Created and standardized 10+ reusable Oracle SQL scripts adopted across the QA team for test data provisioning, financial validation and recurring database checks.",
+          "pt-br": "Criei e padronizei 10+ scripts Oracle SQL reutilizáveis adotados pelo time de QA para provisionamento de dados, validação financeira e checks recorrentes no banco.",
+          "es": "Creé y estandaricé 10+ scripts Oracle SQL reutilizables adoptados por el equipo de QA para provisionamiento de datos, validación financiera y checks recurrentes en la base."
+        },
+        {
+          "en": "Verified REST API responses, status codes and payloads in Postman across payment integrations.",
+          "pt-br": "Verifiquei respostas REST API, status codes e payloads no Postman em integrações de pagamento.",
+          "es": "Verifiqué respuestas REST API, status codes y payloads en Postman en integraciones de pago."
+        },
+        {
+          "en": "Reviewed user stories with product and engineering partners to surface requirement gaps before development.",
+          "pt-br": "Revisei user stories com product e engineering para expor gaps de requisitos antes do desenvolvimento.",
+          "es": "Revisé user stories con product y engineering para sacar a la luz gaps de requisitos antes del desarrollo."
+        }
+      ],
+      "stack": ["Oracle SQL", "Postman", "Azure DevOps"],
+      "concurrent": true,
+      "metricIds": ["sufs-sql-scripts"],
+      "source": "manual"
+    },
+    {
+      "id": "twc-2023",
+      "title": "Senior QA Engineer",
+      "employerId": "andela",
+      "clientId": "the-weather-channel",
+      "type": "contract",
+      "start": "2023-12",
+      "end": "2024-12",
+      "location": "Remote, US client",
+      "remote": true,
+      "domains": ["Consumer Mobile (iOS & Android)", "Real-Time Data"],
+      "bullets": [
+        {
+          "en": "Validated iOS and Android releases for a global consumer weather app serving ~100M users, using BrowserStack for cross-device coverage.",
+          "pt-br": "Validei releases iOS e Android de um app global de clima servindo ~100M usuários, usando BrowserStack para cobertura cross-device.",
+          "es": "Validé releases iOS y Android de una app global del clima que sirve a ~100M usuarios, usando BrowserStack para cobertura cross-device."
+        },
+        {
+          "en": "Isolated client-side vs. backend defects by intercepting network traffic and API payloads with Charles Proxy before release sign-off.",
+          "pt-br": "Isolei defeitos client-side vs. backend interceptando tráfego de rede e payloads de API com Charles Proxy antes do sign-off de release.",
+          "es": "Aislé defectos client-side vs. backend interceptando tráfico de red y payloads de API con Charles Proxy antes del sign-off de release."
+        },
+        {
+          "en": "Influenced release go/no-go decisions and defect prioritization directly with US and EU engineering and product stakeholders, backed by structured TestRail suites.",
+          "pt-br": "Influenciei decisões go/no-go de release e priorização de defeitos diretamente com stakeholders de engineering e product nos EUA e na UE, com suites estruturadas no TestRail.",
+          "es": "Influí en decisiones go/no-go de release y priorización de defectos directamente con stakeholders de engineering y product en EE. UU. y la UE, con suites estructuradas en TestRail."
+        }
+      ],
+      "stack": ["Jira", "TestRail", "Charles Proxy", "BrowserStack"],
+      "concurrent": false,
+      "metricIds": ["twc-users"],
+      "source": "manual"
+    },
+    {
+      "id": "pfizer-2023",
+      "title": "QA Engineer",
+      "employerId": "appnovation",
+      "clientId": "pfizer",
+      "type": "contract",
+      "start": "2023-08",
+      "end": "2024-04",
+      "location": "Remote",
+      "remote": true,
+      "domains": ["Healthcare & Pharma", "Regulated Platforms"],
+      "bullets": [
+        {
+          "en": "Validated UI and REST API behavior across regulated healthcare and pharmaceutical enterprise platforms.",
+          "pt-br": "Validei comportamento de UI e REST API em plataformas empresariais reguladas de healthcare e pharma.",
+          "es": "Validé comportamiento de UI y REST API en plataformas empresariales reguladas de healthcare y pharma."
+        },
+        {
+          "en": "Verified API requests, responses and network calls with Postman and Charles Proxy to isolate integration issues.",
+          "pt-br": "Verifiquei requests, responses e network calls com Postman e Charles Proxy para isolar problemas de integração.",
+          "es": "Verifiqué requests, responses y network calls con Postman y Charles Proxy para aislar problemas de integración."
+        },
+        {
+          "en": "Maintained structured, compliance-ready test plans and test cases in TestRail, supporting release validation and defect triage with global stakeholders.",
+          "pt-br": "Mantive planos e casos de teste estruturados e compliance-ready no TestRail, apoiando validação de release e triage de defeitos com stakeholders globais.",
+          "es": "Mantuve planes y casos de prueba estructurados y compliance-ready en TestRail, apoyando validación de release y triage de defectos con stakeholders globales."
+        }
+      ],
+      "stack": ["Postman", "Charles Proxy", "TestRail", "Jira"],
+      "concurrent": true,
+      "metricIds": [],
+      "source": "manual"
+    },
+    {
+      "id": "eshopworld-2022",
+      "title": "System Integration Tester",
+      "employerId": "dreamdev",
+      "clientId": "eshopworld",
+      "type": "contract",
+      "start": "2022-06",
+      "end": "2023-06",
+      "location": "Remote, client in Dublin, Ireland",
+      "remote": true,
+      "domains": ["Cross-Border eCommerce", "Payments, Tax, Logistics"],
+      "bullets": [
+        {
+          "en": "Covered the full cross-border commerce lifecycle (user creation, account management, catalog, checkout, shipping, order tracking and after-sales) in 30+ countries for brands including Golden Goose, Lee, Wrangler and Damiani.",
+          "pt-br": "Cobri o ciclo completo de comércio cross-border (criação de usuário, conta, catálogo, checkout, shipping, tracking e after-sales) em 30+ países para marcas incluindo Golden Goose, Lee, Wrangler e Damiani.",
+          "es": "Cubrí el ciclo completo de comercio cross-border (creación de usuario, cuenta, catálogo, checkout, shipping, tracking y after-sales) en 30+ países para marcas incluyendo Golden Goose, Lee, Wrangler y Damiani."
+        },
+        {
+          "en": "Validated localized flows across countries and cultures, verifying payment, tax and logistics APIs in Postman.",
+          "pt-br": "Validei fluxos localizados entre países e culturas, verificando APIs de pagamento, tax e logistics no Postman.",
+          "es": "Validé flujos localizados entre países y culturas, verificando APIs de pago, tax y logistics en Postman."
+        },
+        {
+          "en": "Isolated and triaged backend integration defects with distributed engineering teams before release.",
+          "pt-br": "Isolei e triagiei defeitos de integração backend com times de engineering distribuídos antes do release.",
+          "es": "Aislé y triagé defectos de integración backend con equipos de engineering distribuidos antes del release."
+        }
+      ],
+      "stack": ["Postman", "Azure DevOps", "Jira"],
+      "concurrent": false,
+      "metricIds": ["eshopworld-countries"],
+      "source": "manual"
+    },
+    {
+      "id": "kc-2021",
+      "title": "QA Engineer",
+      "employerId": "tech-mahindra",
+      "clientId": "kimberly-clark",
+      "type": "full-time",
+      "start": "2021-11",
+      "end": "2022-06",
+      "location": "São Paulo",
+      "remote": false,
+      "domains": ["Consumer Packaged Goods", "multi-brand, multi-locale"],
+      "bullets": [
+        {
+          "en": "Validated global CPG brands across 30+ countries, rotating daily between markets, locales and environments with functional, regression and UAT coverage on web, desktop and mobile.",
+          "pt-br": "Validei marcas CPG globais em 30+ países, rotacionando diariamente entre mercados, locales e ambientes com cobertura funcional, regressão e UAT em web, desktop e mobile.",
+          "es": "Validé marcas CPG globales en 30+ países, rotando diariamente entre mercados, locales y entornos con cobertura funcional, regresión y UAT en web, desktop y mobile."
+        },
+        {
+          "en": "Diagnosed front-end and network defects in Chrome DevTools, tracked them in Jira and supported release sign-off.",
+          "pt-br": "Diagnostiquei defeitos de front-end e rede no Chrome DevTools, rastreiei no Jira e apoiei o sign-off de release.",
+          "es": "Diagnostiqué defectos de front-end y red en Chrome DevTools, los rastreé en Jira y apoyé el sign-off de release."
+        }
+      ],
+      "stack": ["Jira", "Chrome DevTools"],
+      "concurrent": false,
+      "metricIds": ["kc-countries"],
+      "source": "manual"
+    },
+    {
+      "id": "k2-2021",
+      "title": "QA Automation Engineer",
+      "employerId": "k2",
+      "type": "full-time",
+      "start": "2021-07",
+      "end": "2021-11",
+      "location": "São Paulo",
+      "remote": false,
+      "domains": ["Salesforce CRM", "Internal HR Platforms"],
+      "bullets": [
+        {
+          "en": "Architected a Katalon Studio + Groovy automation framework from scratch for Salesforce CRM workflows and HR platforms, versioned in Bitbucket.",
+          "pt-br": "Arquitetei um framework de automação Katalon Studio + Groovy do zero para workflows Salesforce CRM e plataformas de RH, versionado no Bitbucket.",
+          "es": "Arquitecté un framework de automatización Katalon Studio + Groovy desde cero para workflows Salesforce CRM y plataformas de RR. HH., versionado en Bitbucket."
+        },
+        {
+          "en": "Automated critical end-to-end Salesforce regression scenarios, managing test cases and results in Zephyr.",
+          "pt-br": "Automatizei cenários críticos de regressão end-to-end no Salesforce, gerenciando casos e resultados no Zephyr.",
+          "es": "Automatizé escenarios críticos de regresión end-to-end en Salesforce, gestionando casos y resultados en Zephyr."
+        },
+        {
+          "en": "Integrated the suites into Azure DevOps pipelines, enabling scheduled, unattended regression runs.",
+          "pt-br": "Integrei as suites em pipelines do Azure DevOps, habilitando regressões agendadas e unattended.",
+          "es": "Integré las suites en pipelines de Azure DevOps, habilitando regresiones programadas y unattended."
+        }
+      ],
+      "stack": ["Katalon Studio", "Groovy", "Salesforce", "Azure DevOps", "Bitbucket", "Zephyr"],
+      "concurrent": false,
+      "metricIds": [],
+      "source": "manual"
+    },
+    {
+      "id": "agora-2020",
+      "title": "Test Automation Engineer",
+      "employerId": "capgemini",
+      "clientId": "agora",
+      "type": "full-time",
+      "start": "2020-10",
+      "end": "2021-07",
+      "location": "Barueri, SP",
+      "remote": false,
+      "domains": ["Retail Investment & Trading (web and mobile)"],
+      "bullets": [
+        {
+          "en": "Built and optimized a Selenium WebDriver + C# (xUnit) framework for web and mobile (Appium) trading apps, cutting regression runs from ~2h → ~30 min.",
+          "pt-br": "Construí e otimizei um framework Selenium WebDriver + C# (xUnit) para apps de trading web e mobile (Appium), reduzindo regressões de ~2h → ~30 min.",
+          "es": "Construí y optimicé un framework Selenium WebDriver + C# (xUnit) para apps de trading web y mobile (Appium), reduciendo regresiones de ~2h → ~30 min."
+        },
+        {
+          "en": "Defined test automation standards and release quality gates, integrating suites into the TFS CI/CD pipeline.",
+          "pt-br": "Defini padrões de automação de testes e quality gates de release, integrando suites no pipeline CI/CD do TFS.",
+          "es": "Definí estándares de automatización de pruebas y quality gates de release, integrando suites en el pipeline CI/CD de TFS."
+        },
+        {
+          "en": "Built and configured Docker containers to standardize and isolate test execution environments.",
+          "pt-br": "Construí e configurei containers Docker para padronizar e isolar ambientes de execução de testes.",
+          "es": "Construí y configuré contenedores Docker para estandarizar y aislar entornos de ejecución de pruebas."
+        }
+      ],
+      "stack": ["Selenium WebDriver", "Appium", "C#", "xUnit", "Docker", "TFS"],
+      "concurrent": false,
+      "metricIds": ["agora-regression"],
+      "source": "manual"
+    },
+    {
+      "id": "sopra-lead-2018",
+      "title": "Test Analyst & QA Team Lead",
+      "employerId": "sopra",
+      "type": "full-time",
+      "start": "2018-04",
+      "end": "2020-10",
+      "location": "São Paulo",
+      "remote": false,
+      "domains": ["Enterprise Banking", "clients BNP Paribas, PACCAR Bank, Banrisul"],
+      "bullets": [
+        {
+          "en": "Led QA across banking clients BNP Paribas, PACCAR Bank and Banrisul, setting QA standards and release readiness criteria and onboarding new members on the framework, execution and defect management.",
+          "pt-br": "Liderei QA nos clientes bancários BNP Paribas, PACCAR Bank e Banrisul, definindo padrões de QA e critérios de release readiness e fazendo onboarding de novos membros no framework, execução e gestão de defeitos.",
+          "es": "Lideré QA en los clientes bancarios BNP Paribas, PACCAR Bank y Banrisul, definiendo estándares de QA y criterios de release readiness y haciendo onboarding de nuevos miembros en el framework, ejecución y gestión de defectos."
+        },
+        {
+          "en": "Caught a critical rounding defect that broke core financial calculations before release, among 200+ test cases authored for the Selenium + Java + Oracle framework.",
+          "pt-br": "Peguei um defeito crítico de arredondamento que quebrava cálculos financeiros centrais antes do release, entre 200+ casos de teste escritos para o framework Selenium + Java + Oracle.",
+          "es": "Detecté un defecto crítico de redondeo que rompía cálculos financieros centrales antes del release, entre 200+ casos de prueba escritos para el framework Selenium + Java + Oracle."
+        },
+        {
+          "en": "Ran Jenkins automation suites on AWS EC2 and validated logs, artifacts and serverless flows across S3 and Lambda.",
+          "pt-br": "Executei suites de automação Jenkins em AWS EC2 e validei logs, artefatos e fluxos serverless em S3 e Lambda.",
+          "es": "Ejecuté suites de automatización Jenkins en AWS EC2 y validé logs, artefactos y flujos serverless en S3 y Lambda."
+        },
+        {
+          "en": "Validated banking APIs with SoapUI and backend data in Oracle SQL and produced QA documentation supporting regulatory audit readiness and PACCAR Bank's Central Bank of Brazil authorization.",
+          "pt-br": "Validei APIs bancárias com SoapUI e dados de backend em Oracle SQL e produzi documentação de QA apoiando prontidão para auditoria regulatória e a autorização do PACCAR Bank no Banco Central do Brasil.",
+          "es": "Validé APIs bancarias con SoapUI y datos de backend en Oracle SQL y produje documentación de QA apoyando la preparación para auditoría regulatoria y la autorización de PACCAR Bank en el Banco Central de Brasil."
+        }
+      ],
+      "stack": ["Selenium", "Java", "Oracle SQL", "SoapUI", "Jenkins", "AWS (S3, EC2, Lambda)"],
+      "concurrent": false,
+      "metricIds": ["sopra-test-cases"],
+      "source": "manual"
+    },
+    {
+      "id": "sopra-intern-2017",
+      "title": "Test Automation Intern",
+      "employerId": "sopra",
+      "type": "internship",
+      "start": "2017-08",
+      "end": "2018-04",
+      "location": "São Paulo",
+      "remote": false,
+      "domains": ["Enterprise Banking"],
+      "bullets": [
+        {
+          "en": "Wrote and executed Selenium WebDriver + Java test scripts and manual regression suites under senior guidance.",
+          "pt-br": "Escrevi e executei scripts Selenium WebDriver + Java e suites manuais de regressão sob orientação de seniors.",
+          "es": "Escribí y ejecuté scripts Selenium WebDriver + Java y suites manuales de regresión bajo orientación de seniors."
+        },
+        {
+          "en": "Validated backend data in Oracle SQL and logged defects for the banking product teams.",
+          "pt-br": "Validei dados de backend em Oracle SQL e registrei defeitos para os times de produto bancário.",
+          "es": "Validé datos de backend en Oracle SQL y registré defectos para los equipos de producto bancario."
+        }
+      ],
+      "stack": ["Selenium WebDriver", "Java", "Oracle SQL"],
+      "concurrent": false,
+      "metricIds": [],
+      "source": "manual"
+    }
+  ],
+  "projects": [
+    {
+      "id": "tuneapp",
+      "name": "Guess That Tune (TuneApp)",
+      "tagline": {
+        "en": "Real-time multiplayer music-guessing game",
+        "pt-br": "Jogo multiplayer em tempo real de adivinhar músicas",
+        "es": "Juego multiplayer en tiempo real para adivinar canciones"
+      },
+      "description": {
+        "en": "Built with React, TypeScript, Vite, Supabase (realtime and auth), Tailwind CSS and Framer Motion on the Deezer catalog, deployed on Vercel. Five single-player and local modes plus online casual and ranked matchmaking (1v1, 2v2, 3–6 player Arena). OAuth with Google, Spotify and Discord.",
+        "pt-br": "Feito com React, TypeScript, Vite, Supabase (realtime e auth), Tailwind CSS e Framer Motion no catálogo Deezer, deploy na Vercel. Cinco modos single-player e local mais matchmaking online casual e ranked (1v1, 2v2, Arena 3–6). OAuth com Google, Spotify e Discord.",
+        "es": "Hecho con React, TypeScript, Vite, Supabase (realtime y auth), Tailwind CSS y Framer Motion sobre el catálogo Deezer, deploy en Vercel. Cinco modos single-player y local más matchmaking online casual y ranked (1v1, 2v2, Arena 3–6). OAuth con Google, Spotify y Discord."
+      },
+      "stack": ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Framer Motion", "Vercel"],
+      "liveUrl": "https://tune-app-virid.vercel.app",
+      "repoUrl": "https://github.com/thiagopivatto/TuneApp",
+      "repo": "thiagopivatto/TuneApp",
+      "testing": ["Vitest", "React Testing Library", "coverage reporting"],
+      "category": "featured"
+    },
+    {
+      "id": "ultron",
+      "name": "Ultron",
+      "tagline": {
+        "en": "Multi-LLM WhatsApp bot",
+        "pt-br": "Bot WhatsApp multi-LLM",
+        "es": "Bot de WhatsApp multi-LLM"
+      },
+      "description": {
+        "en": "Built with Node.js 20, Baileys and SQLite, with unit, smoke, handler dry-run, integration and latency-benchmark test suites.",
+        "pt-br": "Feito com Node.js 20, Baileys e SQLite, com suites de unit, smoke, handler dry-run, integração e latency-benchmark.",
+        "es": "Hecho con Node.js 20, Baileys y SQLite, con suites de unit, smoke, handler dry-run, integración y latency-benchmark."
+      },
+      "stack": ["Node.js 20", "Baileys", "SQLite"],
+      "repoUrl": "https://github.com/thiagopivatto/automato",
+      "repo": "thiagopivatto/automato",
+      "testing": ["unit", "smoke", "handler dry-run", "integration", "latency-benchmark"],
+      "category": "featured"
+    },
+    {
+      "id": "portfolio",
+      "name": "thiagopivatto.com",
+      "tagline": {
+        "en": "This site — trilingual portfolio generated from LinkedIn data",
+        "pt-br": "Este site — portfólio trilingual gerado a partir de dados do LinkedIn",
+        "es": "Este sitio — portafolio trilingüe generado a partir de datos de LinkedIn"
+      },
+      "description": {
+        "en": "Next.js and TypeScript, trilingual, generated from LinkedIn data, and tested in CI with Playwright, axe, Lighthouse CI and visual regression.",
+        "pt-br": "Next.js e TypeScript, trilingual, gerado a partir de dados do LinkedIn, e testado em CI com Playwright, axe, Lighthouse CI e visual regression.",
+        "es": "Next.js y TypeScript, trilingüe, generado a partir de datos de LinkedIn, y probado en CI con Playwright, axe, Lighthouse CI y visual regression."
+      },
+      "stack": ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
+      "repoUrl": "https://github.com/thiagopivatto/portfolio",
+      "repo": "thiagopivatto/portfolio",
+      "testing": ["Playwright", "axe", "Lighthouse CI", "visual regression"],
+      "category": "featured"
+    },
+    {
+      "id": "startup-one",
+      "name": "Startup One",
+      "tagline": {
+        "en": "Undergraduate startup project",
+        "pt-br": "Projeto de startup na graduação",
+        "es": "Proyecto de startup en la carrera"
+      },
+      "description": {
+        "en": "Led a startup project during undergraduate studies at FIAP.",
+        "pt-br": "Liderei um projeto de startup durante a graduação na FIAP.",
+        "es": "Lideré un proyecto de startup durante la carrera en FIAP."
+      },
+      "stack": [],
+      "testing": [],
+      "category": "academic"
+    },
+    {
+      "id": "hud-car",
+      "name": "HUD Car",
+      "tagline": {
+        "en": "Automotive head-up display",
+        "pt-br": "Head-up display automotivo",
+        "es": "Head-up display automotriz"
+      },
+      "description": {
+        "en": "Automotive head-up display solution integrating software and hardware.",
+        "pt-br": "Solução de head-up display automotivo integrando software e hardware.",
+        "es": "Solución de head-up display automotriz integrando software y hardware."
+      },
+      "stack": [],
+      "testing": [],
+      "category": "academic"
+    },
+    {
+      "id": "chinchiapp",
+      "name": "ChinchiApp",
+      "tagline": {
+        "en": "Accessibility-focused academic app",
+        "pt-br": "App acadêmico com foco em acessibilidade",
+        "es": "App académica con foco en accesibilidad"
+      },
+      "description": {
+        "en": "App supporting academic needs with an accessibility focus.",
+        "pt-br": "App de apoio acadêmico com foco em acessibilidade.",
+        "es": "App de apoyo académico con foco en accesibilidad."
+      },
+      "stack": [],
+      "testing": [],
+      "category": "academic"
+    },
+    {
+      "id": "aircup",
+      "name": "AirCup",
+      "tagline": {
+        "en": "Competition drone",
+        "pt-br": "Drone de competição",
+        "es": "Drone de competencia"
+      },
+      "description": {
+        "en": "Competition drone showcasing engineering skills.",
+        "pt-br": "Drone de competição demonstrando habilidades de engenharia.",
+        "es": "Drone de competencia que demuestra habilidades de ingeniería."
+      },
+      "stack": [],
+      "testing": [],
+      "category": "academic"
+    },
+    {
+      "id": "cybercup",
+      "name": "CyberCup",
+      "tagline": {
+        "en": "AGV robot",
+        "pt-br": "Robô AGV",
+        "es": "Robot AGV"
+      },
+      "description": {
+        "en": "AGV robot emphasizing automation and system reliability.",
+        "pt-br": "Robô AGV com ênfase em automação e confiabilidade de sistema.",
+        "es": "Robot AGV con énfasis en automatización y fiabilidad del sistema."
+      },
+      "stack": [],
+      "testing": [],
+      "category": "academic"
+    },
+    {
+      "id": "alfabeta",
+      "name": "AlfaBeta",
+      "tagline": {
+        "en": "Android entrance-exam quiz",
+        "pt-br": "Quiz Android para vestibular",
+        "es": "Quiz Android para examen de ingreso"
+      },
+      "description": {
+        "en": "Android quiz game for university entrance exam preparation.",
+        "pt-br": "Jogo de quiz Android para preparação de vestibular.",
+        "es": "Juego de quiz Android para preparación del examen de ingreso."
+      },
+      "stack": ["Android"],
+      "testing": [],
+      "category": "academic"
+    }
+  ],
+  "skills": [
+    { "name": "Risk-based testing", "group": "practices", "level": "professional" },
+    { "name": "Shift-left testing", "group": "practices", "level": "professional" },
+    { "name": "Release gates", "group": "practices", "level": "professional" },
+    { "name": "Regulatory & compliance testing", "group": "practices", "level": "professional" },
+    { "name": "Financial data validation", "group": "practices", "level": "professional" },
+    { "name": "E2E", "group": "practices", "level": "professional" },
+    { "name": "Regression", "group": "practices", "level": "professional" },
+    { "name": "Smoke & sanity", "group": "practices", "level": "professional" },
+    { "name": "Exploratory", "group": "practices", "level": "professional" },
+    { "name": "UAT", "group": "practices", "level": "professional" },
+    { "name": "Cross-browser & cross-device", "group": "practices", "level": "professional" },
+    { "name": "Root cause analysis", "group": "practices", "level": "professional" },
+    { "name": "Oracle", "group": "data", "level": "professional" },
+    { "name": "SQL Server", "group": "data", "level": "professional" },
+    { "name": "SQL", "group": "data", "level": "professional" },
+    { "name": "REST APIs", "group": "api", "level": "professional" },
+    { "name": "SOAP", "group": "api", "level": "professional" },
+    { "name": "Postman", "group": "api", "level": "professional" },
+    { "name": "SoapUI", "group": "api", "level": "professional" },
+    { "name": "Charles Proxy", "group": "api", "level": "professional" },
+    { "name": "Chrome DevTools", "group": "api", "level": "professional" },
+    { "name": "Selenium WebDriver", "group": "automation", "level": "professional" },
+    { "name": "Appium", "group": "automation", "level": "professional" },
+    { "name": "Katalon Studio", "group": "automation", "level": "professional" },
+    { "name": "xUnit", "group": "automation", "level": "professional" },
+    { "name": "Page Object Model", "group": "automation", "level": "professional" },
+    { "name": "Java (QA automation)", "group": "languages", "level": "professional" },
+    { "name": "C# (QA automation)", "group": "languages", "level": "professional" },
+    { "name": "Groovy (QA automation)", "group": "languages", "level": "professional" },
+    { "name": "Azure DevOps", "group": "cicd-cloud", "level": "professional" },
+    { "name": "Jenkins", "group": "cicd-cloud", "level": "professional" },
+    { "name": "TFS", "group": "cicd-cloud", "level": "professional" },
+    { "name": "Docker", "group": "cicd-cloud", "level": "professional" },
+    { "name": "Git", "group": "cicd-cloud", "level": "professional" },
+    { "name": "Bitbucket", "group": "cicd-cloud", "level": "professional" },
+    { "name": "AWS (EC2, S3, Lambda)", "group": "cicd-cloud", "level": "professional" },
+    { "name": "Android & iOS testing", "group": "mobile-tools", "level": "professional" },
+    { "name": "BrowserStack", "group": "mobile-tools", "level": "professional" },
+    { "name": "Jira", "group": "mobile-tools", "level": "professional" },
+    { "name": "TestRail", "group": "mobile-tools", "level": "professional" },
+    { "name": "Zephyr", "group": "mobile-tools", "level": "professional" },
+    { "name": "Salesforce CRM", "group": "mobile-tools", "level": "professional" },
+    { "name": "Cursor", "group": "ai", "level": "professional" },
+    { "name": "Claude", "group": "ai", "level": "professional" },
+    { "name": "GitHub Copilot", "group": "ai", "level": "professional" },
+    { "name": "Playwright", "group": "automation", "level": "personal" },
+    { "name": "TypeScript", "group": "languages", "level": "personal" },
+    { "name": "JavaScript", "group": "languages", "level": "personal" },
+    { "name": "Node.js", "group": "languages", "level": "personal" },
+    { "name": "SQLite", "group": "data", "level": "personal" },
+    { "name": "Vitest", "group": "automation", "level": "personal" },
+    { "name": "GitHub Actions", "group": "cicd-cloud", "level": "personal" },
+    { "name": "Supabase", "group": "cicd-cloud", "level": "personal" },
+    { "name": "React", "group": "languages", "level": "personal" }
+  ],
+  "certifications": [
+    { "name": "SIELE (Spanish, B1)", "issuer": "Instituto Cervantes", "year": 2023, "category": "language" },
+    { "name": "Cambridge First Certificate in English (FCE)", "issuer": "Cambridge Assessment English", "category": "language" },
+    { "name": "TOEFL ITP", "issuer": "ETS", "category": "language" },
+    { "name": "Compliance & Quality Assurance", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Business Intelligence (BI)", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Biohacking, Deep Web and Cryptography", "issuer": "FIAP ON", "category": "course" },
+    { "name": "IT Governance", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Intelligence and Counterintelligence", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Forensic Expertise in Cyber Defense", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Big Data & Analytics", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Cloud Computing & Data Science", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Android Development", "issuer": "FIAP ON", "category": "course" },
+    { "name": "Cloudera Developer Training for Apache Spark & Hadoop", "issuer": "Cloudera", "year": 2017, "category": "other" },
+    { "name": "Programming Course", "issuer": "Other", "year": 2013, "category": "other" }
+  ],
+  "education": [
+    {
+      "school": "FIAP (Centro Universitário)",
+      "degree": {
+        "en": "B.Sc. in Computer Engineering",
+        "pt-br": "Bacharelado em Engenharia de Computação",
+        "es": "Licenciatura en Ingeniería de Computación"
+      },
+      "start": "2016-01",
+      "end": "2020-12",
+      "location": "São Paulo"
+    },
+    {
+      "school": "ETEC Centro Paula Souza",
+      "degree": {
+        "en": "Technical Degree in Computer Science (Computer Technician)",
+        "pt-br": "Técnico em Informática",
+        "es": "Técnico en Informática"
+      },
+      "start": "2014-01",
+      "end": "2015-12",
+      "location": "São Paulo"
+    }
+  ],
+  "languages": [
+    {
+      "name": { "en": "English", "pt-br": "Inglês", "es": "Inglés" },
+      "level": "Fluent"
+    },
+    {
+      "name": { "en": "Portuguese", "pt-br": "Português", "es": "Portugués" },
+      "level": "Native"
+    },
+    {
+      "name": { "en": "Spanish", "pt-br": "Espanhol", "es": "Español" },
+      "level": "B1 — SIELE"
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "ascensus-ira",
+      "slug": "retirement-ira-release-quality",
+      "title": {
+        "en": "Release quality for retirement & IRA platforms",
+        "pt-br": "Qualidade de release em plataformas de retirement e IRA",
+        "es": "Calidad de release en plataformas de retirement e IRA"
+      },
+      "summary": {
+        "en": "All IRA and plan types, 300+ test cases, bi-weekly releases, SQL validation before every release candidate, peer review, and Cursor-assisted test design under human review.",
+        "pt-br": "Todos os tipos de IRA e planos, 300+ casos de teste, releases bi-semanais, validação SQL antes de cada release candidate, peer review e design de testes com Cursor sob revisão humana.",
+        "es": "Todos los tipos de IRA y planes, 300+ casos de prueba, releases quincenales, validación SQL antes de cada release candidate, peer review y diseño de pruebas con Cursor bajo revisión humana."
+      },
+      "relatedPositionId": "ascensus-2025",
+      "readingMinutes": 6,
+      "sections": {
+        "context": {
+          "en": "Ascensus retirement and IRA platforms ship on a bi-weekly cadence. Incorrect calculations or incomplete plan-type coverage can escape into production and affect participant accounts.",
+          "pt-br": "As plataformas de retirement e IRA da Ascensus saem em cadência bi-semanal. Cálculos incorretos ou cobertura incompleta de tipos de plano podem escapar para produção e afetar contas de participantes.",
+          "es": "Las plataformas de retirement e IRA de Ascensus salen en cadencia quincenal. Cálculos incorrectos o cobertura incompleta de tipos de plan pueden escapar a producción y afectar cuentas de participantes."
+        },
+        "risk": {
+          "en": "Financial calculation errors, incomplete IRA/plan coverage, and late discovery of requirement gaps are the primary release risks.",
+          "pt-br": "Erros de cálculo financeiro, cobertura incompleta de IRA/planos e descoberta tardia de gaps de requisito são os riscos principais de release.",
+          "es": "Errores de cálculo financiero, cobertura incompleta de IRA/planes y descubrimiento tardío de gaps de requisito son los riesgos principales de release."
+        },
+        "approach": {
+          "en": "Designed and executed 300+ functional, regression and release-validation cases covering all IRA and retirement plan types. Validated calculations and transactional data in Oracle and SQL Server with multi-table SQL before every release candidate. Used Cursor to draft cases from user stories, then refined edge cases under human review. Peer-reviewed other QA engineers' cases and joined story reviews with Product Owners and developers.",
+          "pt-br": "Projetei e executei 300+ casos funcionais, de regressão e de validação de release cobrindo todos os tipos de IRA e planos. Validei cálculos e dados transacionais em Oracle e SQL Server com SQL multi-tabela antes de cada release candidate. Usei Cursor para rascunhar casos a partir de user stories e refinei edge cases sob revisão humana. Fiz peer review dos casos de outros QAs e participei de story reviews com Product Owners e developers.",
+          "es": "Diseñé y ejecuté 300+ casos funcionales, de regresión y de validación de release cubriendo todos los tipos de IRA y planes. Validé cálculos y datos transaccionales en Oracle y SQL Server con SQL multi-tabla antes de cada release candidate. Usé Cursor para bocetar casos a partir de user stories y refinó edge cases bajo revisión humana. Hice peer review de los casos de otros QAs y participé en story reviews con Product Owners y developers."
+        },
+        "outcome": {
+          "en": "Release candidates entered sign-off with structured IRA/plan coverage and SQL-backed financial checks. Peer review and story reviews reduced late surprises in defect triage.",
+          "pt-br": "Release candidates entraram em sign-off com cobertura estruturada de IRA/planos e checks financeiros baseados em SQL. Peer review e story reviews reduziram surpresas tardias no triage de defeitos.",
+          "es": "Los release candidates entraron a sign-off con cobertura estructurada de IRA/planes y checks financieros basados en SQL. Peer review y story reviews redujeron sorpresas tardías en el triage de defectos."
+        },
+        "tools": ["Azure DevOps", "Jira", "Oracle", "SQL Server", "Cursor"]
+      },
+      "source": "manual"
+    },
+    {
+      "id": "sopra-rounding",
+      "slug": "banking-rounding-defect",
+      "title": {
+        "en": "Catching a financial-calculation defect in core banking",
+        "pt-br": "Capturando um defeito de cálculo financeiro em core banking",
+        "es": "Detectando un defecto de cálculo financiero en core banking"
+      },
+      "summary": {
+        "en": "Critical rounding defect caught before release, 200+ test cases on a Selenium + Java + Oracle framework, Jenkins suites on AWS, and audit readiness including PACCAR Bank's Central Bank of Brazil authorization.",
+        "pt-br": "Defeito crítico de arredondamento capturado antes do release, 200+ casos de teste em um framework Selenium + Java + Oracle, suites Jenkins na AWS e prontidão para auditoria incluindo a autorização do PACCAR Bank no Banco Central do Brasil.",
+        "es": "Defecto crítico de redondeo detectado antes del release, 200+ casos de prueba en un framework Selenium + Java + Oracle, suites Jenkins en AWS y preparación para auditoría incluyendo la autorización de PACCAR Bank en el Banco Central de Brasil."
+      },
+      "relatedPositionId": "sopra-lead-2018",
+      "readingMinutes": 7,
+      "sections": {
+        "context": {
+          "en": "At Sopra Banking Software, QA covered enterprise banking clients including BNP Paribas, PACCAR Bank and Banrisul. Core financial calculations had to survive release gates and regulatory scrutiny.",
+          "pt-br": "Na Sopra Banking Software, o QA cobria clientes de enterprise banking incluindo BNP Paribas, PACCAR Bank e Banrisul. Cálculos financeiros centrais precisavam passar por quality gates e escrutínio regulatório.",
+          "es": "En Sopra Banking Software, el QA cubría clientes de enterprise banking incluyendo BNP Paribas, PACCAR Bank y Banrisul. Los cálculos financieros centrales debían pasar quality gates y escrutinio regulatorio."
+        },
+        "risk": {
+          "en": "A rounding defect in core financial calculations can corrupt balances and block regulatory authorization.",
+          "pt-br": "Um defeito de arredondamento em cálculos financeiros centrais pode corromper saldos e bloquear autorização regulatória.",
+          "es": "Un defecto de redondeo en cálculos financieros centrales puede corromper saldos y bloquear la autorización regulatoria."
+        },
+        "approach": {
+          "en": "Authored 200+ cases for the Selenium + Java + Oracle framework, led QA standards and release readiness, ran Jenkins suites on AWS EC2, and validated APIs with SoapUI plus backend data in Oracle SQL. Produced QA documentation supporting audit readiness and PACCAR Bank's Central Bank of Brazil authorization.",
+          "pt-br": "Escrevi 200+ casos para o framework Selenium + Java + Oracle, liderei padrões de QA e release readiness, executei suites Jenkins em AWS EC2 e validei APIs com SoapUI além de dados de backend em Oracle SQL. Produzi documentação de QA apoiando prontidão para auditoria e a autorização do PACCAR Bank no Banco Central do Brasil.",
+          "es": "Escribí 200+ casos para el framework Selenium + Java + Oracle, lideré estándares de QA y release readiness, ejecuté suites Jenkins en AWS EC2 y validé APIs con SoapUI además de datos de backend en Oracle SQL. Produje documentación de QA apoyando la preparación para auditoría y la autorización de PACCAR Bank en el Banco Central de Brasil."
+        },
+        "outcome": {
+          "en": "A critical rounding defect that broke core financial calculations was caught before release. Documentation supported regulatory audit readiness for PACCAR Bank.",
+          "pt-br": "Um defeito crítico de arredondamento que quebrava cálculos financeiros centrais foi capturado antes do release. A documentação apoiou a prontidão para auditoria regulatória do PACCAR Bank.",
+          "es": "Un defecto crítico de redondeo que rompía cálculos financieros centrales se detectó antes del release. La documentación apoyó la preparación para auditoría regulatoria de PACCAR Bank."
+        },
+        "tools": ["Selenium", "Java", "Oracle SQL", "SoapUI", "Jenkins", "AWS (S3, EC2, Lambda)"]
+      },
+      "source": "manual"
+    },
+    {
+      "id": "twc-mobile",
+      "slug": "mobile-release-gates-100m",
+      "title": {
+        "en": "Mobile release gates at ~100M-user scale",
+        "pt-br": "Quality gates mobile na escala de ~100M usuários",
+        "es": "Quality gates móviles a escala de ~100M usuarios"
+      },
+      "summary": {
+        "en": "iOS and Android with BrowserStack, Charles Proxy network isolation, and go/no-go input with US and EU stakeholders.",
+        "pt-br": "iOS e Android com BrowserStack, isolamento de rede com Charles Proxy e input go/no-go com stakeholders nos EUA e na UE.",
+        "es": "iOS y Android con BrowserStack, aislamiento de red con Charles Proxy e input go/no-go con stakeholders en EE. UU. y la UE."
+      },
+      "relatedPositionId": "twc-2023",
+      "readingMinutes": 5,
+      "sections": {
+        "context": {
+          "en": "The Weather Channel ships iOS and Android releases for a global consumer weather app serving ~100M users. Defects at that scale need clear client vs. backend isolation before sign-off.",
+          "pt-br": "A The Weather Channel publica releases iOS e Android de um app global de clima servindo ~100M usuários. Defeitos nessa escala exigem isolamento claro client vs. backend antes do sign-off.",
+          "es": "The Weather Channel publica releases iOS y Android de una app global del clima que sirve a ~100M usuarios. Los defectos a esa escala exigen un aislamiento claro client vs. backend antes del sign-off."
+        },
+        "risk": {
+          "en": "Mis-attributed defects, weak cross-device coverage, and unclear go/no-go evidence delay or risk bad releases.",
+          "pt-br": "Defeitos mal atribuídos, cobertura cross-device fraca e evidência go/no-go pouco clara atrasam ou arriscam releases ruins.",
+          "es": "Defectos mal atribuidos, cobertura cross-device débil y evidencia go/no-go poco clara retrasan o arriesgan malos releases."
+        },
+        "approach": {
+          "en": "Validated releases with BrowserStack for cross-device coverage. Intercepted network traffic and API payloads with Charles Proxy to separate client-side from backend defects. Backed prioritization and go/no-go input with structured TestRail suites shared with US and EU engineering and product stakeholders.",
+          "pt-br": "Validei releases com BrowserStack para cobertura cross-device. Interceptei tráfego de rede e payloads de API com Charles Proxy para separar defeitos client-side de backend. Apoiei priorização e input go/no-go com suites estruturadas no TestRail compartilhadas com stakeholders de engineering e product nos EUA e na UE.",
+          "es": "Validé releases con BrowserStack para cobertura cross-device. Intercepté tráfico de red y payloads de API con Charles Proxy para separar defectos client-side de backend. Apliqué priorización e input go/no-go con suites estructuradas en TestRail compartidas con stakeholders de engineering y product en EE. UU. y la UE."
+        },
+        "outcome": {
+          "en": "Release decisions were informed by structured evidence: device coverage, network isolation, and clear defect ownership before sign-off.",
+          "pt-br": "Decisões de release foram informadas por evidência estruturada: cobertura de dispositivos, isolamento de rede e ownership claro de defeitos antes do sign-off.",
+          "es": "Las decisiones de release se informaron con evidencia estructurada: cobertura de dispositivos, aislamiento de red y ownership claro de defectos antes del sign-off."
+        },
+        "tools": ["Jira", "TestRail", "Charles Proxy", "BrowserStack"]
+      },
+      "source": "manual"
+    }
+  ],
+  "aiAssisted": {
+    "how": {
+      "en": "From user story to test ideas to edge cases: Cursor, Claude and GitHub Copilot help draft cases and surface boundary conditions that still get human review before execution.",
+      "pt-br": "Da user story às ideias de teste e aos edge cases: Cursor, Claude e GitHub Copilot ajudam a rascunhar casos e expor condições de contorno que ainda passam por revisão humana antes da execução.",
+      "es": "De la user story a las ideas de prueba y a los edge cases: Cursor, Claude y GitHub Copilot ayudan a bocetar casos y sacar a la luz condiciones de contorno que aún pasan por revisión humana antes de la ejecución."
+    },
+    "guardrails": {
+      "en": "Every generated case is reviewed by a human. No client data goes into prompts. Traceability back to requirements stays mandatory.",
+      "pt-br": "Todo caso gerado é revisado por um humano. Nenhum dado de cliente entra em prompts. A rastreabilidade até os requisitos continua obrigatória.",
+      "es": "Todo caso generado es revisado por un humano. Ningún dato de cliente entra en prompts. La trazabilidad hasta los requisitos sigue siendo obligatoria."
+    },
+    "example": {
+      "en": "On this site and in personal repositories such as Ultron and TuneApp, AI assists with test design while CI (Playwright, Vitest, axe, Lighthouse) remains the proof gate.",
+      "pt-br": "Neste site e em repositórios pessoais como Ultron e TuneApp, a IA auxilia no design de testes enquanto o CI (Playwright, Vitest, axe, Lighthouse) permanece como quality gate de prova.",
+      "es": "En este sitio y en repositorios personales como Ultron y TuneApp, la IA ayuda en el diseño de pruebas mientras el CI (Playwright, Vitest, axe, Lighthouse) sigue siendo el quality gate de prueba."
+    }
+  },
+  "logoRailOrgIds": [
+    "ascensus",
+    "step-up-for-students",
+    "the-weather-channel",
+    "pfizer",
+    "eshopworld",
+    "kimberly-clark",
+    "agora",
+    "bnp-paribas",
+    "paccar-bank",
+    "banrisul"
+  ],
+  "trademarkNote": {
+    "en": "Logos are trademarks of their respective owners and indicate client engagements delivered through consulting partners.",
+    "pt-br": "Logos são marcas registradas de seus respectivos proprietários e indicam engajamentos com clientes entregues por meio de parceiros de consultoria.",
+    "es": "Los logos son marcas registradas de sus respectivos propietarios e indican compromisos con clientes entregados a través de partners de consultoría."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "Thiago Pivatto — Senior QA Engineer (Sistemas Financieros y Regulados)",
+    "description": "Senior QA Engineer para sistemas financieros, regulados y empresariales. B2B remoto desde São Paulo con overlap US/EU."
+  },
+  "nav": {
+    "experience": "Experiencia",
+    "caseStudies": "Case studies",
+    "projects": "Proyectos",
+    "skills": "Skills",
+    "contact": "Contacto",
+    "quality": "Cómo se prueba este sitio",
+    "downloadCv": "Descargar CV",
+    "menu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "skip": "Saltar al contenido"
+  },
+  "hero": {
+    "getInTouch": "Contactar",
+    "pdf": "PDF",
+    "localTime": "{city} · {time} (UTC-3)"
+  },
+  "proof": {
+    "eyebrow": "Prueba"
+  },
+  "logoRail": {
+    "caption": "Clientes para los que he probado, vía partners de consultoría"
+  },
+  "experience": {
+    "eyebrow": "Experiencia",
+    "title": "Roles bajo escrutinio de release",
+    "intro": "Sistemas financieros, regulados y empresariales — validados en SQL, en la capa de API y antes del release candidate.",
+    "via": "vía {employer}",
+    "present": "Actual",
+    "concurrent": "Concurrent",
+    "concurrentHint": "Compromiso solapado entregado junto con otro cliente.",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos",
+    "showEarlier": "Mostrar {count} roles anteriores",
+    "hideEarlier": "Ocultar roles anteriores",
+    "linkCopied": "Enlace copiado",
+    "copyLink": "Copiar enlace a este rol",
+    "remote": "Remoto",
+    "contract": "Contract",
+    "fullTime": "Full-time",
+    "internship": "Internship"
+  },
+  "caseStudies": {
+    "eyebrow": "Case studies",
+    "title": "Cómo se gestionó el riesgo",
+    "intro": "Textos conservadores, solo con hechos públicos y permitidos.",
+    "read": "Leer case study",
+    "minRead": "{minutes} min de lectura",
+    "context": "Contexto",
+    "risk": "Riesgo",
+    "approach": "Enfoque",
+    "outcome": "Resultado",
+    "tools": "Herramientas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "toc": "En esta página"
+  },
+  "projects": {
+    "eyebrow": "Proyectos",
+    "title": "Proyectos personales",
+    "intro": "Hechos y probados fuera del trabajo de cliente — etiquetados con honestidad.",
+    "personal": "Personal project",
+    "live": "Sitio en vivo",
+    "source": "Código",
+    "opensNew": "(se abre en una pestaña nueva)",
+    "academic": "Proyectos académicos",
+    "updated": "Actualizado hace {days} días",
+    "ciPassing": "CI pasando",
+    "ciFailing": "CI fallando",
+    "ciUnknown": "Sin CI",
+    "qualityLink": "Cómo se prueba este sitio"
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "Qué uso — y a qué nivel",
+    "intro": "Professional significa trabajo de cliente. Personal significa repositorios propios.",
+    "professional": "Professional — usado en trabajo de cliente",
+    "ai": "AI-assisted QA",
+    "personal": "Personal projects & ongoing learning",
+    "practices": "Prácticas",
+    "data": "Datos",
+    "api": "API y red",
+    "automation": "Automatización",
+    "languages": "Lenguajes (QA automation)",
+    "cicd": "CI/CD y cloud",
+    "mobile": "Mobile y herramientas",
+    "filter": "Filtrar skills",
+    "filterPlaceholder": "Buscar skills…",
+    "matches": "{count} coincidencias"
+  },
+  "ai": {
+    "eyebrow": "AI-assisted quality engineering",
+    "title": "Asistir, luego verificar",
+    "how": "Cómo lo uso",
+    "guardrails": "Guardrails",
+    "example": "Ejemplo"
+  },
+  "education": {
+    "eyebrow": "Formación",
+    "title": "Educación e idiomas",
+    "education": "Educación",
+    "languages": "Idiomas",
+    "certs": "Certifications & courses",
+    "languageCerts": "Language certificates",
+    "fiapCourses": "FIAP ON courses",
+    "other": "Other"
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "¿Contratando un Senior QA Engineer para un producto financiero o regulado?",
+    "intro": "Escribe con el rol, el stack y el riesgo que importa. Suelo responder en un día hábil.",
+    "copyEmail": "Copiar email",
+    "emailCopied": "Email copiado",
+    "name": "Nombre",
+    "email": "Email",
+    "company": "Empresa",
+    "companyOptional": "opcional",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "Gracias, {name}. Suelo responder en un día hábil.",
+    "error": "Algo salió mal. Escríbeme directamente a {email}.",
+    "charCount": "{count} / {max}",
+    "errorsSummary": "Corrige los errores abajo.",
+    "openTo": "Abierto a"
+  },
+  "footer": {
+    "synced": "Última sincronización de LinkedIn el {date}",
+    "build": "build {sha}",
+    "quality": "Cómo se prueba este sitio",
+    "rights": "© {year} Thiago Pivatto"
+  },
+  "quality": {
+    "title": "Cómo se prueba este sitio",
+    "intro": "Esta página forma parte del portafolio. Pass/fail usa icono, texto y color.",
+    "noData": "Aún no hay resultados de CI publicados."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esa ruta no existe. Prueba Experiencia, Proyectos o Contacto.",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "home": "Inicio"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "locale": {
+    "suggestPt": "Ver em português?",
+    "suggestEs": "¿Ver en español?",
+    "dismiss": "Descartar"
+  },
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "filter": "Enfocar filtro de skills",
+    "theme": "Cambiar tema",
+    "help": "Abrir atajos"
+  }
+}

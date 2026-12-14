@@ -1,58 +1,143 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { getTranslations } from 'next-intl/server';
+import { Check, ExternalLink } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import type { Locale } from '@/lib/profile';
+import { t as localize } from '@/lib/profile';
+import type { Profile } from '@/lib/profile.schema';
+import github from '../../../content/generated/github.json';
 
-const projects = [
-  { name: "Ultron", description: "WhatsApp entertainment bot using NodeJS" },
-  { name: "Startup One", description: "Led startup project during undergraduate studies" },
-  { name: "HUD Car", description: "Automotive HUD solution integrating software and hardware" },
-  { name: "ChinchiApp", description: "App supporting academic needs with accessibility focus" },
-  { name: "AirCup", description: "Competition drone showcasing engineering skills" },
-  { name: "CyberCup", description: "AGV robot emphasizing automation and system reliability" },
-  { name: "AlfaBeta", description: "Android quiz game for entrance exam preparation" }
-];
+export async function Projects({ locale, profile }: { locale: Locale; profile: Profile }) {
+  const t = await getTranslations({ locale, namespace: 'projects' });
+  const featured = profile.projects.filter((p) => p.category === 'featured');
+  const academic = profile.projects.filter((p) => p.category === 'academic');
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, delay: i * 0.05 },
-  }),
-};
-
-const Projects: React.FC = () => {
   return (
-    <section id="projects" className="section-padding bg-black border-t border-gray-800/50">
-      <div className="section-container">
-        <motion.h2
-          className="section-title section-title-accent"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.4 }}
-        >
-          Academic and Personal Projects
-        </motion.h2>
+    <section id="projects" className="section-y scroll-mt-20">
+      <div className="container-page">
+        <p className="text-micro font-medium uppercase tracking-[0.12em] text-faint">{t('eyebrow')}</p>
+        <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
+        <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
 
-        <div className="space-y-5 text-left">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.name}
-              className="card-base card-hover card-padding"
-              custom={index}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-20px' }}
-              variants={itemVariants}
-            >
-              <h3 className="text-xl font-medium text-white mb-2">{project.name}</h3>
-              <p className="text-body">{project.description}</p>
-            </motion.article>
-          ))}
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {featured.map((project) => {
+            const repoMeta =
+              project.repo && 'repos' in github
+                ? (github as { repos: Record<string, { status?: string; updatedAt?: string }> }).repos[
+                    project.repo
+                  ]
+                : undefined;
+
+            return (
+              <article
+                key={project.id}
+                className="flex flex-col rounded-lg border border-border bg-surface p-6"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs uppercase tracking-wide text-faint">{t('personal')}</p>
+                    <h3 className="mt-1 font-display text-[length:var(--text-h3)] font-semibold">
+                      {project.name}
+                    </h3>
+                  </div>
+                  {repoMeta?.status ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-1 font-mono text-[11px] text-muted">
+                      <span
+                        className={
+                          repoMeta.status === 'passing'
+                            ? 'text-success'
+                            : repoMeta.status === 'failing'
+                              ? 'text-danger'
+                              : 'text-faint'
+                        }
+                        aria-hidden
+                      >
+                        ●
+                      </span>
+                      {repoMeta.status === 'passing'
+                        ? t('ciPassing')
+                        : repoMeta.status === 'failing'
+                          ? t('ciFailing')
+                          : t('ciUnknown')}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-2 text-sm font-medium text-foreground">
+                  {localize(project.tagline, locale)}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {localize(project.description, locale)}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.stack.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-border px-2 py-1 font-mono text-[11px] text-muted"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                {project.testing.length > 0 ? (
+                  <ul className="mt-4 space-y-1">
+                    {project.testing.map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-sm text-muted">
+                        <Check className="h-3.5 w-3.5 text-success" aria-hidden />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {project.id === 'portfolio' ? (
+                    <Link href="/quality" className="inline-flex items-center gap-1 text-sm text-accent">
+                      {t('qualityLink')}
+                    </Link>
+                  ) : null}
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-accent"
+                    >
+                      {t('live')} <ExternalLink className="h-3.5 w-3.5" />
+                      <span className="sr-only">{t('opensNew')}</span>
+                    </a>
+                  ) : null}
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-accent"
+                    >
+                      {t('source')} <ExternalLink className="h-3.5 w-3.5" />
+                      <span className="sr-only">{t('opensNew')}</span>
+                    </a>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
         </div>
+
+        <details id="academic-projects" className="mt-10 rounded-lg border border-border bg-surface p-4">
+          <summary className="cursor-pointer list-none font-medium text-foreground marker:content-none">
+            <span className="inline-flex items-center gap-2">
+              {t('academic')}
+              <span className="text-faint transition group-open:rotate-180">▾</span>
+            </span>
+          </summary>
+          <ul className="mt-4 divide-y divide-border">
+            {academic.map((project) => (
+              <li key={project.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <span className="font-medium text-foreground">{project.name}</span>
+                <span className="text-sm text-muted">{localize(project.tagline, locale)}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}

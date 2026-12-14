@@ -1,164 +1,75 @@
-# Portfolio Pivatto
+# thiagopivatto.com
 
-A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS.
+Personal site for **Thiago Pivatto**, Senior QA Engineer. Next.js 15 App Router, React 19, TypeScript strict, Tailwind CSS v4, next-intl (EN / PT-BR / ES), dark/light themes, Resend + Turnstile contact flow, and CI quality gates.
 
-## 🚀 Features
+## Quick start
 
-- Next.js 15.1.0 with TypeScript support
-- Tailwind CSS for styling
-- Framer Motion for animations
-- i18next for internationalization
-- Headless UI components
-- Hero Icons
-- React Icons
-- Dark mode support
-- Responsive design
-
-## 📋 Prerequisites
-
-Before you begin, ensure you have the following installed:
-- Node.js (v18 or higher)
-- npm (v9 or higher)
-
-## 🛠️ Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/portfolio-pivatto.git
-cd portfolio-pivatto
-```
-
-2. Install dependencies:
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-```
-
-## 🔧 Development
-
-To run the development server:
-
-```bash
+cp .env.example .env.local   # fill locally only — never commit
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `test:visual`, `test:a11y`, `sync:linkedin`, `sync:linkedin:pdf`, `fetch:logos`, `fetch:github`.
 
-## 🏗️ Building for Production
+## Content source of truth
 
-To create a production build:
+All profile facts live in `content/profile.json` (zod-validated at build time). UI strings live in `content/i18n/{en,pt-br,es}.json`. Components never hardcode profile copy.
 
-```bash
-npm run build
-# or
-yarn build
-# or
-pnpm build
-```
+Allowed quantitative claims only: `9+`, `~100M`, `300+`, `10+`, `30+`, `~2h → ~30 min`, `200+`. Guard tests fail the build on forbidden metrics, titles, phone numbers, or mis-tiered skills.
 
-To start the production server:
+## Downloadable CV
 
-```bash
-npm run start
-# or
-yarn start
-# or
-pnpm start
-```
+Exactly one CV is served: [`public/cv/Thiago_Pivatto_Senior_QA_Engineer.pdf`](public/cv/Thiago_Pivatto_Senior_QA_Engineer.pdf). Replace that file to update every “Download CV” button. No Google Drive links.
 
-## 📝 Linting
+## LinkedIn sync (semi-automatic)
 
-To run the linter:
+LinkedIn’s API does **not** expose a full personal profile to individuals. Scraping violates LinkedIn’s User Agreement.
 
-```bash
-npm run lint
-# or
-yarn lint
-# or
-pnpm lint
-```
+1. LinkedIn → Settings → Data privacy → **Get a copy of your data** (profile, positions, skills, …).
+2. Extract the ZIP into `linkedin-export/` (git-ignored).
+3. Run `npm run sync:linkedin`.
+4. Review the diff report in `content/generated/linkedin-sync-report.md`.
+5. Open a PR — never auto-merge.
 
-## 🚀 Deployment
+Fallback: `npm run sync:linkedin:pdf` parses a LinkedIn “Save to PDF” export (best effort; layout can change).
 
-### Deploy on Vercel
+Optional Apify provider (`SYNC_PROVIDER=apify`) is **off by default**, can break at any time, and carries ToS risk. Prefer the official export path.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme).
+## Logos
 
-1. Push your code to a Git repository (GitHub, GitLab, BitBucket)
-2. Import your project on Vercel
-3. Vercel will automatically detect Next.js and configure the build settings
-4. Deploy!
+Committed under `public/logos/{org-id}.*`. Runtime never hotlinks logos. `npm run fetch:logos` fills missing orgs (site icons → monogram SVG fallback) for sync PRs.
 
-### Manual Deployment
+## Email setup (Cloudflare DNS + Resend)
 
-1. Build your application:
-```bash
-npm run build
-```
+Domain DNS is on Cloudflare today.
 
-2. Start the production server:
-```bash
-npm run start
-```
+### Receiving (`contact@thiagopivatto.com`)
 
-## 🎨 Customization
+1. Cloudflare → Email → Email Routing → enable for `thiagopivatto.com`.
+2. Let Cloudflare add MX + SPF TXT.
+3. Verify destination `thiago.pivatto@outlook.com` (forwarding only — never shown in the UI).
+4. Create custom address `contact@thiagopivatto.com` → that destination.
 
-### Colors
+### Sending (Resend subdomain)
 
-The project uses a custom color scheme defined in `tailwind.config.ts`:
+1. In Resend, add `send.thiagopivatto.com` (subdomain avoids clashing with Email Routing MX on the apex).
+2. Add Resend’s DKIM TXT, SPF TXT, and bounce MX as **DNS-only** (grey cloud) in Cloudflare.
+3. Wait for verification; add DMARC at `_dmarc.thiagopivatto.com` starting with `p=none`.
+4. Set Vercel env vars from `.env.example`: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, Turnstile keys, Upstash Redis.
 
-- Neon Blue: `#00f2ff`
-- Neon Pink: `#ff00ff`
-- Dark theme colors:
-  - Default: `#000000`
-  - Dark 100: `#0a0a0a`
-  - Dark 200: `#121212`
+## Security
 
-### Internationalization
+- `.env*` is gitignored except `.env.example`.
+- `.env.local` was removed from the working tree **and rewritten out of git history** (force-pushed). **Rotate every key that file ever contained** (Resend, and any others).
+- Security headers include CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS, `frame-ancestors 'none'`.
 
-The project uses i18next for internationalization. Translation files can be found in the `public/locales` directory.
+## Quality
 
-## 📁 Project Structure
+- Vitest: schema, guards, contrast matrix.
+- Playwright + axe: e2e / a11y.
+- `/quality` renders `public/quality/latest.json` written by CI.
 
-```
-portfolio-pivatto/
-├── public/          # Static files
-├── src/
-│   ├── components/  # React components
-│   ├── pages/       # Next.js pages
-│   ├── styles/      # Global styles
-│   └── utils/       # Utility functions
-├── next.config.ts   # Next.js configuration
-├── tailwind.config.ts # Tailwind CSS configuration
-└── package.json     # Project dependencies
-```
+## Deploy
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👤 Author
-
-Thiago Pivatto
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [i18next](https://www.i18next.com/)
+Vercel (app) + Cloudflare (DNS). Prefer Cloudflare SSL **Full (strict)**. Avoid double-caching HTML between Cloudflare and Vercel.
