@@ -5,6 +5,7 @@ import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import github from '../../../content/generated/github.json';
+import { BentoCard } from '@/components/ui/BentoCard';
 
 export async function Projects({ locale, profile }: { locale: Locale; profile: Profile }) {
   const t = await getTranslations({ locale, namespace: 'projects' });
@@ -18,7 +19,7 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
         <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-2">
           {featured.map((project) => {
             const repoMeta =
               project.repo && 'repos' in github
@@ -28,10 +29,8 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
                 : undefined;
 
             return (
-              <article
-                key={project.id}
-                className="flex flex-col rounded-lg border border-border bg-surface p-6"
-              >
+              <BentoCard key={project.id} className="flex flex-col">
+              <article>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs uppercase tracking-wide text-faint">{t('personal')}</p>
@@ -117,11 +116,12 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
                   ) : null}
                 </div>
               </article>
+              </BentoCard>
             );
           })}
         </div>
 
-        <details id="academic-projects" className="mt-10 rounded-lg border border-border bg-surface p-4">
+        <details id="academic-projects" className="mt-10 rounded-[var(--radius-lg)] border border-border bg-surface p-4">
           <summary className="cursor-pointer list-none font-medium text-foreground marker:content-none">
             <span className="inline-flex items-center gap-2">
               {t('academic')}

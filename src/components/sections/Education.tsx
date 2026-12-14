@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { formatYearMonth } from '@/lib/dates';
+import { LanguageFlag } from '@/components/ui/LanguageFlag';
 
 export async function Education({ locale, profile }: { locale: Locale; profile: Profile }) {
   const t = await getTranslations({ locale, namespace: 'education' });
@@ -38,8 +39,14 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
             <h3 className="text-sm font-semibold text-foreground">{t('languages')}</h3>
             <ul className="mt-4 space-y-3">
               {profile.languages.map((lang) => (
-                <li key={lang.level} className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                  <span className="text-foreground">{localize(lang.name, locale)}</span>
+                <li
+                  key={lang.name.en}
+                  className="flex items-center justify-between gap-4 border-b border-border pb-3"
+                >
+                  <span className="flex items-center gap-3 text-foreground">
+                    <LanguageFlag languageEn={lang.name.en} />
+                    <span>{localize(lang.name, locale)}</span>
+                  </span>
                   <span className="text-sm text-muted">{lang.level}</span>
                 </li>
               ))}

@@ -183,6 +183,10 @@ export const ALLOWED_HIGHLIGHT_VALUES = [
   '30+',
   '~2h → ~30 min',
   '200+',
+  '4+',
+  '5+',
+  '6+',
+  '3',
 ] as const;
 
 export const PERSONAL_SKILL_NAMES = [

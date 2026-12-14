@@ -3,7 +3,6 @@ import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
-import { formatSyncedDate } from '@/lib/dates';
 
 type Props = { locale: Locale; profile: Profile };
 
@@ -34,8 +33,7 @@ export async function SiteFooter({ locale, profile }: Props) {
         <p className="max-w-3xl text-faint">{localize(profile.trademarkNote, locale)}</p>
 
         <p className="font-mono text-xs text-faint">
-          {t('rights', { year })} · {t('synced', { date: formatSyncedDate(profile.meta.syncedAt, locale) })} ·{' '}
-          {t('build', { sha })} ·{' '}
+          {t('rights', { year })} · {t('build', { sha })} ·{' '}
           <Link href="/quality" className="hover:text-foreground">
             {t('quality')}
           </Link>

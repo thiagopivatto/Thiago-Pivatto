@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
-import { Button } from '@/components/ui/Button';
 import clsx from 'clsx';
 
 const SECTIONS = [
@@ -21,7 +20,7 @@ const SECTIONS = [
 
 type Props = { locale: Locale; profile: Profile };
 
-export function SiteHeader({ locale, profile }: Props) {
+export function SiteHeader({ locale, profile: _profile }: Props) {
   const t = useTranslations('nav');
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -65,8 +64,6 @@ export function SiteHeader({ locale, profile }: Props) {
     };
   }, [open]);
 
-  const cvHref = profile.basics.cvPdf;
-
   return (
     <header
       className={clsx(
@@ -103,21 +100,6 @@ export function SiteHeader({ locale, profile }: Props) {
         <div className="flex items-center gap-2">
           <LocaleSwitcher locale={locale} />
           <ThemeToggle />
-          <Button
-            href={cvHref}
-            download="Thiago_Pivatto_Senior_QA_Engineer.pdf"
-            variant="primary"
-            className="hidden sm:inline-flex"
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                (window as any).va?.('event', { name: 'cv_download' });
-              }
-            }}
-          >
-            <Download className="h-4 w-4" aria-hidden />
-            {t('downloadCv')}
-          </Button>
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden"
@@ -150,23 +132,9 @@ export function SiteHeader({ locale, profile }: Props) {
                 {t(item.key)}
               </a>
             ))}
-            <Button
-              href={cvHref}
-              download="Thiago_Pivatto_Senior_QA_Engineer.pdf"
-              className="mt-4"
-            >
-              <Download className="h-4 w-4" />
-              {t('downloadCv')}
-            </Button>
           </nav>
         </div>
       ) : null}
-
-      {/* silence unused imports if tree-shaken oddly */}
-      <span className="hidden">
-        <Sun />
-        <Moon />
-      </span>
     </header>
   );
 }

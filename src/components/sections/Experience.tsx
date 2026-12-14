@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/lib/profile';
 import { getOrg, t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
-import { formatDateRange, formatDuration } from '@/lib/dates';
+import { formatDateRange } from '@/lib/dates';
 import { OrgLogo } from '@/components/ui/OrgLogo';
 import { ExperienceList } from '@/components/sections/ExperienceList';
 
@@ -17,7 +17,6 @@ export async function Experience({ locale, profile }: { locale: Locale; profile:
       employer,
       client,
       dateRange: formatDateRange(position.start, position.end, locale, t('present')),
-      duration: formatDuration(position.start, position.end, locale),
       bullets: position.bullets.map((b) => localize(b, locale)),
       typeLabel:
         position.type === 'contract'
@@ -35,19 +34,14 @@ export async function Experience({ locale, profile }: { locale: Locale; profile:
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold text-foreground">
           {t('title')}
         </h2>
-        <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
+        <p className="mt-4 max-w-3xl text-muted">{t('intro')}</p>
 
         <ExperienceList
-          locale={locale}
           entries={entries}
           labels={{
             via: t('via', { employer: '{employer}' }),
-            concurrent: t('concurrent'),
-            concurrentHint: t('concurrentHint'),
             showMore: t('showMore'),
             showLess: t('showLess'),
-            showEarlier: t('showEarlier', { count: '{count}' }),
-            hideEarlier: t('hideEarlier'),
             linkCopied: t('linkCopied'),
             copyLink: t('copyLink'),
             remote: t('remote'),

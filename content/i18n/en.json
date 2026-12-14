@@ -28,8 +28,8 @@
   },
   "experience": {
     "eyebrow": "Experience",
-    "title": "Roles that shipped under scrutiny",
-    "intro": "Financial, regulated and enterprise systems — validated in SQL, at the API layer, and before the release candidate.",
+    "title": "Experience that ships with confidence",
+    "intro": "Banking, healthcare, CPG and global eCommerce — validated in SQL, at the API layer, and before the release candidate.",
     "via": "via {employer}",
     "present": "Present",
     "concurrent": "Concurrent",
@@ -88,10 +88,7 @@
     "automation": "Automation",
     "languages": "Languages (QA automation)",
     "cicd": "CI/CD and cloud",
-    "mobile": "Mobile and tools",
-    "filter": "Filter skills",
-    "filterPlaceholder": "Search skills…",
-    "matches": "{count} matches"
+    "mobile": "Mobile and tools"
   },
   "ai": {
     "eyebrow": "AI-assisted quality engineering",

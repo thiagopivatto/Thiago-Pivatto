@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Link2 } from 'lucide-react';
-import type { Locale } from '@/lib/profile';
+import { ChevronDown, Link2 } from 'lucide-react';
 import type { Org, Position } from '@/lib/profile.schema';
 import { OrgLogo } from '@/components/ui/OrgLogo';
+import { BentoCard } from '@/components/ui/BentoCard';
 import clsx from 'clsx';
 
 type Entry = {
@@ -12,19 +12,14 @@ type Entry = {
   employer: Org;
   client?: Org;
   dateRange: string;
-  duration: string;
   bullets: string[];
   typeLabel: string;
 };
 
 type Labels = {
   via: string;
-  concurrent: string;
-  concurrentHint: string;
   showMore: string;
   showLess: string;
-  showEarlier: string;
-  hideEarlier: string;
   linkCopied: string;
   copyLink: string;
   remote: string;
@@ -34,12 +29,11 @@ export function ExperienceList({
   entries,
   labels,
 }: {
-  locale: Locale;
   entries: Entry[];
   labels: Labels;
 }) {
-  const [expandedBullets, setExpandedBullets] = useState<Record<string, boolean>>({});
-  const [showEarlier, setShowEarlier] = useState(false);
+  // All roles start collapsed (header + pills only)
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<string | null>(null);
 
   const sopraGroup = useMemo(
@@ -47,135 +41,130 @@ export function ExperienceList({
     [entries],
   );
 
-  const chronological = entries;
-
-  const mobileVisible = showEarlier ? chronological : chronological.slice(0, 3);
-  const hiddenCount = Math.max(0, chronological.length - 3);
-
   const renderCard = (entry: Entry, nested = false) => {
     const { position, employer, client } = entry;
-    const open = expandedBullets[position.id] ?? false;
-    const visibleBullets = open ? entry.bullets : entry.bullets.slice(0, 2);
+    const open = expanded[position.id] ?? false;
     const primary = client ?? employer;
 
     return (
-      <article
+      <BentoCard
         key={position.id}
-        id={`role-${position.id}`}
-        className={clsx(
-          'group relative rounded-lg border border-border bg-surface p-5 transition duration-200 hover:-translate-y-px hover:border-[color-mix(in_srgb,var(--accent)_30%,transparent)]',
-          nested && 'ml-4 border-l-2 border-l-border-strong',
-        )}
+        className={clsx('!p-0', nested && 'ml-3 border-l-2 border-l-accent/40 sm:ml-4')}
       >
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex gap-3">
-            <OrgLogo org={primary} size={40} mono />
-            <div>
-              <h3 className="font-semibold text-foreground">{position.title}</h3>
-              <p className="text-sm text-foreground">{primary.name}</p>
-              {client ? (
-                <p className="mt-1 flex items-center gap-2 text-sm text-muted">
-                  <OrgLogo org={employer} size={16} mono={false} />
-                  <span>{labels.via.replace('{employer}', employer.name)}</span>
-                </p>
-              ) : null}
+        <article id={`role-${position.id}`} className="group relative p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+            <div className="flex min-w-0 flex-1 gap-3">
+              <OrgLogo org={primary} size={40} mono />
+              <div className="min-w-0">
+                <h3 className="truncate font-semibold text-foreground">{position.title}</h3>
+                <p className="truncate text-sm text-foreground">{primary.name}</p>
+                {client ? (
+                  <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+                    <OrgLogo org={employer} size={16} mono={false} />
+                    <span className="truncate">{labels.via.replace('{employer}', employer.name)}</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+            <div className="ml-auto text-right font-mono text-[11px] text-faint sm:text-xs">
+              <p className="whitespace-nowrap">{entry.dateRange}</p>
             </div>
           </div>
-          <div className="text-right font-mono text-xs text-faint">
-            <p>{entry.dateRange}</p>
-            <p>{entry.duration}</p>
+
+          <div className="mt-3 flex flex-wrap gap-2">
+            <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
+              {entry.typeLabel}
+            </span>
+            <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
+              {position.remote ? labels.remote : position.location}
+            </span>
+            {position.domains.slice(0, 3).map((domain) => (
+              <span
+                key={domain}
+                className="rounded-full border border-border px-2.5 py-1 text-xs text-muted"
+              >
+                {domain}
+              </span>
+            ))}
           </div>
-        </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-            {entry.typeLabel}
-          </span>
-          <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-            {position.remote ? labels.remote : position.location}
-          </span>
-          {position.concurrent ? (
-            <span
-              className="rounded-full border border-accent/40 px-2.5 py-1 text-xs text-accent"
-              title={labels.concurrentHint}
-            >
-              {labels.concurrent}
-            </span>
+          {open ? (
+            <div className="animate-in fade-in slide-in-from-top-1 duration-300">
+              <ul className="mt-4 space-y-2">
+                {entry.bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex gap-3 text-[length:var(--text-body)] leading-[1.65] text-muted"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {position.stack.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-md border border-border bg-surface-subtle px-2 py-1 font-mono text-[11px] text-muted"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
           ) : null}
-          {position.domains.slice(0, 3).map((domain) => (
-            <span key={domain} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-              {domain}
-            </span>
-          ))}
-        </div>
 
-        <ul className="mt-4 space-y-2">
-          {visibleBullets.map((bullet) => (
-            <li key={bullet} className="flex gap-3 text-[length:var(--text-body)] leading-[1.65] text-muted">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
-
-        {entry.bullets.length > 2 ? (
-          <button
-            type="button"
-            className="mt-3 text-sm text-accent hover:text-accent-hover"
-            aria-expanded={open}
-            onClick={() =>
-              setExpandedBullets((prev) => ({ ...prev, [position.id]: !open }))
-            }
-          >
-            {open ? labels.showLess : labels.showMore}
-          </button>
-        ) : null}
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {position.stack.map((tool) => (
-            <span
-              key={tool}
-              className="rounded-md border border-border bg-surface-subtle px-2 py-1 font-mono text-[11px] text-muted"
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-4">
+            <button
+              type="button"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface-subtle px-4 text-sm font-medium text-accent transition hover:border-accent hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] focus-visible:outline-none"
+              aria-expanded={open}
+              onClick={() =>
+                setExpanded((prev) => ({ ...prev, [position.id]: !open }))
+              }
             >
-              {tool}
-            </span>
-          ))}
-        </div>
+              <ChevronDown
+                className={clsx('h-4 w-4 transition-transform duration-300', open && 'rotate-180')}
+                aria-hidden
+              />
+              {open ? labels.showLess : labels.showMore}
+            </button>
 
-        <button
-          type="button"
-          className="absolute right-3 top-3 hidden rounded-md border border-border p-1.5 text-faint opacity-0 transition group-hover:opacity-100 hover:text-foreground md:inline-flex"
-          aria-label={labels.copyLink}
-          onClick={async () => {
-            const url = `${window.location.origin}${window.location.pathname}#role-${position.id}`;
-            await navigator.clipboard.writeText(url);
-            setToast(labels.linkCopied);
-            window.setTimeout(() => setToast(null), 2000);
-          }}
-        >
-          <Link2 className="h-3.5 w-3.5" />
-        </button>
-      </article>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-faint opacity-100 transition hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100"
+              aria-label={labels.copyLink}
+              onClick={async () => {
+                const url = `${window.location.origin}${window.location.pathname}#role-${position.id}`;
+                await navigator.clipboard.writeText(url);
+                setToast(labels.linkCopied);
+                window.setTimeout(() => setToast(null), 2000);
+              }}
+            >
+              <Link2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </article>
+      </BentoCard>
     );
   };
 
   return (
-    <div className="relative mt-12">
-      <div className="absolute bottom-0 left-[19px] top-2 w-px bg-border" aria-hidden />
-      <ol className="space-y-6">
-        {mobileVisible.map((entry, index) => {
-          const isCurrent = entry.position.end === null;
+    <div className="relative mt-10 sm:mt-12">
+      <ol className="space-y-3 sm:space-y-4">
+        {entries.map((entry) => {
+          const isCurrent = entry.position.end === null || entry.position.id === 'ascensus-2025';
           const isSopraLead = entry.position.id === 'sopra-lead-2018';
           const isSopraIntern = entry.position.id === 'sopra-intern-2017';
 
           if (isSopraIntern) return null;
 
           return (
-            <li key={entry.position.id} className="relative pl-12">
+            <li key={entry.position.id} className="relative">
               <span
                 className={clsx(
-                  'absolute left-3 top-6 h-2 w-2 rounded-full bg-accent',
-                  isCurrent && 'motion-safe:animate-pulse ring-4 ring-accent/20',
+                  'absolute -left-1 top-8 hidden h-2.5 w-2.5 rounded-full bg-accent md:block',
+                  isCurrent && 'motion-safe:animate-pulse ring-4 ring-accent/25',
                 )}
                 aria-hidden
               />
@@ -184,34 +173,15 @@ export function ExperienceList({
                 ? sopraGroup
                     .filter((e) => e.position.id === 'sopra-intern-2017')
                     .map((nested) => (
-                      <div key={nested.position.id} className="mt-4">
+                      <div key={nested.position.id} className="mt-3">
                         {renderCard(nested, true)}
                       </div>
                     ))
                 : null}
-              {index === 2 && !showEarlier && hiddenCount > 0 ? (
-                <button
-                  type="button"
-                  className="mt-6 text-sm text-accent md:hidden"
-                  onClick={() => setShowEarlier(true)}
-                >
-                  {labels.showEarlier.replace('{count}', String(hiddenCount))}
-                </button>
-              ) : null}
             </li>
           );
         })}
       </ol>
-
-      {showEarlier ? (
-        <button
-          type="button"
-          className="mt-6 text-sm text-accent md:hidden"
-          onClick={() => setShowEarlier(false)}
-        >
-          {labels.hideEarlier}
-        </button>
-      ) : null}
 
       <div className="sr-only" aria-live="polite">
         {toast}

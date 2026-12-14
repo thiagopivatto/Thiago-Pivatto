@@ -89,29 +89,45 @@
     width: 100%;
     max-width: var(--content-max);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 20px;
+    }
   }
 
   @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 28px;
+    }
+  }
+
+  @media (min-width: 1536px) {
     .container-page {
       padding-inline: 32px;
     }
   }
 
   .section-y {
-    padding-block: 56px;
+    padding-block: 40px;
   }
 
   @media (min-width: 768px) {
     .section-y {
-      padding-block: 72px;
+      padding-block: 64px;
     }
   }
 
   @media (min-width: 1024px) {
     .section-y {
-      padding-block: 112px;
+      padding-block: 88px;
     }
+  }
+
+  .bento-hero {
+    align-items: stretch;
   }
 }
 

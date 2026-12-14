@@ -28,8 +28,8 @@
   },
   "experience": {
     "eyebrow": "Experiencia",
-    "title": "Roles bajo escrutinio de release",
-    "intro": "Sistemas financieros, regulados y empresariales — validados en SQL, en la capa de API y antes del release candidate.",
+    "title": "Experiencia que entrega con confianza",
+    "intro": "Banking, healthcare, CPG y eCommerce global — validados en SQL, en la capa de API y antes del release candidate.",
     "via": "vía {employer}",
     "present": "Actual",
     "concurrent": "Concurrent",
@@ -88,10 +88,7 @@
     "automation": "Automatización",
     "languages": "Lenguajes (QA automation)",
     "cicd": "CI/CD y cloud",
-    "mobile": "Mobile y herramientas",
-    "filter": "Filtrar skills",
-    "filterPlaceholder": "Buscar skills…",
-    "matches": "{count} coincidencias"
+    "mobile": "Mobile y herramientas"
   },
   "ai": {
     "eyebrow": "AI-assisted quality engineering",

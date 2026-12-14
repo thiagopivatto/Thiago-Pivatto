@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import type { Locale } from '@/lib/profile';
+import { LanguageFlag } from '@/components/ui/LanguageFlag';
 import clsx from 'clsx';
 
 const LOCALES: Locale[] = ['en', 'pt-br', 'es'];
@@ -14,28 +15,31 @@ export function LocaleSwitcher({ locale }: { locale: Locale }) {
   const active = (useLocale() as Locale) || locale;
 
   return (
-    <div className="flex items-center gap-1 text-xs font-medium tracking-wide text-muted" role="group" aria-label="Language">
-      {LOCALES.map((item, index) => (
-        <span key={item} className="inline-flex items-center gap-1">
-          {index > 0 ? <span aria-hidden>·</span> : null}
-          <button
-            type="button"
-            className={clsx(
-              'rounded px-1.5 py-1 hover:text-foreground',
-              active === item && 'text-foreground underline decoration-accent decoration-2 underline-offset-4',
-            )}
-            aria-current={active === item ? 'true' : undefined}
-            onClick={() => {
-              router.replace(pathname, { locale: item });
-              if (typeof window !== 'undefined') {
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                (window as any).va?.('event', { name: 'locale_switch', data: { locale: item } });
-              }
-            }}
-          >
-            {LABELS[item]}
-          </button>
-        </span>
+    <div className="flex items-center gap-1" role="group" aria-label="Language">
+      {LOCALES.map((item) => (
+        <button
+          key={item}
+          type="button"
+          className={clsx(
+            'inline-flex items-center gap-1.5 rounded-md border px-2 py-1.5 text-xs font-medium tracking-wide transition',
+            active === item
+              ? 'border-accent/50 bg-accent/10 text-foreground'
+              : 'border-transparent text-muted hover:border-border hover:text-foreground',
+          )}
+          aria-current={active === item ? 'true' : undefined}
+          aria-label={LABELS[item]}
+          title={LABELS[item]}
+          onClick={() => {
+            router.replace(pathname, { locale: item });
+            if (typeof window !== 'undefined') {
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              (window as any).va?.('event', { name: 'locale_switch', data: { locale: item } });
+            }
+          }}
+        >
+          <LanguageFlag locale={item} className="inline-flex h-3.5 w-5 overflow-hidden rounded-[2px] [&>svg]:h-full [&>svg]:w-full" />
+          <span className="hidden sm:inline">{LABELS[item]}</span>
+        </button>
       ))}
     </div>
   );
