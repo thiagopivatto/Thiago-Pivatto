@@ -5,12 +5,22 @@ Personal site for **Thiago Pivatto**, Senior QA Engineer. Next.js 15 App Router,
 ## Quick start
 
 ```bash
+# Prefer a mapped drive (P:) — Windows CMD does not support UNC paths for npm/next.
+net use P: "\\Pivatto_NAS\homes\thiagopivatto\Documentos\Projetos\Thiago Website\portfolio-master\portfolio"
+cd /d P:\
+
 npm install
-cp .env.example .env.local   # fill locally only — never commit
-npm run dev
+copy .env.example .env.local   # fill locally only — never commit
+npm run dev                    # development
+# or
+npm run build && npm start     # production locally
+# or
+npm run preview                # build + start
 ```
 
-Scripts: `dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:e2e`, `test:visual`, `test:a11y`, `sync:linkedin`, `sync:linkedin:pdf`, `fetch:logos`, `fetch:github`.
+`.env`, `.env.local` and `.env.*` are gitignored (only `.env.example` is committed). Secrets live in Vercel / your machine — never in git.
+
+Scripts: `dev`, `build`, `start`, `preview`, `lint`, `typecheck`, `test`, `test:e2e`, `test:visual`, `test:a11y`, `sync:linkedin`, `sync:linkedin:pdf`, `fetch:logos`, `fetch:github`.
 
 ## Content source of truth
 
