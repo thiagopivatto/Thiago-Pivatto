@@ -5,7 +5,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ProfileSchema } from '../src/lib/profile.schema';
+import { ProfileSchema, type Profile } from '../src/lib/profile.schema';
 
 const ROOT = process.cwd();
 const LOGOS = join(ROOT, 'public/logos');
@@ -22,14 +22,12 @@ function monogramSvg(name: string): string {
 </svg>`;
 }
 
-async function main() {
-  mkdirSync(LOGOS, { recursive: true });
-  const profile = ProfileSchema.parse(
-    JSON.parse(readFileSync(join(ROOT, 'content/profile.json'), 'utf8')),
-  );
+export async function prepareLogos(profile: Profile, onlyIds?: Set<string>) {
   const created: string[] = [];
+  const files = new Map<string, Buffer | string>();
 
   for (const org of profile.orgs) {
+    if (onlyIds && !onlyIds.has(org.id)) continue;
     const png = join(LOGOS, `${org.id}.png`);
     const svg = join(LOGOS, `${org.id}.svg`);
     const webp = join(LOGOS, `${org.id}.webp`);
@@ -56,7 +54,7 @@ async function main() {
               const buf = Buffer.from(await img.arrayBuffer());
               const ext = url.includes('.svg') ? 'svg' : 'png';
               const out = join(LOGOS, `${org.id}.${ext}`);
-              writeFileSync(out, buf);
+              files.set(out, buf);
               org.logo = `/logos/${org.id}.${ext}`;
               created.push(org.id);
               continue;
@@ -69,13 +67,25 @@ async function main() {
     }
 
     const out = join(LOGOS, `${org.id}.svg`);
-    writeFileSync(out, monogramSvg(org.name));
+    files.set(out, monogramSvg(org.name));
     org.logo = `/logos/${org.id}.svg`;
     created.push(org.id);
   }
 
+  return { created, files };
+}
+
+async function main() {
+  mkdirSync(LOGOS, { recursive: true });
+  const profile = ProfileSchema.parse(
+    JSON.parse(readFileSync(join(ROOT, 'content/profile.json'), 'utf8')),
+  );
+  const { created, files } = await prepareLogos(profile);
+  for (const [path, content] of Array.from(files)) writeFileSync(path, content);
   writeFileSync(join(ROOT, 'content/profile.json'), `${JSON.stringify(profile, null, 2)}\n`);
   console.log(created.length ? `Created logos: ${created.join(', ')}` : 'No new logos needed');
 }
 
-main();
+if (process.argv[1] && /fetch-logos\.[cm]?[jt]s$/.test(process.argv[1])) {
+  main();
+}

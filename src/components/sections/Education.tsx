@@ -13,12 +13,12 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
   const other = profile.certifications.filter((c) => c.category === 'other');
 
   return (
-    <section className="section-y">
+    <section id="education" className="section-y scroll-mt-20">
       <div className="container-page">
         <p className="text-micro font-medium uppercase tracking-[0.12em] text-faint">{t('eyebrow')}</p>
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
+        <div className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2">
           <div>
             <h3 className="text-sm font-semibold text-foreground">{t('education')}</h3>
             <ul className="mt-4 space-y-4">
@@ -41,7 +41,7 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
               {profile.languages.map((lang) => (
                 <li
                   key={lang.name.en}
-                  className="flex items-center justify-between gap-4 border-b border-border pb-3"
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-3"
                 >
                   <span className="flex items-center gap-3 text-foreground">
                     <LanguageFlag languageEn={lang.name.en} />
@@ -54,9 +54,9 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
           </div>
         </div>
 
-        <details id="certifications" className="mt-10 rounded-lg border border-border bg-surface p-4">
-          <summary className="cursor-pointer font-medium text-foreground">{t('certs')}</summary>
-          <div className="mt-6 grid gap-8 md:grid-cols-3">
+        <details id="certifications" className="effect-card mt-8 rounded-lg border border-border bg-surface p-4 sm:mt-10 sm:p-6">
+          <summary className="cursor-pointer py-2 font-medium text-foreground">{t('certs')}</summary>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <h4 className="text-xs uppercase tracking-wide text-faint">{t('languageCerts')}</h4>
               <ul className="mt-3 space-y-2 text-sm text-muted">

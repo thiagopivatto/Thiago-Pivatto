@@ -16,7 +16,7 @@ export async function CaseStudies({ locale, profile }: { locale: Locale; profile
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
         <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
 
-        <div className="mt-10 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="case-grid mt-8 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
           {profile.caseStudies.map((study) => (
             <Link
               key={study.id}

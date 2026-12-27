@@ -1,0 +1,116 @@
+name: Sync profile
+
+on:
+  schedule:
+    - cron: '0 9 * * *' # Daily at 06:00 in São Paulo
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish changes (requires the PROFILE_SYNC_PUBLISH repository variable)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install browser for LinkedIn fallback
+        run: npx playwright install --with-deps chromium
+
+      - name: Determine synchronization mode
+        id: mode
+        env:
+          PUBLISH_ENABLED: ${{ vars.PROFILE_SYNC_PUBLISH }}
+        run: |
+          publish=false
+          if [ "$PUBLISH_ENABLED" = "true" ] && [ "$GITHUB_REF" = "refs/heads/${{ github.event.repository.default_branch }}" ]; then
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "${{ inputs.publish }}" = "true" ]; then
+              publish=true
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+      - name: Synchronize public profile data
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+        run: |
+          if [ "${{ steps.mode.outputs.publish }}" = "true" ]; then
+            npm run sync:profile -- --write
+          else
+            npm run sync:profile -- --dry-run
+          fi
+
+      - name: Check whether to publish
+        id: changes
+        env:
+          PUBLISH: ${{ steps.mode.outputs.publish }}
+          EXPERIENCES_VISIBLE: ${{ steps.sync.outputs.experiences_visible }}
+        run: |
+          publish=false
+          if [ "$PUBLISH" = "true" ] && [ -n "$(git status --porcelain -- content/profile.json content/generated/github.json content/generated/profile-sync.json public/logos)" ]; then
+            initialized=$(node -e "const fs=require('fs'); const p='content/generated/profile-sync.json'; const s=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{linkedin:{}}; console.log(Object.keys(s.linkedin||{}).some(k=>k.startsWith('experience:'))?'true':'false')")
+            if [ "$EXPERIENCES_VISIBLE" = "true" ] || [ "$initialized" = "true" ]; then
+              publish=true
+            else
+              echo "::warning::Publication withheld until LinkedIn experiences are publicly visible."
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
+      - name: Lint
+        if: steps.changes.outputs.publish == 'true'
+        run: npm run lint
+
+      - name: Type check
+        if: steps.changes.outputs.publish == 'true'
+        run: npm run typecheck
+
+      - name: Unit tests
+        if: steps.changes.outputs.publish == 'true'
+        run: npm test
+
+      - name: Build
+        if: steps.changes.outputs.publish == 'true'
+        run: npm run build
+
+      - name: Install end-to-end browsers
+        if: steps.changes.outputs.publish == 'true'
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: End-to-end tests
+        if: steps.changes.outputs.publish == 'true'
+        run: npm run test:e2e
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ secrets.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000' }}
+
+      - name: Commit and publish
+        if: steps.changes.outputs.publish == 'true'
+        run: |
+          git add -- content/profile.json content/generated/github.json public/logos
+          if [ -f content/generated/profile-sync.json ]; then
+            git add -- content/generated/profile-sync.json
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: sync portfolio from LinkedIn and GitHub"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"

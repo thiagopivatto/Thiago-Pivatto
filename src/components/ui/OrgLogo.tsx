@@ -7,6 +7,7 @@ type Props = {
   size?: 16 | 40 | 56 | 72;
   mono?: boolean;
   className?: string;
+  decorative?: boolean;
 };
 
 const SIZE_BOX: Record<NonNullable<Props['size']>, string> = {
@@ -24,7 +25,7 @@ const SIZE_PX: Record<NonNullable<Props['size']>, number> = {
 };
 
 /** Color logos on a light tile so brand colors stay visible on dark UI. */
-export function OrgLogo({ org, size = 40, className }: Props) {
+export function OrgLogo({ org, size = 40, className, decorative = false }: Props) {
   const px = SIZE_PX[size];
 
   return (
@@ -39,7 +40,7 @@ export function OrgLogo({ org, size = 40, className }: Props) {
       {org.logo ? (
         <Image
           src={org.logo}
-          alt={org.name}
+          alt={decorative ? '' : org.name}
           width={px}
           height={px}
           sizes={`${size}px`}

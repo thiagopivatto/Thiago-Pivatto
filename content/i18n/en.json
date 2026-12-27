@@ -43,7 +43,10 @@
     "remote": "Remote",
     "contract": "Contract",
     "fullTime": "Full-time",
-    "internship": "Internship"
+    "internship": "Internship",
+    "partTime": "Part-time",
+    "freelance": "Freelance",
+    "selfEmployed": "Self-employed"
   },
   "caseStudies": {
     "eyebrow": "Case studies",
@@ -124,7 +127,9 @@
     "error": "Something went wrong. Email me directly at {email}.",
     "charCount": "{count} / {max}",
     "errorsSummary": "Please fix the errors below.",
-    "openTo": "Open to"
+    "openTo": "Open to",
+    "scheduleCta": "Schedule a call",
+    "scheduleNewTab": "(opens in a new tab)"
   },
   "footer": {
     "synced": "Last synced from LinkedIn on {date}",

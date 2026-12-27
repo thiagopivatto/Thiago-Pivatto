@@ -51,33 +51,37 @@ export function ExperienceList({
         key={position.id}
         className={clsx('!p-0', nested && 'ml-3 border-l-2 border-l-accent/40 sm:ml-4')}
       >
-        <article id={`role-${position.id}`} className="group relative p-4 sm:p-5">
+        <article id={`role-${position.id}`} className="group relative scroll-mt-20 p-3.5 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
-            <div className="flex min-w-0 flex-1 gap-3">
+            <div className="flex min-w-0 flex-1 basis-full gap-3 sm:basis-0">
               <OrgLogo org={primary} size={40} mono />
               <div className="min-w-0">
-                <h3 className="truncate font-semibold text-foreground">{position.title}</h3>
-                <p className="truncate text-sm text-foreground">{primary.name}</p>
+                <h3 className="font-semibold text-foreground">{position.title}</h3>
+                <p className="text-sm text-foreground">{primary.name}</p>
                 {client ? (
                   <p className="mt-1 flex items-center gap-2 text-sm text-muted">
                     <OrgLogo org={employer} size={16} mono={false} />
-                    <span className="truncate">{labels.via.replace('{employer}', employer.name)}</span>
+                    <span className="min-w-0">{labels.via.replace('{employer}', employer.name)}</span>
                   </p>
                 ) : null}
               </div>
             </div>
-            <div className="ml-auto text-right font-mono text-[11px] text-faint sm:text-xs">
-              <p className="whitespace-nowrap">{entry.dateRange}</p>
+            <div className="w-full pl-[52px] text-left font-mono text-[11px] text-faint sm:ml-auto sm:w-auto sm:pl-0 sm:text-right sm:text-xs">
+              <p className="sm:whitespace-nowrap">{entry.dateRange}</p>
             </div>
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-              {entry.typeLabel}
-            </span>
-            <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
-              {position.remote ? labels.remote : position.location}
-            </span>
+            {entry.typeLabel ? (
+              <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
+                {entry.typeLabel}
+              </span>
+            ) : null}
+            {position.remote || position.location !== '—' ? (
+              <span className="rounded-full border border-border px-2.5 py-1 text-xs text-muted">
+                {position.remote ? labels.remote : position.location}
+              </span>
+            ) : null}
             {position.domains.slice(0, 3).map((domain) => (
               <span
                 key={domain}
@@ -89,11 +93,11 @@ export function ExperienceList({
           </div>
 
           {open ? (
-            <div className="animate-in fade-in slide-in-from-top-1 duration-300">
+            <div className="expanded-content">
               <ul className="mt-4 space-y-2">
-                {entry.bullets.map((bullet) => (
+                {entry.bullets.map((bullet, index) => (
                   <li
-                    key={bullet}
+                    key={`${index}-${bullet}`}
                     className="flex gap-3 text-[length:var(--text-body)] leading-[1.65] text-muted"
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -115,6 +119,7 @@ export function ExperienceList({
           ) : null}
 
           <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-4">
+            {entry.bullets.length > 0 || position.stack.length > 0 ? (
             <button
               type="button"
               className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-surface-subtle px-4 text-sm font-medium text-accent transition hover:border-accent hover:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] focus-visible:outline-none"
@@ -129,10 +134,11 @@ export function ExperienceList({
               />
               {open ? labels.showLess : labels.showMore}
             </button>
+            ) : <span />}
 
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-faint opacity-100 transition hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-faint opacity-100 transition hover:text-foreground sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
               aria-label={labels.copyLink}
               onClick={async () => {
                 const url = `${window.location.origin}${window.location.pathname}#role-${position.id}`;

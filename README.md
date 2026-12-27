@@ -24,7 +24,7 @@ npm run preview
 
 `.env`, `.env.local` and `.env.*` are gitignored (only `.env.example` is committed). Secrets live in Vercel / your machine — never in git.
 
-Scripts: `dev`, `build`, `start`, `preview`, `lint`, `typecheck`, `test`, `test:e2e`, `test:visual`, `test:a11y`, `sync:linkedin`, `sync:linkedin:pdf`, `fetch:logos`, `fetch:github`.
+Scripts: `dev`, `build`, `start`, `preview`, `lint`, `typecheck`, `test`, `test:e2e`, `test:visual`, `test:a11y`, `sync:profile`, `sync:linkedin`, `sync:linkedin:pdf`, `fetch:logos`, `fetch:github`.
 
 ## Content source of truth
 
@@ -35,6 +35,22 @@ Allowed quantitative claims only: `9+`, `~100M`, `300+`, `10+`, `30+`, `~2h → 
 ## Downloadable CV
 
 Exactly one CV is served: [`public/cv/Thiago_Pivatto_Senior_QA_Engineer.pdf`](public/cv/Thiago_Pivatto_Senior_QA_Engineer.pdf). Replace that file to update every “Download CV” button. No Google Drive links.
+
+## Automatic profile sync
+
+`.github/workflows/sync-profile.yml` runs daily at 09:00 UTC and can also be started manually. It reads the public LinkedIn profile and the GitHub API.
+
+- LinkedIn: experience, education, certifications, languages, and skills that are publicly visible. Summary, highlights, featured companies, case studies, and contact details remain manual.
+- GitHub: existing featured projects plus public, non-fork repositories tagged with the `portfolio` topic. Academic projects remain manual.
+- `npm run sync:profile` performs a dry run and prints a report without changing files.
+- `npm run sync:profile -- --write` saves validated changes. The first saved run records a baseline and preserves curated content for existing items; later runs apply changes detected in the source. Add `--overwrite-existing` to apply the current LinkedIn values to existing items immediately.
+- Missing or hidden items are never deleted. If one source fails, its previous content is preserved.
+
+Publishing is disabled until the repository variable `PROFILE_SYNC_PUBLISH` is set to `true`. First, make sure experience is visible in LinkedIn's public profile settings, run the workflow manually as a dry run, and review its summary. Then enable the variable. The workflow runs checks before committing changes to the default branch, which triggers the Vercel deployment.
+
+Optional translation: set `DEEPL_API_KEY` to translate new or changed text into English, Portuguese, and Spanish. Without it, new text is displayed in its original language.
+
+LinkedIn may hide public profile details or block automated requests. Automated collection may conflict with LinkedIn's terms.
 
 ## LinkedIn sync (semi-automatic)
 

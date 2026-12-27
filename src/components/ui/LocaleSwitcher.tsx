@@ -15,13 +15,13 @@ export function LocaleSwitcher({ locale }: { locale: Locale }) {
   const active = (useLocale() as Locale) || locale;
 
   return (
-    <div className="flex items-center gap-1" role="group" aria-label="Language">
+    <div className="flex items-center gap-0.5 sm:gap-1" role="group" aria-label="Language">
       {LOCALES.map((item) => (
         <button
           key={item}
           type="button"
           className={clsx(
-            'inline-flex items-center gap-1.5 rounded-md border px-2 py-1.5 text-xs font-medium tracking-wide transition',
+            'inline-flex min-h-10 min-w-8 items-center justify-center gap-1.5 rounded-md border px-1 py-1.5 text-xs font-medium tracking-wide transition sm:px-2',
             active === item
               ? 'border-accent/50 bg-accent/10 text-foreground'
               : 'border-transparent text-muted hover:border-border hover:text-foreground',

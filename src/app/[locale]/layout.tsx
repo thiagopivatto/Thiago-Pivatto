@@ -10,6 +10,7 @@ import { getProfile, type Locale } from '@/lib/profile';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteEffects } from '@/components/layout/SiteEffects';
 import '@/styles/globals.css';
 
 const display = Inter_Tight({
@@ -38,6 +39,9 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: dark)', color: '#07070b' },
     { media: '(prefers-color-scheme: light)', color: '#f6f4fb' },
@@ -130,8 +134,13 @@ export default async function LocaleLayout({
             >
               {messages.nav.skip}
             </a>
+            <SiteEffects
+              backToTop={
+                locale === 'pt-br' ? 'Voltar ao topo' : locale === 'es' ? 'Volver arriba' : 'Back to top'
+              }
+            />
             <SiteHeader locale={locale} profile={profile} />
-            <main id="main">{children}</main>
+            <main id="main" tabIndex={-1}>{children}</main>
             <SiteFooter locale={locale} profile={profile} />
           </ThemeProvider>
         </NextIntlClientProvider>

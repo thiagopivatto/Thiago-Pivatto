@@ -8,6 +8,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   href?: string;
   download?: string | boolean;
   external?: boolean;
+  target?: '_blank';
   children: ReactNode;
 };
 
@@ -20,11 +21,11 @@ const styles: Record<Variant, string> = {
 };
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { variant = 'primary', className, href, download, external, children, ...props },
+  { variant = 'primary', className, href, download, external, target, children, ...props },
   ref,
 ) {
   const classes = clsx(
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
+    'ui-button inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md px-4 py-2 text-center text-sm font-medium transition-colors duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
     styles[variant],
     className,
   );
@@ -35,7 +36,7 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
         href={href}
         className={classes}
         download={download}
-        {...(external
+        {...(external || target === '_blank'
           ? { target: '_blank', rel: 'noopener noreferrer' }
           : {})}
       >

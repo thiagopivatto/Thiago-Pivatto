@@ -18,9 +18,9 @@ test.describe('home', () => {
 
   test('locale switcher sets lang @smoke', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'PT' }).click();
+    await page.getByRole('button', { name: 'PT', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-    await page.getByRole('button', { name: 'ES' }).click();
+    await page.getByRole('button', { name: 'ES', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 

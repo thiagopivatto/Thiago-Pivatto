@@ -34,10 +34,10 @@ export async function Skills({ locale, profile }: { locale: Locale; profile: Pro
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
         <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-3">
           <BentoCard className="lg:col-span-2">
             <h3 className="text-sm font-semibold text-foreground">{t('professional')}</h3>
-            <div className="mt-5 space-y-6">
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
               {PRO_GROUPS.map((group) => {
                 const items = professional.filter((s) => s.group === group);
                 if (!items.length) return null;
@@ -57,7 +57,7 @@ export async function Skills({ locale, profile }: { locale: Locale; profile: Pro
             </div>
           </BentoCard>
 
-          <div className="grid gap-4">
+          <div className="grid content-start gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-1">
             <BentoCard>
               <h3 className="text-sm font-semibold text-foreground">{t('ai')}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">

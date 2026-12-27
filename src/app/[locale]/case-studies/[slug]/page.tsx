@@ -45,7 +45,7 @@ export default async function CaseStudyPage({
       </h1>
       <p className="mt-4 max-w-2xl text-muted">{localize(study.summary, locale)}</p>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[220px_1fr]">
+      <div className="mt-8 grid gap-8 sm:mt-12 sm:gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav className="hidden lg:block" aria-label={t('toc')}>
           <ol className="sticky top-24 space-y-2 text-sm text-muted">
             {sections.map((section) => (
@@ -85,7 +85,7 @@ export default async function CaseStudyPage({
             </ul>
           </section>
 
-          <nav className="flex justify-between border-t border-border pt-6 text-sm">
+          <nav className="flex flex-col gap-4 border-t border-border pt-6 text-sm sm:flex-row sm:justify-between">
             {prev ? (
               <Link href={`/case-studies/${prev.slug}`} className="text-accent">
                 ← {t('previous')}: {localize(prev.title, locale)}

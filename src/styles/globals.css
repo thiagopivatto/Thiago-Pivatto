@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './effects.css';
 
 @theme inline {
   --color-background: var(--background);
@@ -128,6 +129,12 @@
 
   .bento-hero {
     align-items: stretch;
+  }
+
+  @media (max-width: 359px) {
+    .bento-card.p-5 {
+      padding: 14px;
+    }
   }
 }
 

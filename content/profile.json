@@ -79,7 +79,8 @@
   "contact": {
     "email": "thiago.pivatto@outlook.com",
     "linkedin": "https://linkedin.com/in/thiagopivatto",
-    "github": "https://github.com/thiagopivatto"
+    "github": "https://github.com/thiagopivatto",
+    "calendly": "https://calendly.com/thiagopivatto/30min"
   },
   "orgs": [
     {
@@ -851,6 +852,36 @@
         "axe",
         "Lighthouse CI",
         "visual regression"
+      ],
+      "category": "featured"
+    },
+    {
+      "id": "playwright-framework",
+      "name": "Universal QE (Playwright Framework)",
+      "tagline": {
+        "en": "Local-first testing framework for web, APIs and databases",
+        "pt-br": "Framework de testes local para web, APIs e bancos de dados",
+        "es": "Framework de pruebas local para web, APIs y bases de datos"
+      },
+      "description": {
+        "en": "Multi-app test framework with a local dashboard and CLI. Tests can be written in TypeScript or natural language, with parallel execution, screenshots, traces and reports.",
+        "pt-br": "Framework de testes para múltiplas aplicações, com painel local e CLI. Os testes podem ser escritos em TypeScript ou em linguagem natural, com execução paralela, capturas de tela, traces e relatórios.",
+        "es": "Framework de pruebas para múltiples aplicaciones, con panel local y CLI. Las pruebas se pueden escribir en TypeScript o en lenguaje natural, con ejecución paralela, capturas de pantalla, traces e informes."
+      },
+      "stack": [
+        "TypeScript",
+        "Node.js 20",
+        "Playwright",
+        "SQLite",
+        "PostgreSQL"
+      ],
+      "repoUrl": "https://github.com/thiagopivatto/Playwright-Framework",
+      "repo": "thiagopivatto/Playwright-Framework",
+      "testing": [
+        "web",
+        "API",
+        "database",
+        "natural language"
       ],
       "category": "featured"
     },

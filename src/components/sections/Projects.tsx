@@ -19,7 +19,7 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
         <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
         <p className="mt-4 max-w-2xl text-muted">{t('intro')}</p>
 
-        <div className="mt-10 grid gap-3 sm:mt-12 sm:gap-4 md:grid-cols-2">
+        <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4">
           {featured.map((project) => {
             const repoMeta =
               project.repo && 'repos' in github
@@ -30,9 +30,9 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
 
             return (
               <BentoCard key={project.id} className="flex flex-col">
-              <article>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
+              <article className="flex min-w-0 flex-1 flex-col">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <p className="text-xs uppercase tracking-wide text-faint">{t('personal')}</p>
                     <h3 className="mt-1 font-display text-[length:var(--text-h3)] font-semibold">
                       {project.name}
@@ -86,7 +86,7 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
                     ))}
                   </ul>
                 ) : null}
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-6">
                   {project.id === 'portfolio' ? (
                     <Link href="/quality" className="inline-flex items-center gap-1 text-sm text-accent">
                       {t('qualityLink')}
@@ -121,16 +121,16 @@ export async function Projects({ locale, profile }: { locale: Locale; profile: P
           })}
         </div>
 
-        <details id="academic-projects" className="mt-10 rounded-[var(--radius-lg)] border border-border bg-surface p-4">
-          <summary className="cursor-pointer list-none font-medium text-foreground marker:content-none">
+        <details id="academic-projects" className="effect-card mt-8 sm:mt-10 rounded-[var(--radius-lg)] border border-border bg-surface p-4">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center font-medium text-foreground marker:content-none">
             <span className="inline-flex items-center gap-2">
               {t('academic')}
               <span className="text-faint transition group-open:rotate-180">▾</span>
             </span>
           </summary>
-          <ul className="mt-4 divide-y divide-border">
+          <ul className="mt-4 grid gap-x-8 md:grid-cols-2 xl:grid-cols-3">
             {academic.map((project) => (
-              <li key={project.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+              <li key={project.id} className="flex min-w-0 flex-col gap-1 border-b border-border py-3">
                 <span className="font-medium text-foreground">{project.name}</span>
                 <span className="text-sm text-muted">{localize(project.tagline, locale)}</span>
               </li>

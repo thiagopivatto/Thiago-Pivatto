@@ -58,11 +58,35 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
   }, [isHome]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onResize);
+    };
+  }, [open]);
+
+  const home = locale === 'en' ? '/' : `/${locale}`;
+  const sectionHref = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
 
   return (
     <header
@@ -73,8 +97,8 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
           : 'border-b border-transparent bg-transparent',
       )}
     >
-      <div className="container-page flex h-full items-center justify-between gap-4">
-        <Link href="/" className="font-display text-lg font-bold tracking-tight text-foreground no-underline" aria-label="Thiago Pivatto">
+      <div className="container-page flex h-full items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="inline-flex min-h-11 shrink-0 items-center font-display text-lg font-bold tracking-tight text-foreground no-underline transition-colors hover:text-accent" aria-label="TP — Thiago Pivatto">
           TP
         </Link>
 
@@ -82,7 +106,7 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
           {SECTIONS.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={sectionHref(item.id)}
               className={clsx(
                 'relative py-1 text-sm no-underline transition-colors',
                 active === item.id ? 'text-foreground' : 'text-muted hover:text-foreground',
@@ -97,14 +121,15 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <LocaleSwitcher locale={locale} />
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border transition-colors hover:border-accent lg:hidden"
             aria-label={open ? t('closeMenu') : t('menu')}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -120,13 +145,13 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur-md lg:hidden" role="dialog" aria-modal="true">
-          <nav className="container-page flex flex-col gap-2 py-8" aria-label="Mobile">
+        <div id="mobile-menu" className="mobile-menu absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-background lg:hidden" role="dialog" aria-modal="true" aria-label={t('menu')}>
+          <nav className="container-page flex flex-col gap-2 py-4 sm:py-8 [@media(max-height:500px)_and_(orientation:landscape)]:grid [@media(max-height:500px)_and_(orientation:landscape)]:grid-cols-2 [@media(max-height:500px)_and_(orientation:landscape)]:py-3" aria-label="Mobile">
             {SECTIONS.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
-                className="rounded-md px-3 py-3 text-lg text-foreground no-underline hover:bg-surface-subtle"
+                href={sectionHref(item.id)}
+                className="rounded-md border border-transparent px-3 py-3 text-lg text-foreground no-underline transition-colors hover:border-border hover:bg-surface-subtle active:bg-surface-subtle"
                 onClick={() => setOpen(false)}
               >
                 {t(item.key)}

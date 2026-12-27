@@ -26,22 +26,40 @@ export const MetricSchema = z.object({
   sourceOrgId: z.string().min(1),
 });
 
-export const PositionSchema = z.object({
+const PositionBaseSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   employerId: z.string().min(1),
   clientId: z.string().optional(),
-  type: z.enum(['contract', 'full-time', 'internship']),
+  type: z.enum([
+    'contract',
+    'full-time',
+    'internship',
+    'part-time',
+    'freelance',
+    'self-employed',
+    'other',
+  ]),
   start: YearMonthSchema,
   end: YearMonthSchema.nullable(),
   location: z.string().min(1),
   remote: z.boolean(),
   domains: z.array(z.string()).max(4),
-  bullets: z.array(LocalizedSchema).min(1).max(5),
+  bullets: z.array(LocalizedSchema),
   stack: z.array(z.string()),
   concurrent: z.boolean().default(false),
   metricIds: z.array(z.string()).default([]),
-  source: z.enum(['linkedin-export', 'manual']),
+  source: z.enum(['linkedin-export', 'linkedin-public', 'manual']),
+});
+
+export const PositionSchema = PositionBaseSchema.superRefine((position, ctx) => {
+  if (position.source !== 'linkedin-public' && (position.bullets.length < 1 || position.bullets.length > 5)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['bullets'],
+      message: 'Manual and exported positions must contain between one and five bullets.',
+    });
+  }
 });
 
 export const ProjectSchema = z.object({
@@ -56,6 +74,8 @@ export const ProjectSchema = z.object({
   testing: z.array(z.string()),
   category: z.enum(['featured', 'academic']),
   start: YearMonthSchema.optional(),
+  source: z.enum(['manual', 'github']).optional(),
+  githubId: z.number().int().optional(),
 });
 
 export const SkillSchema = z.object({
@@ -150,6 +170,7 @@ export const ProfileSchema = z.object({
     email: z.string().email(),
     linkedin: z.string().url(),
     github: z.string().url(),
+    calendly: z.string().url().optional(),
   }),
   orgs: z.array(OrgSchema),
   metrics: z.array(MetricSchema),

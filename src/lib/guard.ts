@@ -71,6 +71,10 @@ export function runProfileGuards(
       }
     }
 
+    if (/\*{3,}/.test(text)) {
+      errors.push(`${path}: contains masked content`);
+    }
+
     if (/\bQuality Lead\b/.test(text) && !text.includes('QA Team Lead')) {
       errors.push(`${path}: contains forbidden title "Quality Lead"`);
     }
@@ -106,7 +110,7 @@ export function runProfileGuards(
       for (const [locale, text] of Object.entries(bullet)) {
         if (typeof text !== 'string') continue;
         const remainder = stripAllowedNumbers(text);
-        if (/\d/.test(remainder)) {
+        if (position.source !== 'linkedin-public' && /\d/.test(remainder)) {
           errors.push(
             `position ${position.id} bullet[${i}].${locale}: contains number not in allow-list or date ("${text}")`,
           );

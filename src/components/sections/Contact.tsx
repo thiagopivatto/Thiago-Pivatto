@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
-import { Github, Linkedin } from 'lucide-react';
+import { CalendarDays, ExternalLink, Github, Linkedin } from 'lucide-react';
 import type { Locale } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { ContactForm } from '@/components/sections/ContactForm';
+import { Button } from '@/components/ui/Button';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { BentoCard } from '@/components/ui/BentoCard';
 
@@ -17,17 +18,33 @@ export async function Contact({ locale, profile }: { locale: Locale; profile: Pr
           <h2 className="mt-4 font-display text-[length:var(--text-h2)] font-semibold">{t('title')}</h2>
           <p className="mt-4 max-w-xl text-muted">{t('intro')}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex min-w-0 flex-wrap items-center gap-3 sm:mt-8">
             <a
               href={`mailto:${profile.contact.email}`}
-              className="font-mono text-sm text-foreground no-underline hover:text-accent"
+              className="min-w-0 max-w-full break-all font-mono text-sm text-foreground no-underline hover:text-accent"
             >
               {profile.contact.email}
             </a>
             <CopyEmailButton email={profile.contact.email} copyLabel={t('copyEmail')} copiedLabel={t('emailCopied')} />
           </div>
 
-          <div className="mt-6 flex gap-3">
+          {profile.contact.calendly ? (
+            <div id="schedule" className="mt-6 scroll-mt-20">
+              <Button
+                href={profile.contact.calendly}
+                target="_blank"
+                variant="primary"
+                className="w-full no-underline sm:w-auto"
+              >
+                <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
+                {t('scheduleCta')}
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="sr-only">{t('scheduleNewTab')}</span>
+              </Button>
+            </div>
+          ) : null}
+
+          <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={profile.contact.linkedin}
               target="_blank"
@@ -70,7 +87,7 @@ export async function Contact({ locale, profile }: { locale: Locale; profile: Pr
               message: t('message'),
               send: t('send'),
               sending: t('sending'),
-              success: t('success'),
+              success: t.raw('success') as string,
               error: t('error', { email: profile.contact.email }),
               charCount: t('charCount', { count: '{count}', max: '{max}' }),
               errorsSummary: t('errorsSummary'),

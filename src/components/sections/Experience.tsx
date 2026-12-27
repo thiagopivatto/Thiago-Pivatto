@@ -6,6 +6,15 @@ import { formatDateRange } from '@/lib/dates';
 import { OrgLogo } from '@/components/ui/OrgLogo';
 import { ExperienceList } from '@/components/sections/ExperienceList';
 
+const typeLabels = {
+  contract: 'contract',
+  'full-time': 'fullTime',
+  internship: 'internship',
+  'part-time': 'partTime',
+  freelance: 'freelance',
+  'self-employed': 'selfEmployed',
+} as const;
+
 export async function Experience({ locale, profile }: { locale: Locale; profile: Profile }) {
   const t = await getTranslations({ locale, namespace: 'experience' });
 
@@ -18,12 +27,7 @@ export async function Experience({ locale, profile }: { locale: Locale; profile:
       client,
       dateRange: formatDateRange(position.start, position.end, locale, t('present')),
       bullets: position.bullets.map((b) => localize(b, locale)),
-      typeLabel:
-        position.type === 'contract'
-          ? t('contract')
-          : position.type === 'full-time'
-            ? t('fullTime')
-            : t('internship'),
+      typeLabel: position.type === 'other' ? '' : t(typeLabels[position.type]),
     };
   });
 

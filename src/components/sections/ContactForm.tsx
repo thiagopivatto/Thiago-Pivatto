@@ -163,7 +163,7 @@ export function ContactForm({
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="rounded-lg border border-border bg-surface p-6" noValidate>
+    <form ref={formRef} onSubmit={onSubmit} className="rounded-lg border border-border bg-surface p-4 sm:p-6" noValidate>
       {Object.keys(errors).length > 0 ? (
         <div
           ref={summaryRef}
@@ -239,7 +239,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent-hover disabled:opacity-50"
+          className="ui-button inline-flex min-h-11 w-full items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-on-accent hover:bg-accent-hover disabled:opacity-50"
         >
           {status === 'sending' ? labels.sending : labels.send}
         </button>
