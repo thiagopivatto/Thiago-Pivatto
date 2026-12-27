@@ -57,7 +57,7 @@
     "eslint": "^9",
     "eslint-config-next": "^15.5.12",
     "htmlparser2": "8.0.2",
-    "lighthouse": "^12.8.2",
+    "lighthouse": "^13.9.1",
     "papaparse": "^5.5.2",
     "pdfjs-dist": "^4.10.38",
     "prettier": "^3.5.3",
