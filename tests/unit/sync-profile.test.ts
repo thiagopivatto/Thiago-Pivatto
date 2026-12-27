@@ -157,7 +157,8 @@ describe('profile synchronization', () => {
     expect(first.profile.highlights).toEqual(profile.highlights);
     expect(first.profile.logoRailOrgIds).toEqual(profile.logoRailOrgIds);
     expect(first.profile.contact).toEqual(profile.contact);
-    expect(first.profile.skills.find((s) => s.name === 'New Skill')?.level).toBe('personal');
+    expect(first.profile.skills.find((s) => s.name === 'New Skill')).toBeUndefined();
+    expect(first.state.pendingSkills).toContain('New Skill');
 
     const changedHtml = page(
       visibleExperience
@@ -203,7 +204,7 @@ describe('profile synchronization', () => {
     expect(result.successes).toBe(1);
   });
 
-  it('rejects unsafe imported content without discarding the other source', async () => {
+  it('quarantines unsafe imported content without discarding other items or sources', async () => {
     const profile = loadProfile();
     const data = extractLinkedIn(page(visibleExperience));
     data.experiences[1]!.title = 'Quality Engineering Lead';
@@ -212,8 +213,10 @@ describe('profile synchronization', () => {
       { linkedin: async () => data, github: emptyGitHub },
     );
     expect(result.profile.positions).toEqual(profile.positions);
-    expect(result.report.join('\n')).toContain('LinkedIn data rejected');
-    expect(result.experiencesVisible).toBe(false);
+    expect(result.profile.certifications.some((c) => c.name === 'New Certification')).toBe(true);
+    expect(result.state.quarantine).toHaveLength(1);
+    expect(result.report.join('\n')).toContain('LinkedIn quarantined');
+    expect(result.successes).toBe(2);
   });
 
   it('updates GitHub projects only when their source changes', async () => {

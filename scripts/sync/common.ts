@@ -34,7 +34,8 @@ export function httpUrl(value: string | null | undefined): string | undefined {
   if (!value?.trim()) return undefined;
   try {
     const url = new URL(value.trim());
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.toString() : undefined;
+    if (url.protocol === 'http:') url.protocol = 'https:';
+    return url.protocol === 'https:' && !url.username && !url.password ? url.toString() : undefined;
   } catch {
     return undefined;
   }
@@ -44,12 +45,43 @@ export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+export type LinkedInSection =
+  | 'experiences'
+  | 'education'
+  | 'certifications'
+  | 'languages'
+  | 'skills'
+  | 'testimonials';
+
+export type QuarantinedItem = {
+  source: 'linkedin' | 'github';
+  section: LinkedInSection | 'projects';
+  key: string;
+  item: unknown;
+  errors: string[];
+  origin?: 'linkedin-export' | 'linkedin-public';
+};
+
+export type SourceHealth = {
+  firstFailure: string;
+  lastFailure: string;
+  failedDays: string[];
+  message: string;
+};
+
 export type SyncState = {
   version: 1;
   linkedin: Record<string, Record<string, unknown>>;
   github: Record<string, Record<string, unknown>>;
   pendingTranslations?: string[];
+  quarantine?: QuarantinedItem[];
+  pendingSkills?: string[];
+  health?: Record<string, SourceHealth>;
 };
+
+export function clone<T>(value: T): T {
+  return value === undefined ? value : (JSON.parse(JSON.stringify(value)) as T);
+}
 
 export function emptyState(): SyncState {
   return { version: 1, linkedin: {}, github: {} };

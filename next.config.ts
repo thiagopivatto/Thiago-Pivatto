@@ -1,54 +1,66 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { buildAdminCsp, buildCsp } from './src/lib/csp';
+import { generateTokens } from './scripts/generate-tokens.mjs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-const isDev = process.env.NODE_ENV === 'development';
+generateTokens();
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+    value: 'camera=(), microphone=(), geolocation=()',
   },
   { key: 'X-Frame-Options', value: 'DENY' },
   {
     key: 'Strict-Transport-Security',
     value: 'max-age=63072000; includeSubDomains; preload',
   },
-  {
-    key: 'Content-Security-Policy',
-    value: [
-      "default-src 'self'",
-      isDev
-        ? "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com"
-        : "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://va.vercel-scripts.com",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https:",
-      "font-src 'self' data:",
-      "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://challenges.cloudflare.com",
-      "frame-src https://challenges.cloudflare.com",
-      "frame-ancestors 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-      "object-src 'none'",
-      'upgrade-insecure-requests',
-    ].join('; '),
-  },
 ];
+
+const cacheHeaders = (value: string) => [{ key: 'Cache-Control', value }];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  compress: true,
+  // Keep metadata in the document head for dynamically rendered pages.
+  htmlLimitedBots: /.*/,
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'motion'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
+    const fallback = [{ key: 'Content-Security-Policy', value: buildCsp() }];
     return [
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      { source: '/api/:path*', headers: fallback },
+      { source: '/_next/:path*', headers: fallback },
+      { source: '/_vercel/:path*', headers: fallback },
+      {
+        source: '/:path((?!admin/).+\\..+)',
+        headers: fallback,
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: buildAdminCsp() },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          ...cacheHeaders('no-cache'),
+        ],
+      },
+      {
+        source: '/:dir(images|logos)/:path*',
+        headers: cacheHeaders('public, max-age=86400, stale-while-revalidate=604800'),
       },
     ];
   },

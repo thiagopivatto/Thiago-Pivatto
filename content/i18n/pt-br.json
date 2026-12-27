@@ -5,9 +5,9 @@
   },
   "nav": {
     "experience": "Experiência",
-    "caseStudies": "Case studies",
+    "caseStudies": "Estudos de caso",
     "projects": "Projetos",
-    "skills": "Skills",
+    "skills": "Habilidades",
     "contact": "Contato",
     "quality": "Como este site é testado",
     "downloadCv": "Baixar CV",
@@ -17,11 +17,7 @@
   },
   "hero": {
     "getInTouch": "Fale comigo",
-    "pdf": "PDF",
-    "localTime": "{city} · {time} (UTC-3)"
-  },
-  "proof": {
-    "eyebrow": "Prova"
+    "pdf": "PDF"
   },
   "logoRail": {
     "caption": "Clientes para os quais testei, via parceiros de consultoria"
@@ -32,8 +28,6 @@
     "intro": "Banking, healthcare, CPG e eCommerce global — validados em SQL, na camada de API e antes do release candidate.",
     "via": "via {employer}",
     "present": "Atual",
-    "concurrent": "Concurrent",
-    "concurrentHint": "Engajamento sobreposto entregue junto com outro cliente.",
     "showMore": "Mostrar mais",
     "showLess": "Mostrar menos",
     "showEarlier": "Mostrar {count} papéis anteriores",
@@ -41,18 +35,18 @@
     "linkCopied": "Link copiado",
     "copyLink": "Copiar link deste papel",
     "remote": "Remoto",
-    "contract": "Contract",
-    "fullTime": "Full-time",
-    "internship": "Internship",
+    "contract": "Contrato",
+    "fullTime": "Tempo integral",
+    "internship": "Estágio",
     "partTime": "Meio período",
-    "freelance": "Freelance",
+    "freelance": "Freelancer",
     "selfEmployed": "Autônomo"
   },
   "caseStudies": {
-    "eyebrow": "Case studies",
+    "eyebrow": "Estudos de caso",
     "title": "Como o risco foi tratado",
     "intro": "Textos conservadores, só com fatos públicos e permitidos.",
-    "read": "Ler case study",
+    "read": "Ler estudo de caso",
     "minRead": "{minutes} min de leitura",
     "context": "Contexto",
     "risk": "Risco",
@@ -67,7 +61,7 @@
     "eyebrow": "Projetos",
     "title": "Projetos pessoais",
     "intro": "Feitos e testados fora do trabalho de cliente — rotulados com honestidade.",
-    "personal": "Personal project",
+    "personal": "Projeto pessoal",
     "live": "Site ao vivo",
     "source": "Código",
     "opensNew": "(abre em uma nova aba)",
@@ -79,25 +73,25 @@
     "qualityLink": "Como este site é testado"
   },
   "skills": {
-    "eyebrow": "Skills",
+    "eyebrow": "Habilidades",
     "title": "O que uso — e em qual nível",
-    "intro": "Professional significa trabalho de cliente. Personal significa repositórios próprios.",
-    "professional": "Professional — usado em trabalho de cliente",
-    "ai": "AI-assisted QA",
-    "personal": "Personal projects & ongoing learning",
+    "intro": "Profissional significa trabalho para clientes. Pessoal significa meus próprios repositórios.",
+    "professional": "Profissional — usado em trabalho para clientes",
+    "ai": "QA com auxílio de IA",
+    "personal": "Projetos pessoais e aprendizado contínuo",
     "practices": "Práticas",
     "data": "Dados",
     "api": "API e rede",
     "automation": "Automação",
-    "languages": "Linguagens (QA automation)",
+    "languages": "Linguagens (automação de QA)",
     "cicd": "CI/CD e cloud",
     "mobile": "Mobile e ferramentas"
   },
   "ai": {
-    "eyebrow": "AI-assisted quality engineering",
+    "eyebrow": "Engenharia de qualidade com auxílio de IA",
     "title": "Assistir, depois verificar",
     "how": "Como uso",
-    "guardrails": "Guardrails",
+    "guardrails": "Limites de segurança",
     "example": "Exemplo"
   },
   "education": {
@@ -105,10 +99,10 @@
     "title": "Educação e idiomas",
     "education": "Educação",
     "languages": "Idiomas",
-    "certs": "Certifications & courses",
-    "languageCerts": "Language certificates",
-    "fiapCourses": "FIAP ON courses",
-    "other": "Other"
+    "certs": "Certificações e cursos",
+    "languageCerts": "Certificados de idiomas",
+    "fiapCourses": "Cursos FIAP ON",
+    "other": "Outros"
   },
   "contact": {
     "eyebrow": "Contato",
@@ -127,20 +121,61 @@
     "error": "Algo deu errado. Envie um e-mail direto para {email}.",
     "charCount": "{count} / {max}",
     "errorsSummary": "Corrija os erros abaixo.",
+    "validation": {
+      "name": "Informe um nome entre 2 e 80 caracteres.",
+      "email": "Informe um e-mail válido com até 200 caracteres.",
+      "company": "A empresa deve ter no máximo 120 caracteres.",
+      "message": "Informe uma mensagem entre 20 e 2000 caracteres.",
+      "form": "Verifique o formulário e tente novamente. Recarregue a página se o problema persistir."
+    },
+    "submissionErrors": {
+      "too_fast": "Sua mensagem ainda não foi enviada. Aguarde alguns segundos e envie novamente.",
+      "rate_limited": "Muitas mensagens foram enviadas. Aguarde um pouco e tente novamente.",
+      "bot_check_failed": "A verificação falhou. Tente enviar sua mensagem novamente.",
+      "payload_too_large": "Sua mensagem é muito grande. Reduza o texto e tente novamente.",
+      "validation_error": "Verifique os campos destacados e tente novamente."
+    },
     "openTo": "Aberto a",
     "scheduleCta": "Agendar uma conversa",
     "scheduleNewTab": "(abre em uma nova aba)"
   },
   "footer": {
     "synced": "Última sincronização do LinkedIn em {date}",
-    "build": "build {sha}",
+    "build": "versão {sha}",
     "quality": "Como este site é testado",
-    "rights": "© {year} Thiago Pivatto"
+    "rights": "© {year} Thiago Pivatto",
+    "privacy": "Política de privacidade",
+    "backToTop": "Voltar ao topo"
   },
   "quality": {
     "title": "Como este site é testado",
-    "intro": "Esta página faz parte do portfólio. Pass/fail usa ícone, texto e cor.",
-    "noData": "Ainda não há resultados de CI publicados."
+    "intro": "Esta página mostra os resultados das verificações automáticas executadas neste site.",
+    "noData": "Ainda não há resultados de CI publicados.",
+    "pass": "Aprovado",
+    "fail": "Reprovado",
+    "pending": "Pendente",
+    "skipped": "Ignorado",
+    "updated": "Atualizado em",
+    "commit": "Commit",
+    "guards": "Regras de conteúdo",
+    "schema": "Validação do esquema",
+    "a11y": "Acessibilidade",
+    "visual": "Regressão visual",
+    "links": "Links",
+    "playwright": "Testes de ponta a ponta",
+    "lint": "Análise de código",
+    "typecheck": "Verificação de tipos",
+    "unit": "Testes unitários",
+    "build": "Compilação",
+    "report": "Ver relatório",
+    "performance": "Limites de desempenho",
+    "lighthouse": "Lighthouse",
+    "lighthouseCategories": {
+      "performance": "Desempenho",
+      "accessibility": "Acessibilidade",
+      "bestPractices": "Boas práticas",
+      "seo": "SEO"
+    }
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -156,15 +191,20 @@
     "light": "Claro",
     "dark": "Escuro"
   },
-  "locale": {
-    "suggestPt": "Ver em português?",
-    "suggestEs": "¿Ver en español?",
-    "dismiss": "Dispensar"
+  "common": {
+    "opensNew": "(abre em uma nova aba)",
+    "language": "Idioma",
+    "primaryNav": "Principal",
+    "mobileNav": "Celular",
+    "highlights": "Destaques",
+    "next": "Próximo"
   },
-  "shortcuts": {
-    "title": "Atalhos de teclado",
-    "filter": "Focar filtro de skills",
-    "theme": "Alternar tema",
-    "help": "Abrir atalhos"
+  "testimonials": {
+    "eyebrow": "Recomendações",
+    "title": "O que dizem sobre trabalhar comigo",
+    "view": "Ver no LinkedIn",
+    "more": "Ver recomendações no LinkedIn",
+    "expand": "Ler recomendação completa",
+    "collapse": "Mostrar menos"
   }
 }

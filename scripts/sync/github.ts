@@ -1,5 +1,6 @@
 import type { Profile, Project } from '../../src/lib/profile.schema';
 import { httpUrl, kebab, normalize, same, uniqueId, type SyncState } from './common';
+import { fetchWithRetry, mapConcurrent, type RetryOptions } from './http';
 
 export type RepoMeta = {
   status: 'passing' | 'failing' | 'unknown';
@@ -37,9 +38,17 @@ export type GitHubProjectData = {
   meta: RepoMeta;
 };
 
+export type UnavailableRepo = {
+  projectId: string;
+  repo: string;
+  reason: 'private' | 'unavailable';
+};
+
 export type GitHubSnapshot = {
   projects: { data: GitHubProjectData; existingId?: string }[];
   warnings: string[];
+  unavailable?: UnavailableRepo[];
+  publicAgain?: string[];
 };
 
 export function readmeSummary(readme: string): string {
@@ -71,7 +80,7 @@ export function readmeSummary(readme: string): string {
 
 export async function fetchGitHubSnapshot(
   profile: Profile,
-  options: { token?: string; fetch?: typeof fetch } = {},
+  options: { token?: string; fetch?: typeof fetch; concurrency?: number; retry?: RetryOptions } = {},
 ): Promise<GitHubSnapshot> {
   const request = options.fetch ?? fetch;
   const owner = new URL(profile.contact.github).pathname.split('/').filter(Boolean)[0];
@@ -85,11 +94,16 @@ export async function fetchGitHubSnapshot(
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
   async function get(path: string, raw = false): Promise<Response> {
-    return request(`https://api.github.com${path}`, {
-      headers: raw ? { ...headers, Accept: 'application/vnd.github.raw+json' } : headers,
-      redirect: 'follow',
-      signal: AbortSignal.timeout(20000),
-    });
+    return fetchWithRetry(
+      request,
+      `https://api.github.com${path}`,
+      () => ({
+        headers: raw ? { ...headers, Accept: 'application/vnd.github.raw+json' } : headers,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(20000),
+      }),
+      options.retry,
+    );
   }
 
   async function json<T>(path: string): Promise<T> {
@@ -110,25 +124,44 @@ export async function fetchGitHubSnapshot(
   }
 
   const warnings: string[] = [];
+  const unavailable: UnavailableRepo[] = [];
+  const publicAgain: string[] = [];
   const selected: { repo: GitHubRepo; existingId?: string }[] = [];
   const selectedIds = new Set<number>();
+  const concurrency = options.concurrency ?? 4;
 
-  for (const project of profile.projects) {
-    if (!project.repo || project.category !== 'featured') continue;
+  const existingProjects = profile.projects.filter((project) => Boolean(project.repo));
+  const resolved = await mapConcurrent(existingProjects, concurrency, async (project) => {
     let repo =
       listed.find((r) => project.githubId && r.id === project.githubId) ||
       listed.find((r) => r.full_name.toLowerCase() === project.repo!.toLowerCase());
     if (!repo) {
-      const res = await get(`/repos/${repoPath(project.repo)}`);
-      if (res.status === 404) {
-        warnings.push(`GitHub repository ${project.repo} is unavailable; existing project preserved.`);
-        continue;
+      const res = await get(`/repos/${repoPath(project.repo!)}`);
+      if (res.status === 404 || res.status === 410) {
+        return { project, repo: undefined };
       }
       if (!res.ok) throw new Error(`GitHub repository ${project.repo} returned HTTP ${res.status}.`);
       repo = (await res.json()) as GitHubRepo;
     }
-    if (repo.private) {
-      warnings.push(`GitHub repository ${project.repo} is private; skipped.`);
+    return { project, repo };
+  });
+
+  for (const { project, repo } of resolved) {
+    if (!repo) {
+      unavailable.push({ projectId: project.id, repo: project.repo!, reason: 'unavailable' });
+      warnings.push(`GitHub repository ${project.repo} is unavailable (deleted or private); existing project preserved for review.`);
+      continue;
+    }
+    if (repo.private || (repo as GitHubRepo & { visibility?: string }).visibility === 'private') {
+      unavailable.push({ projectId: project.id, repo: project.repo!, reason: 'private' });
+      warnings.push(`GitHub repository ${project.repo} is private; existing project preserved and hidden.`);
+      continue;
+    }
+    // Academic projects remain manually maintained; only their repository visibility is checked.
+    if (project.category !== 'featured') {
+      if (project.archiveReason === 'private' || project.archiveReason === 'unavailable') {
+        publicAgain.push(project.id);
+      }
       continue;
     }
     if (!selectedIds.has(repo.id)) {
@@ -151,8 +184,7 @@ export async function fetchGitHubSnapshot(
     }
   }
 
-  const projects: GitHubSnapshot['projects'] = [];
-  for (const item of selected) {
+  const details = await mapConcurrent(selected, concurrency, async (item): Promise<GitHubSnapshot['projects'][number] | null> => {
     const { repo } = item;
     const path = `/repos/${repoPath(repo.full_name)}`;
     const languages = await json<Record<string, number>>(`${path}/languages`);
@@ -173,7 +205,7 @@ export async function fetchGitHubSnapshot(
       throw new Error(`GitHub Actions for ${repo.full_name} returned HTTP ${runs.status}.`);
     }
 
-    projects.push({
+    return {
       existingId: item.existingId,
       data: {
         repo,
@@ -188,9 +220,15 @@ export async function fetchGitHubSnapshot(
           language: repo.language,
         },
       },
-    });
-  }
-  return { projects, warnings };
+    };
+  });
+  const projects = details.filter((item): item is GitHubSnapshot['projects'][number] => item !== null);
+  return {
+    projects,
+    warnings,
+    ...(unavailable.length ? { unavailable } : {}),
+    ...(publicAgain.length ? { publicAgain } : {}),
+  };
 }
 
 export function mergeGitHub(
@@ -202,9 +240,18 @@ export function mergeGitHub(
 ): GitHubData {
   const repos: Record<string, RepoMeta> = { ...previousMeta.repos };
 
+  const unavailable = [...(snapshot.unavailable || [])];
   for (const { data, existingId } of snapshot.projects) {
     const { repo } = data;
-    if (repo.private) continue;
+    if (repo.private) {
+      const existing = profile.projects.find(
+        (p) => p.id === existingId || p.githubId === repo.id || p.repo?.toLowerCase() === repo.full_name.toLowerCase(),
+      );
+      if (existing && !unavailable.some((u) => u.projectId === existing.id)) {
+        unavailable.push({ projectId: existing.id, repo: existing.repo || repo.full_name, reason: 'private' });
+      }
+      continue;
+    }
     const key = String(repo.id);
     const previous = state.github[key];
     const description = repo.description?.trim() || readmeSummary(data.readme);
@@ -229,6 +276,20 @@ export function mergeGitHub(
       existing.repo = repo.full_name;
       existing.repoUrl = repo.html_url;
       existing.githubId = repo.id;
+
+      if (existing.archiveReason === 'private' || existing.archiveReason === 'unavailable') {
+        restoreProject(existing);
+        report.push(`~ project ${existing.id}: GitHub repository is public again; visibility restored`);
+      }
+      if (repo.archived && !existing.archived) {
+        existing.archived = true;
+        existing.pendingReview = true;
+        existing.archiveReason = 'archived';
+        report.push(`! project ${existing.id}: GitHub repository is archived; pending review`);
+      } else if (!repo.archived && existing.archiveReason === 'archived') {
+        restoreProject(existing);
+        report.push(`~ project ${existing.id}: GitHub repository is active again`);
+      }
 
       if (previous) {
         if (description && (previous.description !== current.description || (!current.description && previous.readmeSummary !== current.readmeSummary))) {
@@ -289,8 +350,54 @@ export function mergeGitHub(
     state.github[key] = current;
   }
 
+  applyGitHubVisibility(profile, { ...snapshot, unavailable }, repos, report);
+
   return {
     generatedAt: same(repos, previousMeta.repos) ? previousMeta.generatedAt : new Date().toISOString(),
     repos,
   };
+}
+
+function restoreProject(project: Project) {
+  if (project.archiveReason === 'private' || project.archiveReason === 'unavailable') {
+    delete project.hidden;
+  }
+  delete project.archived;
+  delete project.pendingReview;
+  delete project.archiveReason;
+}
+
+export function applyGitHubVisibility(
+  profile: Profile,
+  snapshot: Pick<GitHubSnapshot, 'unavailable' | 'publicAgain'>,
+  repos: Record<string, RepoMeta>,
+  report: string[],
+) {
+  for (const entry of snapshot.unavailable || []) {
+    const project = profile.projects.find((p) => p.id === entry.projectId);
+    if (!project) continue;
+    const changed =
+      !project.hidden ||
+      !project.archived ||
+      !project.pendingReview ||
+      project.archiveReason !== entry.reason;
+    project.hidden = true;
+    project.archived = true;
+    project.pendingReview = true;
+    project.archiveReason = entry.reason;
+    if (project.repo) delete repos[project.repo];
+    delete repos[entry.repo];
+    if (changed) {
+      report.push(
+        `! project ${project.id}: GitHub repository ${entry.repo} is ${entry.reason}; retained, hidden from public site, and marked for review`,
+      );
+    }
+  }
+  for (const id of snapshot.publicAgain || []) {
+    const project = profile.projects.find((p) => p.id === id);
+    if (project && (project.archiveReason === 'private' || project.archiveReason === 'unavailable')) {
+      restoreProject(project);
+      report.push(`~ project ${project.id}: GitHub repository is public again; visibility restored`);
+    }
+  }
 }

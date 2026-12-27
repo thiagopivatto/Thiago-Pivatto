@@ -1560,5 +1560,39 @@
     "en": "Logos are trademarks of their respective owners and indicate client engagements delivered through consulting partners.",
     "pt-br": "Logos são marcas registradas de seus respectivos proprietários e indicam engajamentos com clientes entregues por meio de parceiros de consultoria.",
     "es": "Los logos son marcas registradas de sus respectivos propietarios e indican compromisos con clientes entregados a través de partners de consultoría."
-  }
+  },
+  "testimonials": [
+    {
+      "id": "recommendation-james-liddell",
+      "author": "James Liddell",
+      "role": {
+        "en": "Former colleague at Sopra Banking Software",
+        "pt-br": "Ex-colega na Sopra Banking Software",
+        "es": "Antiguo compañero en Sopra Banking Software"
+      },
+      "text": {
+        "en": "I had the pleasure of working with Thiago at Sopra Banking Software, where he began as a Test Automation Intern and grew into a Test Analyst and QA Team Lead in just a few years. That kind of progression doesn't happen by accident.\n\nThiago worked on enterprise banking systems where the numbers had to be exactly right, for clients including BNP Paribas, PACCAR Bank and Banrisul. He wrote more than 200 automated test cases on our Selenium, Java and Oracle framework, ran suites through Jenkins on AWS, and checked APIs with SoapUI and backend data directly in SQL. He also led QA standards and release readiness for his team.\n\nWhat stood out most was his attention to risk. He caught a critical rounding defect in core financial calculations before it reached release, the kind of bug that can corrupt balances and put regulatory approval in jeopardy. His QA documentation also supported audit readiness for PACCAR Bank's authorization with the Central Bank of Brazil.\n\nThiago combines technical depth with a clear sense of what is at stake in financial software. Any team building regulated or high-stakes products would be lucky to have him.",
+        "pt-br": "Tive o prazer de trabalhar com Thiago na Sopra Banking Software, onde ele começou como estagiário de automação de testes e, em poucos anos, tornou-se analista de testes e líder da equipe de QA. Esse tipo de evolução não acontece por acaso.\n\nThiago trabalhou em sistemas bancários corporativos nos quais os números precisavam estar exatamente corretos, para clientes como BNP Paribas, PACCAR Bank e Banrisul. Ele escreveu mais de 200 casos de teste automatizados em nosso framework com Selenium, Java e Oracle, executou suítes pelo Jenkins na AWS e verificou APIs com SoapUI e dados de backend diretamente em SQL. Ele também liderou os padrões de QA e a preparação para releases de sua equipe.\n\nO que mais se destacou foi sua atenção aos riscos. Ele identificou um defeito crítico de arredondamento em cálculos financeiros essenciais antes do lançamento, um tipo de erro que pode corromper saldos e colocar em risco a aprovação regulatória. Sua documentação de QA também contribuiu para a preparação das auditorias da autorização do PACCAR Bank junto ao Banco Central do Brasil.\n\nThiago combina profundidade técnica com uma clara noção do que está em jogo em softwares financeiros. Qualquer equipe que desenvolva produtos regulados ou de alto risco teria sorte em tê-lo.",
+        "es": "Tuve el placer de trabajar con Thiago en Sopra Banking Software, donde comenzó como becario de automatización de pruebas y, en pocos años, se convirtió en analista de pruebas y líder del equipo de QA. Ese tipo de progreso no ocurre por casualidad.\n\nThiago trabajó en sistemas bancarios empresariales donde las cifras debían ser exactamente correctas, para clientes como BNP Paribas, PACCAR Bank y Banrisul. Escribió más de 200 casos de prueba automatizados en nuestro framework de Selenium, Java y Oracle, ejecutó suites mediante Jenkins en AWS y verificó API con SoapUI y datos del backend directamente en SQL. También lideró los estándares de QA y la preparación de lanzamientos de su equipo.\n\nLo que más destacó fue su atención al riesgo. Detectó un defecto crítico de redondeo en cálculos financieros esenciales antes del lanzamiento, un tipo de error que puede alterar saldos y poner en peligro la aprobación regulatoria. Su documentación de QA también contribuyó a preparar las auditorías para la autorización de PACCAR Bank ante el Banco Central de Brasil.\n\nThiago combina profundidad técnica con una clara comprensión de lo que está en juego en el software financiero. Cualquier equipo que desarrolle productos regulados o de alto riesgo tendría suerte de contar con él."
+      },
+      "url": "https://www.linkedin.com/in/jaydll",
+      "source": "linkedin-public"
+    },
+    {
+      "id": "recommendation-paulo-ferreira",
+      "author": "Paulo Ferreira",
+      "role": {
+        "en": "Fellow student",
+        "pt-br": "Colega de estudos",
+        "es": "Compañero de estudios"
+      },
+      "text": {
+        "en": "I had the pleasure of studying alongside Thiago, and I can confirm his skills based on his impressive and versatile profile. With experience spanning several industries, his adaptability and proficiency with tools and languages such as Selenium, Java and C# consistently ensure high-performing software. His collaborative mindset has driven innovation and growth, creating an environment where teamwork flourishes and knowledge is shared.\n\nKnown for embracing challenges and seeking constant improvement, he continuously refines testing processes and exceeds customer expectations. His expanding toolkit, which includes Katalon, Postman, JUnit, Appium and Cypress, reflects his dedication to testing methodologies. Beyond his technical skills, he is an innovation-driven QA professional, committed to excellence and ready for collaborative success.",
+        "pt-br": "Tive o prazer de estudar ao lado do Thiago e confirmo suas habilidades com base em seu impressionante e versátil perfil. Com experiência que abrange vários setores, sua adaptabilidade e proficiência em linguagens como Selenium, Java e C# garantem consistentemente um alto desempenho de software. A mentalidade colaborativa dele tem impulsionado a inovação e o crescimento, criando um ambiente onde o trabalho em equipe floresce e o conhecimento é compartilhado.\nReconhecido por abraçar desafios e buscar melhorias constantes, ele aprimora continuamente os processos de teste e supera as expectativas dos clientes. Seu conjunto de ferramentas em expansão, que inclui Katalon, Postman, JUnit, Appium e Cypress, reflete sua dedicação em metodologias de teste. Além de sua habilidade técnica, é um profissional de QA impulsionado pela inovação, comprometido com a excelência e preparado para o sucesso colaborativo.",
+        "es": "Tuve el placer de estudiar junto a Thiago y confirmo sus habilidades a partir de su impresionante y versátil perfil. Con experiencia en varios sectores, su adaptabilidad y dominio de herramientas y lenguajes como Selenium, Java y C# garantizan de forma constante un software de alto rendimiento. Su mentalidad colaborativa ha impulsado la innovación y el crecimiento, creando un entorno donde el trabajo en equipo florece y el conocimiento se comparte.\n\nReconocido por aceptar desafíos y buscar la mejora constante, perfecciona continuamente los procesos de prueba y supera las expectativas de los clientes. Su creciente conjunto de herramientas, que incluye Katalon, Postman, JUnit, Appium y Cypress, refleja su dedicación a las metodologías de prueba. Además de su habilidad técnica, es un profesional de QA impulsado por la innovación, comprometido con la excelencia y preparado para el éxito colaborativo."
+      },
+      "url": "https://www.linkedin.com/in/paulo-henrique-c-f",
+      "source": "linkedin-public"
+    }
+  ]
 }

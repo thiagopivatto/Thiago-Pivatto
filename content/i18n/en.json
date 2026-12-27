@@ -17,11 +17,7 @@
   },
   "hero": {
     "getInTouch": "Get in touch",
-    "pdf": "PDF",
-    "localTime": "{city} · {time} (UTC-3)"
-  },
-  "proof": {
-    "eyebrow": "Proof"
+    "pdf": "PDF"
   },
   "logoRail": {
     "caption": "Clients I've tested for, via consulting partners"
@@ -32,8 +28,6 @@
     "intro": "Banking, healthcare, CPG and global eCommerce — validated in SQL, at the API layer, and before the release candidate.",
     "via": "via {employer}",
     "present": "Present",
-    "concurrent": "Concurrent",
-    "concurrentHint": "Overlapping engagement delivered alongside another client.",
     "showMore": "Show more",
     "showLess": "Show less",
     "showEarlier": "Show {count} earlier roles",
@@ -127,6 +121,20 @@
     "error": "Something went wrong. Email me directly at {email}.",
     "charCount": "{count} / {max}",
     "errorsSummary": "Please fix the errors below.",
+    "validation": {
+      "name": "Enter a name between 2 and 80 characters.",
+      "email": "Enter a valid email address with up to 200 characters.",
+      "company": "Company must be 120 characters or fewer.",
+      "message": "Enter a message between 20 and 2000 characters.",
+      "form": "Check the form and try again. Reload the page if the problem persists."
+    },
+    "submissionErrors": {
+      "too_fast": "Your message has not been sent yet. Wait a few seconds and send it again.",
+      "rate_limited": "Too many messages were sent. Please wait a while and try again.",
+      "bot_check_failed": "Verification failed. Please try sending your message again.",
+      "payload_too_large": "Your message is too large. Shorten it and try again.",
+      "validation_error": "Check the highlighted fields and try again."
+    },
     "openTo": "Open to",
     "scheduleCta": "Schedule a call",
     "scheduleNewTab": "(opens in a new tab)"
@@ -135,12 +143,39 @@
     "synced": "Last synced from LinkedIn on {date}",
     "build": "build {sha}",
     "quality": "How this site is tested",
-    "rights": "© {year} Thiago Pivatto"
+    "rights": "© {year} Thiago Pivatto",
+    "privacy": "Privacy policy",
+    "backToTop": "Back to top"
   },
   "quality": {
     "title": "How this site is tested",
-    "intro": "This page is part of the portfolio. Pass/fail uses icon, text and colour.",
-    "noData": "No CI results published yet."
+    "intro": "This page shows the results of the automated checks run on this site.",
+    "noData": "No CI results published yet.",
+    "pass": "Pass",
+    "fail": "Fail",
+    "pending": "Pending",
+    "skipped": "Skipped",
+    "updated": "Updated",
+    "commit": "Commit",
+    "guards": "Content rules",
+    "schema": "Schema validation",
+    "a11y": "Accessibility",
+    "visual": "Visual regression",
+    "links": "Links",
+    "playwright": "End-to-end tests",
+    "lint": "Lint",
+    "typecheck": "Type checking",
+    "unit": "Unit tests",
+    "build": "Build",
+    "report": "View report",
+    "performance": "Performance budget",
+    "lighthouse": "Lighthouse",
+    "lighthouseCategories": {
+      "performance": "Performance",
+      "accessibility": "Accessibility",
+      "bestPractices": "Best practices",
+      "seo": "SEO"
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -156,15 +191,20 @@
     "light": "Light",
     "dark": "Dark"
   },
-  "locale": {
-    "suggestPt": "Ver em português?",
-    "suggestEs": "¿Ver en español?",
-    "dismiss": "Dismiss"
+  "common": {
+    "opensNew": "(opens in a new tab)",
+    "language": "Language",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "highlights": "Highlights",
+    "next": "Next"
   },
-  "shortcuts": {
-    "title": "Keyboard shortcuts",
-    "filter": "Focus skills filter",
-    "theme": "Toggle theme",
-    "help": "Open shortcuts"
+  "testimonials": {
+    "eyebrow": "Recommendations",
+    "title": "What people say about working with me",
+    "view": "View on LinkedIn",
+    "more": "See recommendations on LinkedIn",
+    "expand": "Read full recommendation",
+    "collapse": "Show less"
   }
 }

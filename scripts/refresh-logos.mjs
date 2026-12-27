@@ -12,6 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'public', 'logos');
 mkdirSync(outDir, { recursive: true });
 
+const colors = JSON.parse(readFileSync(path.join(root, 'src', 'lib', 'colors.json'), 'utf8')).dark;
 const profile = JSON.parse(readFileSync(path.join(root, 'content', 'profile.json'), 'utf8'));
 
 async function fetchLogo(domain) {
@@ -55,8 +56,8 @@ function monogram(name) {
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
-  <rect width="256" height="256" rx="48" fill="#16121f"/>
-  <text x="128" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="700" fill="#a78bfa">${initials}</text>
+  <rect width="256" height="256" rx="48" fill="${colors.surface}"/>
+  <text x="128" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="88" font-weight="700" fill="${colors.accent}">${initials}</text>
 </svg>`;
   return Buffer.from(svg);
 }

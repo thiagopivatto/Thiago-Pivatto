@@ -24,8 +24,12 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
+      pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PROFILE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,11 +54,23 @@ jobs:
           fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
 
-      - name: Synchronize public profile data
+      - name: Synchronize profile data
         id: sync
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          LINKEDIN_EXPORT_DATA: ${{ secrets.LINKEDIN_EXPORT_DATA }}
+          LINKEDIN_EXPORT_URL: ${{ secrets.LINKEDIN_EXPORT_URL }}
+          LINKEDIN_EXPORT_TOKEN: ${{ secrets.LINKEDIN_EXPORT_TOKEN }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+          LIBRETRANSLATE_URL: ${{ secrets.LIBRETRANSLATE_URL }}
+          LIBRETRANSLATE_API_KEY: ${{ secrets.LIBRETRANSLATE_API_KEY }}
+          TRANSLATION_PROVIDER: ${{ vars.TRANSLATION_PROVIDER }}
+          MYMEMORY_TRANSLATION_ENABLED: ${{ vars.MYMEMORY_TRANSLATION_ENABLED }}
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
+          PROFILE_SYNC_ALERT_DAYS: ${{ vars.PROFILE_SYNC_ALERT_DAYS }}
+          PROFILE_SYNC_REPORT: ${{ runner.temp }}/profile-sync-report.md
         run: |
           if [ "${{ steps.mode.outputs.publish }}" = "true" ]; then
             npm run sync:profile -- --write
@@ -64,18 +80,13 @@ jobs:
 
       - name: Check whether to publish
         id: changes
+        if: ${{ !cancelled() && steps.sync.outputs.changed != '' }}
         env:
           PUBLISH: ${{ steps.mode.outputs.publish }}
-          EXPERIENCES_VISIBLE: ${{ steps.sync.outputs.experiences_visible }}
         run: |
           publish=false
           if [ "$PUBLISH" = "true" ] && [ -n "$(git status --porcelain -- content/profile.json content/generated/github.json content/generated/profile-sync.json public/logos)" ]; then
-            initialized=$(node -e "const fs=require('fs'); const p='content/generated/profile-sync.json'; const s=fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):{linkedin:{}}; console.log(Object.keys(s.linkedin||{}).some(k=>k.startsWith('experience:'))?'true':'false')")
-            if [ "$EXPERIENCES_VISIBLE" = "true" ] || [ "$initialized" = "true" ]; then
-              publish=true
-            else
-              echo "::warning::Publication withheld until LinkedIn experiences are publicly visible."
-            fi
+            publish=true
           fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
 
@@ -105,12 +116,23 @@ jobs:
         env:
           PLAYWRIGHT_BASE_URL: ${{ secrets.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000' }}
 
-      - name: Commit and publish
+      - name: Publish automatic changes or open a review pull request
         if: steps.changes.outputs.publish == 'true'
-        run: |
-          git add -- content/profile.json content/generated/github.json public/logos
-          if [ -f content/generated/profile-sync.json ]; then
-            git add -- content/generated/profile-sync.json
-          fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: sync portfolio from LinkedIn and GitHub"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_SYNC_PUBLISH: ${{ vars.PROFILE_SYNC_PUBLISH }}
+          PROFILE_SYNC_BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          PROFILE_SYNC_REPORT: ${{ runner.temp }}/profile-sync-report.md
+        run: npx tsx scripts/sync/publish.ts
+
+      - name: Create or update synchronization alert
+        if: ${{ !cancelled() && steps.mode.outputs.publish == 'true' && steps.sync.outputs.changed != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_SYNC_PUBLISH: ${{ vars.PROFILE_SYNC_PUBLISH }}
+          PROFILE_SYNC_ALERT_DAYS: ${{ vars.PROFILE_SYNC_ALERT_DAYS }}
+        run: npx tsx scripts/sync/alerts.ts
+
+      - name: Report synchronization failure
+        if: ${{ !cancelled() && steps.sync.outcome == 'failure' }}
+        run: exit 1

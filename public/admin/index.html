@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Editar conteúdo — Thiago Pivatto</title>
+    <link rel="icon" href="/android-chrome-192x192.png" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="/" class="brand">TP</a>
+        <h1>Editar conteúdo</h1>
+      </div>
+      <div class="actions">
+        <button id="download" type="button" disabled>Baixar alterações</button>
+        <button id="publish" class="primary" type="button" disabled>Criar pull request</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="connection" class="panel">
+        <h2>Abrir conteúdo</h2>
+        <p>
+          Conecte-se ao GitHub para editar o portfólio e enviar as alterações para revisão.
+          Use um token de acesso refinado com permissão de leitura e escrita em
+          <strong>Contents</strong> e <strong>Pull requests</strong> somente neste repositório.
+          O token fica apenas na memória desta página.
+        </p>
+        <form id="connect-form" class="connection-grid">
+          <label>Repositório
+            <input id="repo" name="repo" value="thiagopivatto/portfolio" required autocomplete="off" />
+          </label>
+          <label>Branch
+            <input id="branch" name="branch" value="master" required autocomplete="off" />
+          </label>
+          <label>Token do GitHub
+            <input id="token" name="token" type="password" required autocomplete="off" spellcheck="false" />
+          </label>
+          <button class="primary" type="submit">Conectar ao GitHub</button>
+        </form>
+        <div class="local">
+          <button id="load-local" type="button">Editar cópia local</button>
+          <label class="file-label">Abrir arquivo JSON
+            <input id="file-input" type="file" accept=".json,application/json" />
+          </label>
+          <button id="disconnect" type="button" hidden>Desconectar</button>
+        </div>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <section id="workspace" hidden>
+        <div class="toolbar">
+          <label>Documento
+            <select id="document"></select>
+          </label>
+          <label>Seção
+            <select id="section"></select>
+          </label>
+          <label>Buscar nesta seção
+            <input id="search" type="search" placeholder="Campo ou texto" />
+          </label>
+          <button id="discard" type="button">Descartar alterações</button>
+        </div>
+        <div id="editor" class="panel"></div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,13 +1,15 @@
 import clsx from 'clsx';
+import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { CountUpValue } from '@/components/ui/CountUpValue';
 import { BentoCard } from '@/components/ui/BentoCard';
 
-export function ProofStrip({ locale, profile }: { locale: Locale; profile: Profile }) {
+export async function ProofStrip({ locale, profile }: { locale: Locale; profile: Profile }) {
+  const common = await getTranslations({ locale, namespace: 'common' });
   return (
-    <section aria-label="Highlights" className="container-page pb-4 sm:pb-6">
+    <section aria-label={common('highlights')} className="container-page pb-4 sm:pb-6">
       <div className="highlight-grid grid grid-cols-2 gap-2 sm:grid-cols-6 sm:gap-2.5 lg:grid-cols-5 lg:gap-3">
         {profile.highlights.map((item, index) => (
           <BentoCard

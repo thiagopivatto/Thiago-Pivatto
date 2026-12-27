@@ -64,6 +64,21 @@ export function runProfileGuards(
   ];
 
   for (const { path, text } of all) {
+    const testimonial = path.match(/^testimonials\[(\d+)\]\.(.+)$/);
+    const recommendation = testimonial ? profile.testimonials?.[Number(testimonial[1])] : undefined;
+    const importedRecommendation =
+      recommendation?.source === 'linkedin-public' || recommendation?.source === 'linkedin-export';
+
+    // Third-party recommendations are quotations; preserve their wording.
+    if (importedRecommendation && testimonial?.[2] === 'url') {
+      try {
+        const url = new URL(text);
+        if (url.protocol === 'https:' || url.protocol === 'http:') continue;
+      } catch {
+        // Let the remaining checks report invalid content.
+      }
+    }
+
     if (text.includes('%')) {
       percentages: {
         // Allow % only if somehow needed later — currently forbidden everywhere.
@@ -75,11 +90,11 @@ export function runProfileGuards(
       errors.push(`${path}: contains masked content`);
     }
 
-    if (/\bQuality Lead\b/.test(text) && !text.includes('QA Team Lead')) {
+    if (!importedRecommendation && /\bQuality Lead\b/.test(text) && !text.includes('QA Team Lead')) {
       errors.push(`${path}: contains forbidden title "Quality Lead"`);
     }
 
-    for (const forbidden of FORBIDDEN_SUBSTRINGS) {
+    for (const forbidden of importedRecommendation ? [] : FORBIDDEN_SUBSTRINGS) {
       if (forbidden === 'C1') {
         if (/\bC1\b/.test(text)) {
           errors.push(`${path}: contains forbidden string "C1"`);
@@ -110,7 +125,7 @@ export function runProfileGuards(
       for (const [locale, text] of Object.entries(bullet)) {
         if (typeof text !== 'string') continue;
         const remainder = stripAllowedNumbers(text);
-        if (position.source !== 'linkedin-public' && /\d/.test(remainder)) {
+        if (position.source === 'manual' && /\d/.test(remainder)) {
           errors.push(
             `position ${position.id} bullet[${i}].${locale}: contains number not in allow-list or date ("${text}")`,
           );

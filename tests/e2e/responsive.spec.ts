@@ -19,7 +19,13 @@ test('profile photo sits beside the name and scheduling opens a new tab', async 
   const schedule = page.locator('#contact a[href*="calendly.com"]');
   await expect(schedule).toHaveCount(1);
   await expect(schedule).toHaveAttribute('target', '_blank');
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('load');
+  await schedule.scrollIntoViewIfNeeded();
+  await expect(page.locator('#contact .bento-card').first()).not.toHaveAttribute('data-reveal', 'pending');
+  await schedule.evaluate(async (element) => {
+    const card = element.closest('.bento-card');
+    if (card) await Promise.all(card.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+  });
   const popupPromise = page.waitForEvent('popup');
   await schedule.click();
   const popup = await popupPromise;

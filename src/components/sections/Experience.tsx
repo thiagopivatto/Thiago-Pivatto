@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/profile';
 import { getOrg, t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { formatDateRange } from '@/lib/dates';
+import { translateLabel } from '@/lib/content-translations';
 import { OrgLogo } from '@/components/ui/OrgLogo';
 import { ExperienceList } from '@/components/sections/ExperienceList';
 
@@ -22,7 +23,11 @@ export async function Experience({ locale, profile }: { locale: Locale; profile:
     const employer = getOrg(profile, position.employerId)!;
     const client = position.clientId ? getOrg(profile, position.clientId) : undefined;
     return {
-      position,
+      position: {
+        ...position,
+        domains: position.domains.map((domain) => translateLabel(domain, locale)),
+        location: translateLabel(position.location, locale),
+      },
       employer,
       client,
       dateRange: formatDateRange(position.start, position.end, locale, t('present')),

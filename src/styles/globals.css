@@ -14,6 +14,8 @@
   --color-faint: var(--text-tertiary);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
   --color-on-accent: var(--text-on-accent);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -136,6 +138,19 @@
       padding: 14px;
     }
   }
+}
+
+.testimonial-less,
+.testimonial-details[open] .testimonial-more {
+  display: none;
+}
+
+.testimonial-details[open] .testimonial-less {
+  display: inline;
+}
+
+.testimonial-details[open] .testimonial-chevron {
+  transform: rotate(180deg);
 }
 
 @media print {

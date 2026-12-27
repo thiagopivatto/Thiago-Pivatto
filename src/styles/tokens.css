@@ -1,7 +1,6 @@
 :root {
   color-scheme: light dark;
-
-  /* Design 2 — dark bento with violet accent */
+  /* colors:dark:start */
   --background: #07070b;
   --surface: #121218;
   --surface-elevated: #1a1a24;
@@ -10,14 +9,19 @@
   --border-strong: #3d3d52;
   --text: #f4f2ff;
   --text-secondary: #b7b3c9;
-  --text-tertiary: #8b87a0;
-  --accent: #8b5cf6;
-  --accent-hover: #a78bfa;
+  --text-tertiary: #a29db8;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
   --text-on-accent: #ffffff;
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #f87171;
   --focus: #a78bfa;
+  --accent-solid: #7c3aed;
+  --accent-solid-hover: #6d28d9;
+  /* colors:dark:end */
+
+  /* Design 2 — dark bento with violet accent */
   --glow: color-mix(in srgb, var(--accent) 28%, transparent);
 
   --space-1: 4px;
@@ -61,6 +65,7 @@
 
 html.light {
   color-scheme: light;
+  /* colors:light:start */
   --background: #f6f4fb;
   --surface: #ffffff;
   --surface-elevated: #f3f0fa;
@@ -69,14 +74,17 @@ html.light {
   --border-strong: #c4b8e4;
   --text: #14121c;
   --text-secondary: #4a455c;
-  --text-tertiary: #6d6780;
+  --text-tertiary: #625c75;
   --accent: #6d28d9;
   --accent-hover: #5b21b6;
   --text-on-accent: #ffffff;
-  --success: #059669;
-  --warning: #b45309;
-  --danger: #dc2626;
+  --success: #047857;
+  --warning: #92400e;
+  --danger: #b91c1c;
   --focus: #6d28d9;
+  --accent-solid: #6d28d9;
+  --accent-solid-hover: #5b21b6;
+  /* colors:light:end */
   --glow: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 

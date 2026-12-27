@@ -1,7 +1,8 @@
 import type { Locale } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
+import { localizedUrl, serializeJsonLd } from '@/lib/seo';
 
-export function JsonLd({ profile }: { locale: Locale; profile: Profile }) {
+export function JsonLd({ locale, profile }: { locale: Locale; profile: Profile }) {
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -29,14 +30,16 @@ export function JsonLd({ profile }: { locale: Locale; profile: Profile }) {
   const page = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
+    url: localizedUrl(locale),
+    inLanguage: locale === 'pt-br' ? 'pt-BR' : locale,
     dateModified: profile.meta.syncedAt,
     mainEntity: person,
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(person) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(page) }} />
     </>
   );
 }

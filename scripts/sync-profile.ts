@@ -1,42 +1,25 @@
 #!/usr/bin/env tsx
 /**
- * Synchronize public LinkedIn and GitHub data.
+ * Synchronize LinkedIn exports, public LinkedIn data, and GitHub data.
  * Dry run by default. Pass --write to save validated changes.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { ProfileSchema, type Profile } from '../src/lib/profile.schema';
-import { runProfileGuards } from '../src/lib/guard';
 import { prepareLogos } from './fetch-logos';
-import { emptyState, errorMessage, same, type SyncState } from './sync/common';
-import { fetchGitHubSnapshot, mergeGitHub, type GitHubData, type GitHubSnapshot } from './sync/github';
-import { fetchLinkedIn, type LinkedInData } from './sync/linkedin';
-import { mergeLinkedIn } from './sync/merge-linkedin';
-import { translateChanges } from './sync/translate';
+import { clone, emptyState, errorMessage, same, type SyncState } from './sync/common';
+import { fetchGitHubSnapshot, type GitHubData, type GitHubSnapshot } from './sync/github';
+import { alertThreshold, failingSources, updateHealth } from './sync/health';
+import { syncGitHubIsolated, syncLinkedInIsolated } from './sync/isolate';
+import type { LinkedInData } from './sync/linkedin';
+import { emptyLinkedIn } from './sync/linkedin-export';
+import { loadLinkedInSources, type LinkedInSourceResult } from './sync/linkedin-source';
+import { markMissingLinkedIn } from './sync/missing';
+import { classifyPublication } from './sync/publication';
+import { translateChanges, translationConfigFromEnv, type TranslationConfig } from './sync/translate';
+import { validateProfile } from './sync/validate';
 
-const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
-
-export function validateProfile(profile: Profile, translations: Record<string, unknown> = {}): Profile {
-  const parsed = ProfileSchema.parse(profile);
-  const errors = runProfileGuards(parsed, translations);
-  const orgs = new Set(parsed.orgs.map((o) => o.id));
-  for (const p of parsed.positions) {
-    if (!orgs.has(p.employerId)) errors.push(`position ${p.id}: unknown employer ${p.employerId}`);
-    if (p.clientId && !orgs.has(p.clientId)) errors.push(`position ${p.id}: unknown client ${p.clientId}`);
-  }
-  for (const [name, items] of [
-    ['positions', parsed.positions],
-    ['projects', parsed.projects],
-  ] as const) {
-    const ids = new Set<string>();
-    for (const item of items) {
-      if (ids.has(item.id)) errors.push(`${name}: duplicate id ${item.id}`);
-      ids.add(item.id);
-    }
-  }
-  if (errors.length) throw new Error(errors.join('\n'));
-  return parsed;
-}
+export { validateProfile } from './sync/validate';
 
 export type SyncInput = {
   profile: Profile;
@@ -45,6 +28,7 @@ export type SyncInput = {
   translations?: Record<string, unknown>;
   overwriteExisting?: boolean;
   translationKey?: string;
+  translationConfig?: TranslationConfig;
   now?: Date;
 };
 
@@ -61,6 +45,7 @@ export async function runSync(input: SyncInput, sources: SyncSources) {
   let successes = 0;
   let experiencesVisible = false;
   const now = input.now ?? new Date();
+  const health: Record<string, string | null> = {};
 
   const check = (candidate: Profile) => {
     const copy = clone(candidate);
@@ -71,53 +56,91 @@ export async function runSync(input: SyncInput, sources: SyncSources) {
   const [linkedinResult, githubResult] = await Promise.allSettled([sources.linkedin(), sources.github()]);
 
   if (linkedinResult.status === 'fulfilled') {
+    const data = linkedinResult.value as LinkedInSourceResult;
     try {
-      const data = linkedinResult.value;
       report.push(...data.warnings.map((w) => `! ${w}`));
-      const nextProfile = clone(profile);
-      const nextState = clone(state);
       const localReport: string[] = [];
-      mergeLinkedIn(nextProfile, data, nextState, localReport, input.overwriteExisting);
-      check(nextProfile);
-      profile = nextProfile;
-      state = nextState;
-      report.push(...localReport);
+      const next = syncLinkedInIsolated(profile, state, data, localReport, check, input.overwriteExisting);
+      const missingReport: string[] = [];
+      markMissingLinkedIn(next.profile, next.state, data, missingReport);
+      check(next.profile);
+      profile = next.profile;
+      state = next.state;
+      report.push(...localReport, ...missingReport);
       experiencesVisible = data.experiences.length > 0;
       successes++;
+      Object.assign(health, data.sourceHealth || {
+        linkedin: data.experiences.length || !data.hiddenExperiences
+          ? null
+          : 'LinkedIn experiences are hidden on the public profile.',
+      });
     } catch (error) {
-      report.push(`! LinkedIn data rejected; previous LinkedIn content preserved: ${errorMessage(error)}`);
+      const message = errorMessage(error);
+      report.push(`! LinkedIn data rejected; previous LinkedIn content preserved: ${message}`);
+      health.linkedin = message;
     }
   } else {
-    report.push(`! LinkedIn unavailable; previous LinkedIn content preserved: ${errorMessage(linkedinResult.reason)}`);
+    const message = errorMessage(linkedinResult.reason);
+    report.push(`! LinkedIn unavailable; previous LinkedIn content preserved: ${message}`);
+    const details = (linkedinResult.reason as { sourceHealth?: Record<string, string | null> } | null)?.sourceHealth;
+    Object.assign(health, details || { linkedin: message });
+    retryLinkedInQuarantine();
+  }
+
+  function retryLinkedInQuarantine() {
+    if (!state.quarantine?.some((q) => q.source === 'linkedin')) return;
+    try {
+      const local: string[] = [];
+      const next = syncLinkedInIsolated(profile, state, emptyLinkedIn(), local, check, input.overwriteExisting);
+      profile = next.profile;
+      state = next.state;
+      report.push(...local);
+    } catch (error) {
+      report.push(`! Could not retry quarantined LinkedIn items: ${errorMessage(error)}`);
+    }
   }
 
   if (githubResult.status === 'fulfilled') {
     try {
-      const nextProfile = clone(profile);
-      const nextState = clone(state);
       const localReport = [...githubResult.value.warnings.map((w) => `! ${w}`)];
-      const nextGithub = mergeGitHub(nextProfile, githubResult.value, nextState, github, localReport);
-      check(nextProfile);
-      profile = nextProfile;
-      state = nextState;
-      github = nextGithub;
+      const next = syncGitHubIsolated(profile, state, githubResult.value, github, localReport, check);
+      profile = next.profile;
+      state = next.state;
+      github = next.github;
       report.push(...localReport);
       successes++;
+      health.github = null;
     } catch (error) {
-      report.push(`! GitHub data rejected; previous GitHub content preserved: ${errorMessage(error)}`);
+      const message = errorMessage(error);
+      report.push(`! GitHub data rejected; previous GitHub content preserved: ${message}`);
+      health.github = message;
     }
   } else {
-    report.push(`! GitHub unavailable; previous GitHub content preserved: ${errorMessage(githubResult.reason)}`);
+    const message = errorMessage(githubResult.reason);
+    report.push(`! GitHub unavailable; previous GitHub content preserved: ${message}`);
+    health.github = message;
   }
 
   const untranslated = { profile: clone(profile), state: clone(state) };
   try {
-    await translateChanges(profile, input.profile, state, report, { apiKey: input.translationKey });
+    const translation = await translateChanges(profile, input.profile, state, report, {
+      apiKey: input.translationKey,
+      config: input.translationConfig,
+    });
     check(profile);
+    if (translation.configured || state.health?.translation) {
+      health.translation = translation.failed ? 'Automatic translation failed.' : null;
+    }
   } catch (error) {
     profile = untranslated.profile;
     state = untranslated.state;
-    report.push(`! Translated content rejected; original text retained: ${errorMessage(error)}`);
+    const message = errorMessage(error);
+    report.push(`! Translated content rejected; original text retained: ${message}`);
+    health.translation = message;
+  }
+
+  for (const [source, failure] of Object.entries(health)) {
+    updateHealth(state, source, failure || undefined, now);
   }
 
   if (!same(profile, input.profile)) {
@@ -180,9 +203,10 @@ async function main() {
       translations,
       overwriteExisting: args.includes('--overwrite-existing'),
       translationKey: process.env.DEEPL_API_KEY || undefined,
+      translationConfig: translationConfigFromEnv(),
     },
     {
-      linkedin: () => fetchLinkedIn(profile.contact.linkedin, profile.basics.name),
+      linkedin: () => loadLinkedInSources(profile.contact.linkedin, profile.basics.name, { root }),
       github: () =>
         fetchGitHubSnapshot(profile, {
           token: process.env.GITHUB_SYNC_TOKEN || process.env.GITHUB_TOKEN || undefined,
@@ -218,6 +242,20 @@ async function main() {
     }
   }
 
+  const alerts = failingSources(result.state, alertThreshold(process.env.PROFILE_SYNC_ALERT_DAYS));
+  for (const alert of alerts) {
+    result.report.push(`! ${alert.source} has failed on ${alert.failedDays.length} days since ${alert.firstFailure}.`);
+  }
+  const publication = classifyPublication(
+    { profile, github, state: existsSync(paths.state) || !same(state, emptyState()) ? state : null },
+    {
+      profile: result.profile,
+      github: result.github,
+      state: filesChanged.includes('content/generated/profile-sync.json') || existsSync(paths.state) ? result.state : null,
+    },
+    logos.created.length > 0,
+  );
+
   const body = [
     `## Profile synchronization (${write ? 'write' : 'dry run'})`,
     '',
@@ -225,6 +263,7 @@ async function main() {
     '',
     `LinkedIn experiences visible: ${result.experiencesVisible ? 'yes' : 'no'}`,
     `Files ${write ? 'updated' : 'that would change'}: ${filesChanged.length ? filesChanged.join(', ') : 'none'}`,
+    `Publication: ${publication}`,
     '',
   ].join('\n');
   console.log(body);
@@ -233,9 +272,10 @@ async function main() {
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `experiences_visible=${result.experiencesVisible}\nchanged=${filesChanged.length > 0}\n`,
+      `experiences_visible=${result.experiencesVisible}\nchanged=${filesChanged.length > 0}\npublication=${publication}\n`,
     );
   }
+  if (process.env.PROFILE_SYNC_REPORT) writeAtomic(process.env.PROFILE_SYNC_REPORT, body);
   if (!result.successes) process.exitCode = 1;
 }
 

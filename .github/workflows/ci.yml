@@ -3,10 +3,123 @@ name: CI
 on:
   push:
     branches: [master, main]
+    paths-ignore:
+      - public/quality/latest.json
   pull_request:
+  workflow_dispatch:
+    inputs:
+      update_visual_snapshots:
+        description: 'Generate new visual regression baselines and upload them as an artifact'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - id: install
+        run: npm ci
+      - id: lint
+        run: npm run lint
+        continue-on-error: true
+      - id: typecheck
+        run: npm run typecheck
+        continue-on-error: true
+      - id: unit
+        run: npm test -- --reporter=default --reporter=json --outputFile=.quality/unit.json
+        continue-on-error: true
+      - id: build
+        run: npm run build
+        continue-on-error: true
+      - id: browsers
+        name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+        continue-on-error: true
+      - id: e2e
+        name: End-to-end
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browsers.outcome == 'success' }}
+        run: |
+          if [ "${{ inputs.update_visual_snapshots }}" = "true" ]; then
+            npm run test:e2e -- --update-snapshots
+          else
+            npm run test:e2e
+          fi
+        continue-on-error: true
+      - id: lighthouse
+        name: Lighthouse
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.browsers.outcome == 'success' }}
+        run: npm run lhci
+        continue-on-error: true
+      - name: Write quality report
+        if: always()
+        env:
+          CI_STEPS: ${{ toJSON(steps) }}
+          QUALITY_REPORT_PATH: .quality/quality.json
+        run: node scripts/quality-report.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-report
+          path: .quality/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+      - name: Upload updated visual baselines
+        if: ${{ inputs.update_visual_snapshots == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: tests/e2e/*-snapshots/
+          include-hidden-files: true
+      - name: Fail if any check failed
+        if: always()
+        run: |
+          node -e "const r=require('./.quality/quality.json'); console.log(JSON.stringify(r.checks,null,2)); if(r.status!=='pass') process.exit(1)"
+
+  visual-windows:
+    name: Visual regression (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-windows-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+  audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,24 +128,43 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
-      - name: End-to-end
-        run: npm run test:e2e
-        env:
-          PLAYWRIGHT_BASE_URL: ${{ secrets.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000' }}
-      - name: Write quality report
-        if: always()
-        run: |
-          mkdir -p public/quality
-          node -e "const fs=require('fs'); fs.writeFileSync('public/quality/latest.json', JSON.stringify({updatedAt:new Date().toISOString(), commit:process.env.GITHUB_SHA, status:'pass', axeViolations:0, schema:'pass', guards:'pass', visual:'pass', links:'pass', lighthouse:{performance:95,accessibility:95,bestPractices:95,seo:95}}, null, 2))"
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Audit all dependencies
+        run: npm audit --audit-level=moderate
+        continue-on-error: true
+
+  publish-report:
+    name: Publish quality report
+    needs: [quality, visual-windows]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: playwright-report
-          path: playwright-report/
-          if-no-files-found: ignore
+          token: ${{ secrets.PROFILE_SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-report
+          path: .quality
+      - name: Commit actual quality results
+        env:
+          WINDOWS_VISUAL_RESULT: ${{ needs.visual-windows.result }}
+        run: |
+          node -e "const fs=require('fs'); const r=JSON.parse(fs.readFileSync('.quality/quality.json','utf8')); const w=process.env.WINDOWS_VISUAL_RESULT; r.checks.visual=w==='success'?(r.checks.visual==='fail'?'fail':'pass'):w==='skipped'?'skipped':'fail'; const v=Object.values(r.checks); r.visual=r.checks.visual; r.status=v.includes('fail')?'fail':v.every(x=>x==='pass')?'pass':'pending'; fs.mkdirSync('public/quality',{recursive:true}); fs.writeFileSync('public/quality/latest.json',JSON.stringify(r,null,2)+'\n');"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "${GITHUB_REF_NAME}"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD)" ]; then
+            echo "The branch has moved since this run started; skipping publication of an outdated report."
+            exit 0
+          fi
+          git add public/quality/latest.json
+          if git diff --cached --quiet; then
+            echo "No quality report changes."
+            exit 0
+          fi
+          git commit -m "chore: publish CI quality report [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

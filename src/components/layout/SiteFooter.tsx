@@ -26,8 +26,11 @@ export async function SiteFooter({ locale, profile }: Props) {
           <a href={`${home}#contact`} className="inline-flex min-h-10 items-center transition-colors hover:text-accent">
             {nav('contact')}
           </a>
-          <Link href="/quality" className="hover:text-foreground">
+          <Link href="/quality" className="inline-flex min-h-10 items-center hover:text-foreground">
             {t('quality')}
+          </Link>
+          <Link href="/privacy" className="inline-flex min-h-10 items-center hover:text-foreground">
+            {t('privacy')}
           </Link>
         </div>
 

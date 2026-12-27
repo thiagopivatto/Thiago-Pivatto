@@ -1,5 +1,5 @@
 import { parseDocument } from 'htmlparser2';
-import { normalize } from './common';
+import { httpUrl, normalize, type LinkedInSection } from './common';
 
 type Node = {
   type: string;
@@ -29,14 +29,27 @@ export type LinkedInExperience = {
   description?: string;
 };
 
+export type LinkedInTestimonial = {
+  author: string;
+  text: string;
+  role?: string;
+  url?: string;
+};
+
 export type LinkedInData = {
   experiences: LinkedInExperience[];
   education: { school: string; degree?: string; start?: string; end?: string }[];
-  certifications: { name: string; issuer: string; year?: number }[];
+  certifications: { name: string; issuer: string; year?: number; category?: 'language' | 'course' | 'other' }[];
   languages: { name: string; level?: string }[];
   skills: string[];
+  testimonials?: LinkedInTestimonial[];
   hiddenExperiences: number;
   warnings: string[];
+  source?: 'linkedin-export' | 'linkedin-public';
+  completeSections?: LinkedInSection[];
+  includesCourses?: boolean;
+  bestEffort?: boolean;
+  sectionSources?: Partial<Record<LinkedInSection, 'linkedin-export' | 'linkedin-public'>>;
 };
 
 const PRESENT = /^(present|current|now|atual|presente|o momento|actualidad|actualmente|hoje)$/i;
@@ -549,6 +562,59 @@ export function extractLinkedIn(html: string, expectedName = 'Thiago Pivatto'): 
       data.skills.push(name);
     }
   }
+
+  const testimonials: LinkedInTestimonial[] = [];
+  for (const section of select(
+    ['recommendations'],
+    /^(recommendations|recommendations received|recomendacoes|recomendacoes recebidas|recomendaciones|recomendaciones recibidas)$/,
+  )) {
+    for (const card of findAll(section, (n) => classes(n).includes('endorsement-card'))) {
+      const author = visible(
+        inline(
+          findAll(card, (n) => classes(n).includes('base-main-card__title'))[0] ||
+            findAll(card, (n) => /^h[34]$/.test(n.name || ''))[0],
+        ),
+      );
+      const content = findAll(card, (n) => classes(n).includes('endorsement-card__content'));
+      const full = content
+        .map((n) => text(n))
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length)[0];
+      const quote = visible(full?.replace(/^[“"]\s*|\s*[”"]$/g, '').trim());
+      if (!author || !quote) {
+        data.warnings.push('LinkedIn recommendation skipped because its author or text is unavailable.');
+        continue;
+      }
+      const link =
+        card.name === 'a'
+          ? card
+          : findAll(card, (n) => n.name === 'a' && Boolean(n.attribs?.href))[0];
+      let url: string | undefined;
+      const href = link?.attribs?.href;
+      if (href) {
+        try {
+          const parsed = new URL(href, 'https://www.linkedin.com');
+          if (
+            /(^|\.)linkedin\.com$/i.test(parsed.hostname) &&
+            /^\/in\/[^/]+\/?$/.test(parsed.pathname)
+          ) {
+            parsed.search = '';
+            parsed.hash = '';
+            url = httpUrl(parsed.toString());
+          }
+        } catch {
+          // A recommendation remains usable without an author link.
+        }
+      }
+      const role = visible(
+        inline(findAll(card, (n) => classes(n).includes('endorsement-card__subtitle') || classes(n).includes('base-main-card__subtitle'))[0]),
+      );
+      if (!testimonials.some((t) => normalize(t.author) === normalize(author) && t.text === quote)) {
+        testimonials.push({ author, text: quote, ...(role ? { role } : {}), ...(url ? { url } : {}) });
+      }
+    }
+  }
+  if (testimonials.length) data.testimonials = testimonials;
 
   return data;
 }

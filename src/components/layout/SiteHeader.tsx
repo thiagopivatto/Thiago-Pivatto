@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/lib/profile';
-import type { Profile } from '@/lib/profile.schema';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
 import clsx from 'clsx';
@@ -18,10 +17,11 @@ const SECTIONS = [
   { id: 'contact', key: 'contact' as const },
 ];
 
-type Props = { locale: Locale; profile: Profile };
+type Props = { locale: Locale };
 
-export function SiteHeader({ locale, profile: _profile }: Props) {
+export function SiteHeader({ locale }: Props) {
   const t = useTranslations('nav');
+  const common = useTranslations('common');
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
@@ -36,9 +36,20 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
       const max = doc.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
     };
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        onScroll();
+      });
+    };
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('scroll', schedule, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -102,7 +113,7 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
           TP
         </Link>
 
-        <nav className="relative hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="relative hidden items-center gap-6 lg:flex" aria-label={common('primaryNav')}>
           {SECTIONS.map((item) => (
             <a
               key={item.id}
@@ -146,7 +157,7 @@ export function SiteHeader({ locale, profile: _profile }: Props) {
 
       {open ? (
         <div id="mobile-menu" className="mobile-menu absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-background lg:hidden" role="dialog" aria-modal="true" aria-label={t('menu')}>
-          <nav className="container-page flex flex-col gap-2 py-4 sm:py-8 [@media(max-height:500px)_and_(orientation:landscape)]:grid [@media(max-height:500px)_and_(orientation:landscape)]:grid-cols-2 [@media(max-height:500px)_and_(orientation:landscape)]:py-3" aria-label="Mobile">
+          <nav className="container-page flex flex-col gap-2 py-4 sm:py-8 [@media(max-height:500px)_and_(orientation:landscape)]:grid [@media(max-height:500px)_and_(orientation:landscape)]:grid-cols-2 [@media(max-height:500px)_and_(orientation:landscape)]:py-3" aria-label={common('mobileNav')}>
             {SECTIONS.map((item) => (
               <a
                 key={item.id}

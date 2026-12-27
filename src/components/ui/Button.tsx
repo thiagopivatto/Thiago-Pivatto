@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useLocale } from 'next-intl';
 import clsx from 'clsx';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
@@ -14,11 +15,22 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const styles: Record<Variant, string> = {
   primary:
-    'bg-accent text-on-accent hover:bg-accent-hover border border-transparent',
+    'bg-accent-solid text-on-accent hover:bg-accent-solid-hover border border-transparent',
   secondary:
     'bg-transparent text-foreground border border-border-strong hover:border-accent hover:text-accent',
   ghost: 'bg-transparent text-muted hover:text-foreground border border-transparent',
 };
+
+function NewTabLabel() {
+  const locale = useLocale();
+  const label =
+    locale === 'pt-br'
+      ? '(abre em uma nova aba)'
+      : locale === 'es'
+        ? '(se abre en una nueva pestaña)'
+        : '(opens in a new tab)';
+  return <span className="sr-only"> {label}</span>;
+}
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
   { variant = 'primary', className, href, download, external, target, children, ...props },
@@ -41,7 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
           : {})}
       >
         {children}
-        {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+        {external ? <NewTabLabel /> : null}
       </a>
     );
   }

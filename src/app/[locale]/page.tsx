@@ -11,6 +11,7 @@ import { Projects } from '@/components/sections/Projects';
 import { Skills } from '@/components/sections/Skills';
 import { AiAssisted } from '@/components/sections/AiAssisted';
 import { Education } from '@/components/sections/Education';
+import { Testimonials } from '@/components/sections/Testimonials';
 import { Contact } from '@/components/sections/Contact';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -46,6 +47,7 @@ export default async function HomePage({
       <Projects locale={locale} profile={profile} />
       <Skills locale={locale} profile={profile} />
       <AiAssisted locale={locale} profile={profile} />
+      <Testimonials locale={locale} profile={profile} />
       <Education locale={locale} profile={profile} />
       <Contact locale={locale} profile={profile} />
     </>

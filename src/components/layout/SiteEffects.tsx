@@ -18,6 +18,32 @@ export function SiteEffects({ backToTop }: { backToTop: string }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const limited =
+      Boolean(nav.connection?.saveData) ||
+      (typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4) ||
+      (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4) ||
+      window.matchMedia('(max-width: 767px)').matches;
+    const root = document.documentElement;
+    if (limited) root.dataset.effects = 'reduced';
+
+    const onVisibility = () => {
+      if (document.hidden) root.dataset.pageHidden = 'true';
+      else delete root.dataset.pageHidden;
+    };
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      delete root.dataset.effects;
+      delete root.dataset.pageHidden;
+    };
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -84,7 +110,12 @@ export function SiteEffects({ backToTop }: { backToTop: string }) {
     };
 
     const onMove = (event: PointerEvent) => {
-      if (reduced.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+      if (
+        reduced.matches ||
+        !finePointer.matches ||
+        event.pointerType !== 'mouse' ||
+        document.documentElement.dataset.effects === 'reduced'
+      ) return;
       const target = event.target instanceof Element ? event.target : null;
       const card = target?.closest<HTMLElement>('.bento-card, .effect-card') ?? null;
       cancelAnimationFrame(frame);
@@ -122,7 +153,7 @@ export function SiteEffects({ backToTop }: { backToTop: string }) {
         scheduling.href = url.toString();
       }
 
-      if (reduced.matches) return;
+      if (reduced.matches || document.documentElement.dataset.effects === 'reduced') return;
       const button = event.target.closest<HTMLElement>('a.ui-button, button');
       if (!button) return;
       const rect = button.getBoundingClientRect();

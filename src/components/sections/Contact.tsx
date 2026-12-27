@@ -6,6 +6,8 @@ import { ContactForm } from '@/components/sections/ContactForm';
 import { Button } from '@/components/ui/Button';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { BentoCard } from '@/components/ui/BentoCard';
+import { Link } from '@/i18n/navigation';
+import { privacyContent } from '@/lib/privacy';
 
 export async function Contact({ locale, profile }: { locale: Locale; profile: Profile }) {
   const t = await getTranslations({ locale, namespace: 'contact' });
@@ -91,9 +93,30 @@ export async function Contact({ locale, profile }: { locale: Locale; profile: Pr
               error: t('error', { email: profile.contact.email }),
               charCount: t('charCount', { count: '{count}', max: '{max}' }),
               errorsSummary: t('errorsSummary'),
+              validation: {
+                name: t('validation.name'),
+                email: t('validation.email'),
+                company: t('validation.company'),
+                message: t('validation.message'),
+                form: t('validation.form'),
+              },
+              submissionErrors: {
+                too_fast: t('submissionErrors.too_fast'),
+                rate_limited: t('submissionErrors.rate_limited'),
+                bot_check_failed: t('submissionErrors.bot_check_failed'),
+                payload_too_large: t('submissionErrors.payload_too_large'),
+                validation_error: t('submissionErrors.validation_error'),
+              },
             }}
             turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
           />
+          <p className="px-5 pb-5 text-xs leading-relaxed text-muted sm:px-6 sm:pb-6">
+            {privacyContent[locale].notice}{' '}
+            <Link href="/privacy" className="text-accent underline underline-offset-2">
+              {privacyContent[locale].title.toLowerCase()}
+            </Link>
+            .
+          </p>
         </BentoCard>
       </div>
     </section>

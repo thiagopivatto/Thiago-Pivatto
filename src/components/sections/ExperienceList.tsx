@@ -36,10 +36,32 @@ export function ExperienceList({
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [toast, setToast] = useState<string | null>(null);
 
-  const sopraGroup = useMemo(
-    () => entries.filter((e) => e.employer.id === 'sopra'),
-    [entries],
-  );
+  // Nest an internship under the earliest later role at the same employer.
+  const nestedRoles = useMemo(() => {
+    const groups = new Map<string, Entry[]>();
+    const nestedIds = new Set<string>();
+
+    for (const entry of entries) {
+      if (entry.position.type !== 'internship') continue;
+      const parent = entries
+        .filter(
+          (candidate) =>
+            candidate.position.id !== entry.position.id &&
+            candidate.employer.id === entry.employer.id &&
+            candidate.position.type !== 'internship' &&
+            candidate.position.start >= entry.position.start,
+        )
+        .sort((a, b) => a.position.start.localeCompare(b.position.start))[0];
+      if (!parent) continue;
+      const children = groups.get(parent.position.id) ?? [];
+      children.push(entry);
+      groups.set(parent.position.id, children);
+      nestedIds.add(entry.position.id);
+    }
+    return { groups, nestedIds };
+  }, [entries]);
+
+  const currentMonth = new Date().toISOString().slice(0, 7);
 
   const renderCard = (entry: Entry, nested = false) => {
     const { position, employer, client } = entry;
@@ -159,11 +181,10 @@ export function ExperienceList({
     <div className="relative mt-10 sm:mt-12">
       <ol className="space-y-3 sm:space-y-4">
         {entries.map((entry) => {
-          const isCurrent = entry.position.end === null || entry.position.id === 'ascensus-2025';
-          const isSopraLead = entry.position.id === 'sopra-lead-2018';
-          const isSopraIntern = entry.position.id === 'sopra-intern-2017';
+          const isCurrent =
+            entry.position.end === null || entry.position.end >= currentMonth;
 
-          if (isSopraIntern) return null;
+          if (nestedRoles.nestedIds.has(entry.position.id)) return null;
 
           return (
             <li key={entry.position.id} className="relative">
@@ -175,15 +196,11 @@ export function ExperienceList({
                 aria-hidden
               />
               {renderCard(entry)}
-              {isSopraLead
-                ? sopraGroup
-                    .filter((e) => e.position.id === 'sopra-intern-2017')
-                    .map((nested) => (
-                      <div key={nested.position.id} className="mt-3">
-                        {renderCard(nested, true)}
-                      </div>
-                    ))
-                : null}
+              {(nestedRoles.groups.get(entry.position.id) ?? []).map((nested) => (
+                <div key={nested.position.id} className="mt-3">
+                  {renderCard(nested, true)}
+                </div>
+              ))}
             </li>
           );
         })}

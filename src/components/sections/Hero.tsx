@@ -5,6 +5,7 @@ import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { Button } from '@/components/ui/Button';
+import { translateLabel } from '@/lib/content-translations';
 import { PhotoTilt } from '@/components/ui/PhotoTilt';
 import { BentoCard } from '@/components/ui/BentoCard';
 
@@ -13,6 +14,7 @@ type Props = { locale: Locale; profile: Profile; cvSizeLabel: string };
 export async function Hero({ locale, profile, cvSizeLabel }: Props) {
   const t = await getTranslations({ locale, namespace: 'hero' });
   const nav = await getTranslations({ locale, namespace: 'nav' });
+  const common = await getTranslations({ locale, namespace: 'common' });
   const { basics, contact } = profile;
 
   return (
@@ -67,7 +69,7 @@ export async function Hero({ locale, profile, cvSizeLabel }: Props) {
                 <Button href={basics.cvPdf} download="Thiago_Pivatto_Senior_QA_Engineer.pdf" variant="primary">
                   <Download className="h-4 w-4 shrink-0" aria-hidden />
                   {nav('downloadCv')}
-                  <span className="font-mono text-xs opacity-80">
+                  <span className="font-mono text-xs">
                     {cvSizeLabel} · {t('pdf')}
                   </span>
                 </Button>
@@ -80,31 +82,31 @@ export async function Hero({ locale, profile, cvSizeLabel }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ui-button inline-flex h-11 min-w-11 flex-1 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm text-muted no-underline transition hover:border-accent hover:text-foreground"
-                    aria-label="LinkedIn"
+                    aria-label={`LinkedIn ${common('opensNew')}`}
                     title="LinkedIn"
                   >
                     <Linkedin className="h-4 w-4" />
                     <span className="lg:inline" aria-hidden>LinkedIn</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> {common('opensNew')}</span>
                   </a>
                   <a
                     href={contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ui-button inline-flex h-11 min-w-11 flex-1 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm text-muted no-underline transition hover:border-accent hover:text-foreground"
-                    aria-label="GitHub"
+                    aria-label={`GitHub ${common('opensNew')}`}
                     title="GitHub"
                   >
                     <Github className="h-4 w-4" />
                     <span aria-hidden>GitHub</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> {common('opensNew')}</span>
                   </a>
                 </div>
               </div>
 
               <p className="mt-5 flex flex-wrap items-center gap-2 text-sm text-muted">
                 <MapPin className="h-4 w-4 shrink-0 text-faint" aria-hidden />
-                <span>{basics.location}</span>
+                <span>{translateLabel(basics.location, locale)}</span>
                 <span aria-hidden>·</span>
                 <span>{localize(basics.contractModel, locale)}</span>
               </p>

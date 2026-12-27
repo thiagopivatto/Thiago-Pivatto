@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import type { Locale } from '@/lib/profile';
 import { LanguageFlag } from '@/components/ui/LanguageFlag';
@@ -11,11 +11,12 @@ const LABELS: Record<Locale, string> = { en: 'EN', 'pt-br': 'PT', es: 'ES' };
 
 export function LocaleSwitcher({ locale }: { locale: Locale }) {
   const router = useRouter();
+  const common = useTranslations('common');
   const pathname = usePathname();
   const active = (useLocale() as Locale) || locale;
 
   return (
-    <div className="flex items-center gap-0.5 sm:gap-1" role="group" aria-label="Language">
+    <div className="flex items-center gap-0.5 sm:gap-1" role="group" aria-label={common('language')}>
       {LOCALES.map((item) => (
         <button
           key={item}

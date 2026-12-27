@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/profile';
 import { t as localize } from '@/lib/profile';
 import type { Profile } from '@/lib/profile.schema';
 import { formatYearMonth } from '@/lib/dates';
+import { translateLabel } from '@/lib/content-translations';
 import { LanguageFlag } from '@/components/ui/LanguageFlag';
 
 export async function Education({ locale, profile }: { locale: Locale; profile: Profile }) {
@@ -28,7 +29,7 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
                   <p className="text-sm text-muted">{item.school}</p>
                   <p className="mt-1 font-mono text-xs text-faint">
                     {formatYearMonth(item.start, locale)} – {formatYearMonth(item.end, locale)} ·{' '}
-                    {item.location}
+                    {translateLabel(item.location, locale)}
                   </p>
                 </li>
               ))}
@@ -47,7 +48,7 @@ export async function Education({ locale, profile }: { locale: Locale; profile: 
                     <LanguageFlag languageEn={lang.name.en} />
                     <span>{localize(lang.name, locale)}</span>
                   </span>
-                  <span className="text-sm text-muted">{lang.level}</span>
+                  <span className="text-sm text-muted">{translateLabel(lang.level, locale)}</span>
                 </li>
               ))}
             </ul>

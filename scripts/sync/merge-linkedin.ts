@@ -6,6 +6,7 @@ import {
 } from '../../src/lib/profile.schema';
 import { kebab, normalize, same, uniqueId, type SyncState } from './common';
 import type { LinkedInData, LinkedInExperience } from './linkedin';
+import { classifySkill } from './skills';
 
 type RecordData = Record<string, unknown>;
 
@@ -68,7 +69,9 @@ export function mergeLinkedIn(
   state: SyncState,
   report: string[],
   overwriteExisting = false,
+  retryPendingSkills = true,
 ): void {
+  const experienceSource = data.sectionSources?.experiences || data.source || 'linkedin-public';
   const ensureOrg = (name: string): string => {
     const existing = profile.orgs.find(
       (o) => normalize(o.name) === normalize(name) || o.id === kebab(name),
@@ -139,7 +142,7 @@ export function mergeLinkedIn(
         stack: parsed?.stack || [],
         concurrent: false,
         metricIds: [],
-        source: 'linkedin-public',
+        source: experienceSource,
       };
       profile.positions.push(created);
       used.add(id);
@@ -202,7 +205,7 @@ export function mergeLinkedIn(
     }
 
     if (before !== JSON.stringify(position)) {
-      position.source = 'linkedin-public';
+      position.source = experienceSource;
       report.push(`~ experience: ${position.title} @ ${incoming.company}`);
     }
     state.linkedin[key] = remember(previous, { ...incoming });
@@ -265,11 +268,11 @@ export function mergeLinkedIn(
       if (before !== JSON.stringify(existing)) report.push(`~ certification: ${existing.name}`);
       state.linkedin[key] = remember(previous, { ...incoming, siteName: existing.name });
     } else {
-      const category = /siele|cambridge|toefl|ielts|dele|language/i.test(incoming.name)
+      const category = incoming.category || (/siele|cambridge|toefl|ielts|dele|language/i.test(incoming.name)
         ? 'language'
         : /course|curso/i.test(incoming.name)
           ? 'course'
-          : 'other';
+          : 'other');
       profile.certifications.push({
         name: incoming.name,
         issuer: incoming.issuer,
@@ -304,16 +307,93 @@ export function mergeLinkedIn(
     state.linkedin[key] = remember(previous, { ...incoming });
   }
 
-  for (const name of data.skills) {
-    if (profile.skills.some((s) => normalize(s.name) === normalize(name))) continue;
+  const pendingSkills = new Set(state.pendingSkills || []);
+  const skills = [...data.skills];
+  for (const pending of retryPendingSkills ? Array.from(pendingSkills) : []) {
+    if (!skills.some((s) => typeof s === 'string' && normalize(s) === normalize(pending))) skills.push(pending);
+  }
+  for (const name of skills) {
+    if (typeof name !== 'string') throw new Error('LinkedIn skill must be a string.');
+    const clearPending = () => {
+      for (const pending of Array.from(pendingSkills)) {
+        if (normalize(pending) === normalize(name)) pendingSkills.delete(pending);
+      }
+    };
+    if (
+      profile.skills.some((s) => {
+        const existing = normalize(s.name);
+        const incoming = normalize(name);
+        return existing === incoming || existing === `${incoming} qa automation`;
+      })
+    ) {
+      clearPending();
+      continue;
+    }
     if ((STUDY_SKILL_NAMES as readonly string[]).some((s) => normalize(s) === normalize(name))) {
+      clearPending();
       report.push(`! skill skipped (study-level): ${name}`);
       continue;
     }
     const personal = (PERSONAL_SKILL_NAMES as readonly string[]).find((s) => normalize(s) === normalize(name));
-    profile.skills.push({ name: personal || name, group: 'practices', level: 'personal' });
+    const group = classifySkill(name, profile);
+    if (!group) {
+      pendingSkills.add(name);
+      report.push(`! skill held for review (unknown category): ${name}`);
+      continue;
+    }
+    clearPending();
+    profile.skills.push({ name: personal || name, group, level: 'personal' });
     state.linkedin[`skill:${kebab(name)}`] = { name };
-    report.push(`+ skill (personal): ${name}`);
+    report.push(`+ skill (${group}, personal): ${name}`);
+  }
+  if (pendingSkills.size) state.pendingSkills = Array.from(pendingSkills);
+  else delete state.pendingSkills;
+
+  for (const incoming of data.testimonials || []) {
+    const author = normalize(incoming.author);
+    const testimonials = profile.testimonials || [];
+    const existing =
+      testimonials.find((t) => normalize(t.author) === author && normalize(t.text.en) === normalize(incoming.text)) ||
+      testimonials.find((t) => normalize(t.author) === author) ||
+      testimonials.find((t) => incoming.url && t.url === incoming.url);
+    const source = data.sectionSources?.testimonials || data.source || 'linkedin-public';
+
+    if (existing) {
+      const key = `testimonial:${existing.id}`;
+      const previous = state.linkedin[key];
+      const before = JSON.stringify(existing);
+      if (existing.source !== 'manual') {
+        if (overwriteExisting || changed(previous, 'text', incoming.text)) {
+          const alreadyStored = Object.values(existing.text).some(
+            (value) => typeof value === 'string' && normalize(value) === normalize(incoming.text),
+          );
+          if (!alreadyStored) existing.text = { en: incoming.text };
+        }
+        if (incoming.role && (overwriteExisting || changed(previous, 'role', incoming.role))) {
+          if (existing.role?.en !== incoming.role) existing.role = { en: incoming.role };
+        }
+        if (incoming.url && (overwriteExisting || changed(previous, 'url', incoming.url))) {
+          existing.url = incoming.url;
+        }
+      }
+      if (before !== JSON.stringify(existing)) report.push(`~ testimonial: ${incoming.author}`);
+      state.linkedin[key] = remember(previous, { ...incoming });
+    } else {
+      const id = uniqueId(`recommendation-${kebab(incoming.author)}`, testimonials.map((t) => t.id));
+      profile.testimonials = [
+        ...testimonials,
+        {
+          id,
+          author: incoming.author,
+          ...(incoming.role ? { role: { en: incoming.role } } : {}),
+          text: { en: incoming.text },
+          ...(incoming.url ? { url: incoming.url } : {}),
+          source,
+        },
+      ];
+      state.linkedin[`testimonial:${id}`] = remember(undefined, { ...incoming });
+      report.push(`+ testimonial: ${incoming.author}`);
+    }
   }
 }
 

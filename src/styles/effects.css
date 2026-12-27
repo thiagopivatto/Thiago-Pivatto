@@ -588,6 +588,39 @@
   }
 }
 
+html[data-effects='reduced'] {
+  .ambient,
+  .hero-aurora,
+  .hero-name,
+  .status-dot::after {
+    animation: none;
+  }
+
+  .ambient-three {
+    display: none;
+  }
+
+  .ui-button:hover::after {
+    transition: none;
+    transform: translateX(-120%);
+  }
+}
+
+html[data-page-hidden='true'] *,
+html[data-page-hidden='true'] *::before,
+html[data-page-hidden='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .ambient,
+  .hero-aurora,
+  .hero-name,
+  .status-dot::after {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;

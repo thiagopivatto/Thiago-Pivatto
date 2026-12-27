@@ -6,6 +6,7 @@
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ProfileSchema, type Profile } from '../src/lib/profile.schema';
+import { darkTokens } from '../src/lib/tokens';
 
 const ROOT = process.cwd();
 const LOGOS = join(ROOT, 'public/logos');
@@ -17,8 +18,8 @@ function monogramSvg(name: string): string {
     .map((w) => w[0]?.toUpperCase() ?? '')
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="24" fill="#1b1413"/>
-  <text x="64" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="700" fill="#e0a37a">${initials}</text>
+  <rect width="128" height="128" rx="24" fill="${darkTokens.surface}"/>
+  <text x="64" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="700" fill="${darkTokens.accent}">${initials.replace(/[&<>"']/g, "")}</text>
 </svg>`;
 }
 

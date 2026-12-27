@@ -1,7 +1,30 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { getCaseStudyBySlug, getProfile, t as localize, type Locale } from '@/lib/profile';
+import type { Metadata } from 'next';
+import { getCaseStudyBySlug, getProfile, isLocale, t as localize, type Locale } from '@/lib/profile';
+import { localizedPath, localizedUrl, pageMetadata, serializeJsonLd } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale: raw, slug } = await params;
+  if (!isLocale(raw)) return {};
+  const profile = await getProfile(raw);
+  const study = getCaseStudyBySlug(profile, slug);
+  if (!study) return {};
+
+  return pageMetadata({
+    locale: raw,
+    path: `/case-studies/${study.slug}`,
+    title: `${localize(study.title, raw)} — ${profile.basics.name}`,
+    description: localize(study.summary, raw),
+    image: `${localizedPath(raw, `/case-studies/${study.slug}`)}/opengraph-image`,
+    type: 'article',
+  });
+}
 
 export async function generateStaticParams() {
   const profile = await getProfile('en');
@@ -39,6 +62,42 @@ export default async function CaseStudyPage({
 
   return (
     <article className="container-page section-y">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Article',
+                headline: localize(study.title, locale),
+                description: localize(study.summary, locale),
+                inLanguage: locale === 'pt-br' ? 'pt-BR' : locale,
+                mainEntityOfPage: localizedUrl(locale, `/case-studies/${study.slug}`),
+                image: localizedUrl(locale, `/case-studies/${study.slug}/opengraph-image`),
+                author: { '@type': 'Person', name: profile.basics.name, url: localizedUrl(locale) },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: profile.basics.name,
+                    item: localizedUrl(locale),
+                  },
+                  {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: localize(study.title, locale),
+                    item: localizedUrl(locale, `/case-studies/${study.slug}`),
+                  },
+                ],
+              },
+            ],
+          }),
+        }}
+      />
       <p className="font-mono text-xs text-faint">{t('minRead', { minutes: study.readingMinutes })}</p>
       <h1 className="mt-3 max-w-3xl font-display text-[length:var(--text-h2)] font-semibold">
         {localize(study.title, locale)}

@@ -30,12 +30,29 @@ function sameProject(candidate, projectRoot) {
   }
 }
 
+function environment(cwd) {
+  if (!isWin || !cwd || !isDrive(cwd)) return process.env;
+  const preload = path.join(cwd, 'scripts', 'preserve-drive.cjs').replace(/\\/g, '/');
+  const option = `--require "${preload}"`;
+  const existing = process.env.NODE_OPTIONS || '';
+  return {
+    ...process.env,
+    NODE_OPTIONS: existing.includes('preserve-drive.cjs')
+      ? existing
+      : `${existing} ${option}`.trim(),
+  };
+}
+
 function run(cwd) {
   const child = spawn(args[0], args.slice(1), {
     cwd,
     stdio: 'inherit',
     shell: true,
-    env: process.env,
+    env: environment(cwd),
+  });
+  child.on('error', (error) => {
+    console.error(error.message);
+    process.exit(1);
   });
   child.on('exit', (code) => process.exit(code ?? 1));
 }
@@ -56,7 +73,10 @@ if (!isWin) {
     const command = `pushd "${root}" && ${quoted}`;
     const child = spawn('cmd.exe', ['/d', '/s', '/c', command], {
       stdio: 'inherit',
-      env: process.env,
+      env: {
+        ...process.env,
+        NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --require ./scripts/preserve-drive.cjs`.trim(),
+      },
     });
     child.on('exit', (code) => process.exit(code ?? 1));
   }

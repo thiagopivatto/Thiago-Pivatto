@@ -4,19 +4,47 @@ export const YearMonthSchema = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'YearMonth must be YYYY-MM');
 
+export const HttpsUrlSchema = z
+  .string()
+  .url()
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  }, 'URL must use https');
+
+const LocalOrHttpsAssetSchema = z.string().min(1).refine(
+  (value) => (/^\/(?!\/)[^\\]*$/.test(value) && !value.split('/').includes('..')) || HttpsUrlSchema.safeParse(value).success,
+  'Asset must be a local path or an https URL',
+);
+
 export const LocalizedSchema = z.object({
   en: z.string().min(1),
   'pt-br': z.string().optional(),
   es: z.string().optional(),
 });
 
+export const SyncControlSchema = z.object({
+  lockedFields: z.array(z.string().min(1)).optional(),
+  hidden: z.boolean().optional(),
+  archived: z.boolean().optional(),
+  pendingReview: z.boolean().optional(),
+  archiveReason: z.enum(['private', 'unavailable', 'missing', 'archived']).optional(),
+});
+
+const syncControl = SyncControlSchema.shape;
+
 export const OrgSchema = z.object({
+  ...syncControl,
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'org id must be kebab-case'),
   name: z.string().min(1),
   domain: z.string().optional(),
-  logo: z.string().optional(),
+  logo: LocalOrHttpsAssetSchema.optional(),
   logoMono: z.boolean().default(true),
-  linkedinUrl: z.string().url().optional(),
+  linkedinUrl: HttpsUrlSchema.optional(),
 });
 
 export const MetricSchema = z.object({
@@ -27,6 +55,7 @@ export const MetricSchema = z.object({
 });
 
 const PositionBaseSchema = z.object({
+  ...syncControl,
   id: z.string().min(1),
   title: z.string().min(1),
   employerId: z.string().min(1),
@@ -53,7 +82,7 @@ const PositionBaseSchema = z.object({
 });
 
 export const PositionSchema = PositionBaseSchema.superRefine((position, ctx) => {
-  if (position.source !== 'linkedin-public' && (position.bullets.length < 1 || position.bullets.length > 5)) {
+  if (position.source === 'manual' && (position.bullets.length < 1 || position.bullets.length > 5)) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['bullets'],
@@ -63,13 +92,14 @@ export const PositionSchema = PositionBaseSchema.superRefine((position, ctx) => 
 });
 
 export const ProjectSchema = z.object({
+  ...syncControl,
   id: z.string().min(1),
   name: z.string().min(1),
   tagline: LocalizedSchema,
   description: LocalizedSchema,
   stack: z.array(z.string()),
-  liveUrl: z.string().url().optional(),
-  repoUrl: z.string().url().optional(),
+  liveUrl: HttpsUrlSchema.optional(),
+  repoUrl: HttpsUrlSchema.optional(),
   repo: z.string().optional(),
   testing: z.array(z.string()),
   category: z.enum(['featured', 'academic']),
@@ -79,6 +109,7 @@ export const ProjectSchema = z.object({
 });
 
 export const SkillSchema = z.object({
+  ...syncControl,
   name: z.string().min(1),
   group: z.enum([
     'practices',
@@ -94,6 +125,7 @@ export const SkillSchema = z.object({
 });
 
 export const CertificationSchema = z.object({
+  ...syncControl,
   name: z.string().min(1),
   issuer: z.string().min(1),
   year: z.number().int().optional(),
@@ -101,6 +133,7 @@ export const CertificationSchema = z.object({
 });
 
 export const EducationSchema = z.object({
+  ...syncControl,
   school: z.string().min(1),
   degree: LocalizedSchema,
   start: YearMonthSchema,
@@ -109,6 +142,7 @@ export const EducationSchema = z.object({
 });
 
 export const LanguageSchema = z.object({
+  ...syncControl,
   name: LocalizedSchema,
   level: z.string().min(1),
 });
@@ -163,14 +197,14 @@ export const ProfileSchema = z.object({
     contextLine: LocalizedSchema,
     eyebrow: LocalizedSchema,
     openToRoles: z.array(z.string()).min(1),
-    photo: z.string().min(1),
-    cvPdf: z.string().min(1),
+    photo: LocalOrHttpsAssetSchema,
+    cvPdf: LocalOrHttpsAssetSchema,
   }),
   contact: z.object({
     email: z.string().email(),
-    linkedin: z.string().url(),
-    github: z.string().url(),
-    calendly: z.string().url().optional(),
+    linkedin: HttpsUrlSchema,
+    github: HttpsUrlSchema,
+    calendly: HttpsUrlSchema.optional(),
   }),
   orgs: z.array(OrgSchema),
   metrics: z.array(MetricSchema),
@@ -181,6 +215,8 @@ export const ProfileSchema = z.object({
   certifications: z.array(CertificationSchema),
   education: z.array(EducationSchema),
   languages: z.array(LanguageSchema),
+  testimonials: z.array(z.object({ ...syncControl, id: z.string().min(1), author: z.string().min(1), role: LocalizedSchema.optional(), text: LocalizedSchema, url: HttpsUrlSchema.optional(), source: z.enum(['manual','linkedin-public','linkedin-export']).optional() })).optional(),
+  lockedFields: z.array(z.string().min(1)).optional(),
   caseStudies: z.array(CaseStudySchema),
   aiAssisted: AiAssistedSchema,
   logoRailOrgIds: z.array(z.string()),

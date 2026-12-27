@@ -24,9 +24,14 @@ test.describe('home', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
-  test('axe has zero violations @a11y', async ({ page }) => {
+  test('axe has zero violations @a11y', async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const results = await new AxeBuilder({ page }).analyze();
+    await testInfo.attach('axe-violations', {
+      body: Buffer.from(String(results.violations.length)),
+      contentType: 'text/plain',
+    });
     expect(results.violations).toEqual([]);
   });
 });

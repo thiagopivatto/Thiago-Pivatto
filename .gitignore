@@ -55,3 +55,6 @@ next-env.d.ts
 # local tooling
 .turbo
 *.tsbuildinfo
+
+# Generated quality reports
+/.quality/
